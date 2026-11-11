@@ -6,9 +6,15 @@
   <div class="certificates__grid">
     @for (cert of certificates(); track cert.title) {
       <div class="certificates__card">
-        <div class="certificates__icon">
-          <img src="/assets/icons/shield.svg" alt="Certificate" />
-        </div>
+        @if (cert.image) {
+          <div class="certificates__badge">
+            <img [src]="cert.image" [alt]="cert.title + ' badge'" width="72" height="72" loading="lazy" />
+          </div>
+        } @else {
+          <div class="certificates__icon">
+            <img src="/assets/icons/shield.svg" alt="" />
+          </div>
+        }
         <div class="certificates__info">
           <h4>{{ cert.title }}</h4>
           <p>{{ cert.issuer }}</p>

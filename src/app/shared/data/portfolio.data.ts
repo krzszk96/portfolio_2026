@@ -11,12 +11,15 @@ export const PORTFOLIO_DATA: Portfolio = {
       'Front-end Developer with 4+ years of experience building scalable web applications using ' +
       'Angular, TypeScript, and AWS. Strong focus on performance, modular architecture, and user experience.',
     intro:
-      "I care about clean architecture, reliable state, and accessible interfaces that stay easy to " +
-      "maintain as they grow. Here's where I focus:",
+      'I build Angular front-ends backed by AWS serverless services, and I use AI tooling to ship them ' +
+      "faster without cutting corners on architecture, state, or accessibility. Here's where I focus:",
     highlights: [
-      'Angular architecture for booking flows & data-heavy dashboards at LOT Polish Airlines',
-      'AWS serverless: Lambda, DynamoDB, Cognito, CloudFront & CloudFormation',
-      'Nx monorepos, AEM integration, and full WCAG accessibility compliance'
+      'Frontend: Angular architecture with Signals, NgRx & Nx monorepos for booking flows and ' +
+        'data-heavy dashboards at LOT Polish Airlines, built to WCAG 2.1 AA',
+      'Serverless AWS: Lambda, API Gateway, DynamoDB, Cognito, CloudFront & CloudFormation for ' +
+        'secure, scalable back-ends',
+      'AI-assisted development: Claude Code, MCP servers, and spec-driven workflows for faster ' +
+        'delivery, refactoring, and code review'
     ]
   },
   contact: {
@@ -92,27 +95,40 @@ export const PORTFOLIO_DATA: Portfolio = {
       ]
     },
     {
+      title: 'AI-Assisted Development',
+      skills: [
+        { label: 'Claude Code', dot: 'claude' },
+        { label: 'Claude', dot: 'claude' },
+        { label: 'ChatGPT', dot: 'openai' },
+        { label: 'Kiro', dot: 'kiro' },
+        { label: 'MCP Servers', dot: 'ai' },
+        { label: 'Spec-Driven Development', dot: 'ai' },
+        { label: 'Prompt Engineering', dot: 'ai' },
+        { label: 'AI Code Review', dot: 'ai' }
+      ]
+    },
+    {
       title: 'Standards & Tools',
       skills: [
         { label: 'BEM', dot: 'api' },
         { label: 'WCAG', dot: 'api' },
-        { label: 'Kiro', dot: 'kiro' },
         { label: 'Figma', dot: 'figma' }
       ]
     }
   ],
   certificates: [
     {
+      title: 'AWS Certified Cloud Practitioner',
+      issuer: 'Amazon Web Services',
+      date: 'Issued Oct 2026',
+      status: { label: 'Completed', variant: 'done' },
+      image: '/assets/images/certificates/aws-cloud-practitioner.png'
+    },
+    {
       title: 'WCAG 2.1 (AA) Application on Websites',
       issuer: 'Widzialni.eu',
       date: 'Issued Sep 2024',
       status: { label: 'Completed', variant: 'done' }
-    },
-    {
-      title: 'AWS Cloud Practitioner',
-      issuer: 'Amazon Web Services',
-      date: 'Expected Oct 2026',
-      status: { label: 'In Progress', variant: 'progress' }
     }
   ],
   education: [
@@ -131,7 +147,7 @@ export const PORTFOLIO_DATA: Portfolio = {
     {
       id: 'lot-developer',
       role: 'Front-end Developer',
-      company: 'Polskie Linie Lotnicze „LOT" S.A.',
+      company: 'Polskie Linie Lotnicze „LOT” S.A.',
       period: 'Jul 2022 - Present · Full-time',
       badgeVariant: 'default',
       employmentType: 'Full-time',
@@ -139,7 +155,7 @@ export const PORTFOLIO_DATA: Portfolio = {
       dateDotColor: '#dd0031',
       project: 'Project: Next-Gen Internet Booking Engine (IBE) & LOT Shop&More (E-commerce)',
       cardDescription:
-        'Polskie Linie Lotnicze „LOT" S.A. — Building the next-generation Internet Booking Engine (IBE) ' +
+        'Polskie Linie Lotnicze „LOT” S.A. — Building the next-generation Internet Booking Engine (IBE) ' +
         'for lot.com with complex multi-step flows, reactive state, and i18n. Technical owner of the A/B ' +
         'testing process and one of a few engineers trusted to prepare release packages for AEM and the Frontend.',
       responsibilities: [
@@ -160,17 +176,19 @@ export const PORTFOLIO_DATA: Portfolio = {
       id: 'lincoms-engineer',
       role: 'Front-end Engineer',
       company: 'Lincoms SP. Z O.O.',
-      period: 'Nov 2023 - Present · Part-time',
+      period: 'Nov 2023 - Present · Contract, after hours',
       badgeVariant: 'default',
-      employmentType: 'Part-time',
+      employmentType: 'Contract · After hours',
       dateRange: 'Nov 2023 - Present',
       dateDotColor: '#FF9900',
       project: 'Project: Serverless E-commerce Order Management System (OMS)',
       cardDescription:
-        'Lincoms SP. Z O.O. — Led development of a serverless e-commerce Order Management System dashboard ' +
+        'Lincoms SP. Z O.O. — Side contract alongside my full-time role at LOT, done after hours. ' +
+        'Led development of a serverless e-commerce Order Management System dashboard ' +
         'using Angular 20 and PrimeNG. Built the UI to consume real-time data from AWS Lambda and DynamoDB. ' +
         'Defined RESTful API contracts and Webhook structures. Implemented secure identity management and RBAC using AWS Cognito.',
       responsibilities: [
+        'Side contract engagement, done after hours alongside my full-time role at LOT.',
         'Led the development of a cloud-native serverless Order Management System dashboard using Angular 20 and PrimeNG.',
         'Built the UI to consume real-time data from AWS Lambda and DynamoDB, managing complex state for logistics tracking.',
         'Defined RESTful API contracts and Webhook structures to ensure efficient data flow between the UI and back-end services.',
@@ -305,29 +323,31 @@ export const PORTFOLIO_DATA: Portfolio = {
         tech: ['Angular 21', 'TypeScript', 'Stripe', 'AWS Lambda', 'DynamoDB', 'S3', 'CloudFront', 'CloudFormation'],
         langs: [AWS, TYPESCRIPT, STRIPE],
         primaryStack: 'Angular 21'
-      },
-      {
-        id: 'job-hunting-stats',
-        title: 'Job Tracker',
-        subtitle: 'SaaS tool for job seekers — one-time payment model',
-        status: { label: 'In Progress', variant: 'progress' },
-        description:
-          'A productivity SaaS tool for job seekers. One-time Stripe payment unlocks full access. ' +
-          'Built with Angular 21 and AWS serverless infrastructure.',
-        cardDescription:
-          'SaaS tool for job seekers. Angular 21, AWS serverless, Stripe one-time payment model.',
-        features: [
-          'Angular 21 frontend with responsive UI',
-          'Stripe one-time payment integration',
-          'AWS Lambda and DynamoDB for serverless backend',
-          'AWS Cognito for user authentication',
-          'CloudFront + S3 for hosting and delivery'
-        ],
-        webLink: null,
-        tech: ['Angular 21', 'TypeScript', 'Stripe', 'AWS Lambda', 'DynamoDB', 'Cognito', 'S3', 'CloudFront', 'CloudFormation'],
-        langs: [AWS, TYPESCRIPT, STRIPE],
-        primaryStack: 'Angular 21'
       }
+      // Job Tracker is hidden for now. Its stack is changing, so the tech list and features
+      // below are out of date. Update them to the new stack before showing the project again.
+      // {
+      //   id: 'job-hunting-stats',
+      //   title: 'Job Tracker',
+      //   subtitle: 'SaaS tool for job seekers — one-time payment model',
+      //   status: { label: 'In Progress', variant: 'progress' },
+      //   description:
+      //     'A productivity SaaS tool for job seekers. One-time Stripe payment unlocks full access. ' +
+      //     'Built with Angular 21 and AWS serverless infrastructure.',
+      //   cardDescription:
+      //     'SaaS tool for job seekers. Angular 21, AWS serverless, Stripe one-time payment model.',
+      //   features: [
+      //     'Angular 21 frontend with responsive UI',
+      //     'Stripe one-time payment integration',
+      //     'AWS Lambda and DynamoDB for serverless backend',
+      //     'AWS Cognito for user authentication',
+      //     'CloudFront + S3 for hosting and delivery'
+      //   ],
+      //   webLink: null,
+      //   tech: ['Angular 21', 'TypeScript', 'Stripe', 'AWS Lambda', 'DynamoDB', 'Cognito', 'S3', 'CloudFront', 'CloudFormation'],
+      //   langs: [AWS, TYPESCRIPT, STRIPE],
+      //   primaryStack: 'Angular 21'
+      // }
     ]
   }
 };

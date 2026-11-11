@@ -82,6 +82,7 @@ export interface Certificate {
   issuer: string;
   date: string;
   status: { label: string; variant: StatusVariant };
+  image?: string;
 }
 
 export interface EducationItem {
