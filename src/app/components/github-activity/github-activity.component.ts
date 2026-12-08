@@ -3,9 +3,12 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgClass } from '@angular/common';
 import { GithubService } from '../../shared/services/github.service';
 import {
+  ContributionDay,
   ContributionWeek,
   MonthLabel,
+  MonthTotal,
   WeekCell,
+  describeContributionDay,
   mapContributionResponse
 } from './github-activity.helper';
 import { environment } from '../../../environments/environment';
@@ -26,6 +29,8 @@ export class GithubActivity implements OnInit {
   loading = signal(true);
   error = signal(false);
   months = signal<MonthLabel[]>([]);
+  monthTotals = signal<MonthTotal[]>([]);
+  selectedDay = signal<ContributionDay | null>(null);
 
   dayLabels = ['', 'Mon', '', 'Wed', '', 'Fri', ''];
 
@@ -37,6 +42,7 @@ export class GithubActivity implements OnInit {
           const graph = mapContributionResponse(data);
           this.weeks.set(graph.weeks);
           this.months.set(graph.months);
+          this.monthTotals.set(graph.monthTotals);
           this.totalContributions.set(graph.totalContributions);
           this.loading.set(false);
         },
@@ -52,15 +58,11 @@ export class GithubActivity implements OnInit {
     return `activity__cell--level-${cell.level}`;
   }
 
-  getTooltip(cell: WeekCell): string {
-    if (!cell) return '';
-    const date = new Date(cell.date + 'T00:00:00');
-    const formatted = date.toLocaleDateString('en-US', {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric'
-    });
-    return `${cell.count} contribution${cell.count !== 1 ? 's' : ''} on ${formatted}`;
+  describeDay(day: ContributionDay): string {
+    return describeContributionDay(day);
+  }
+
+  selectDay(cell: WeekCell) {
+    this.selectedDay.set(cell);
   }
 }

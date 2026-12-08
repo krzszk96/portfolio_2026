@@ -1,77 +1,92 @@
 # Portfolio 2026
 
-A GitHub-inspired developer portfolio built with Angular 21. Dark theme, modular component architecture, responsive layout, and WCAG 2.1 AA compliance.
+**Live: [www.krzszk.pl](https://www.krzszk.pl)**
+
+A GitHub-inspired developer portfolio built with Angular 21 and hosted on AWS. All content comes from one typed data file, the infrastructure is defined as code, and the site targets WCAG 2.1 AA.
+
+![Portfolio overview page](docs/screenshot.png)
 
 ## Tech Stack
 
-- **Framework:** Angular 21 (standalone components, signal-based reactivity)
-- **Styling:** SCSS with BEM methodology, CSS custom properties via SCSS variables
+- **Framework:** Angular 21: standalone components, Signals, OnPush change detection, lazy-loaded routes
+- **Styling:** SCSS with BEM, shared variables and mixins
 - **Build:** Vite via `@angular/build`, production budgets configured
 - **Testing:** Vitest
-- **Deployment:** Static build, no SSR required
+- **Hosting:** AWS: S3, CloudFront, CloudFront Functions, Route 53, ACM, defined with AWS SAM
 
 ## Architecture
+
+```mermaid
+flowchart LR
+    user([Visitor]) --> dns[Route 53<br/>krzszk.pl]
+    dns --> cf[CloudFront<br/>HTTPS, HTTP/2, IPv6]
+    cf --> fn[CloudFront Function<br/>bare domain → www<br/>app routes → index.html]
+    cf -- Origin Access Control --> s3[(Private S3 bucket<br/>Angular build)]
+    browser([Browser]) -. contribution graph .-> gh[GitHub contributions API]
+```
+
+- The bucket is private. CloudFront reads it through Origin Access Control, so the files are reachable only through the CDN.
+- A CloudFront Function redirects `krzszk.pl` to `www.krzszk.pl` (301) and serves `index.html` for the app's routes. Any other missing path returns a real 404 with the app's not-found page.
+- Hashed `*.js` / `*.css` files are cached for a year; `index.html` and other unhashed files are revalidated on every request.
+
+### Source layout
 
 ```
 src/
 ├── app/
-│   ├── components/       # Presentational, reusable UI components
-│   ├── pages/            # Route-level page components (lazy loaded)
+│   ├── components/       # Page sections and layout (navbar, sidebar, GitHub activity, ...)
+│   ├── pages/            # Route-level pages (lazy loaded), including the 404 page
 │   ├── shared/
-│   │   ├── components/   # Shared UI (StatusBadge, WebLink)
-│   │   └── services/     # Data services (GithubService)
+│   │   ├── components/   # Reusable presentational UI (project card, status badge, ...)
+│   │   ├── data/         # Typed portfolio content and its model
+│   │   └── services/     # PortfolioService, GithubService, ScrollService
 │   ├── app.config.ts     # Providers (router, http)
 │   ├── app.routes.ts     # Lazy-loaded route definitions
 │   └── app.ts            # Root component
 ├── environments/         # Environment-specific config
 ├── styles/               # Global SCSS variables & mixins
 └── index.html
+infrastructure/           # CloudFormation template and SAM config
+scripts/                  # Frontend deploy script
 ```
 
 ### Key Patterns
 
-- **Lazy-loaded routes** via `loadComponent()` for code splitting
-- **Signal inputs** (`input()`) and `signal()` for reactive state
-- **OnPush change detection** on all components for performance
-- **Service → Helper → Component** separation (see GitHub activity feature)
-- **BEM SCSS** with shared mixins and variables for consistency
-- **WCAG 2.1 AA** compliance: skip navigation, aria attributes, semantic HTML
+- **Data-driven content:** `portfolio.data.ts` is the single source of content, served through `PortfolioService` as an Observable, so a real API would change one place.
+- **Signals everywhere:** `input()`, `signal()`, `computed()` and `toSignal()` for reactive state, with OnPush on every component.
+- **Service → Helper → Component** separation: pure mapping logic lives in tested helper functions (see the GitHub activity feature).
+- **BEM SCSS** with shared mixins and variables, no hard-coded design values.
+- **Accessibility (WCAG 2.1 AA):** skip link, semantic landmarks, labelled links, keyboard-friendly mobile menu (Escape closes it and focus is managed), and a screen-reader table for the contribution graph.
 
 ## Getting Started
 
 ```bash
-# Install dependencies
 npm install
-
-# Development server
-npm start
-# → http://localhost:4200
-
-# Production build
-npm run build
-
-# Run tests
-npm test
+npm start          # http://localhost:4200
+npm run build      # production build
+npm test           # unit tests (Vitest)
 ```
 
 ## Deployment (AWS SAM CLI)
 
-Infrastructure lives in `infrastructure/cloudformation.yaml` (private S3 bucket, CloudFront with OAC, Route 53 hosted zone, custom domain with a CloudFront Function redirecting the bare domain to `www`). Stack name, region and parameters are in `infrastructure/samconfig.toml`, which is git-ignored because it holds account-specific values. To set it up, copy `infrastructure/samconfig.example.toml` to `infrastructure/samconfig.toml` and fill in your ACM certificate ARN (us-east-1).
-
-A pre-commit hook blocks secrets and account ids. Enable it once per clone:
-
-```bash
-git config core.hooksPath .githooks
-```
+The infrastructure lives in `infrastructure/cloudformation.yaml`. Stack name, region and parameters are in `infrastructure/samconfig.toml`, which is git-ignored because it holds account-specific values. To set it up, copy `infrastructure/samconfig.example.toml` to `infrastructure/samconfig.toml` and fill in your ACM certificate ARN (us-east-1) and its DNS validation record.
 
 ```bash
 npm run backend:validate   # sam validate --lint
 npm run backend:build      # sam build
 npm run backend:deploy     # sam deploy (shows the change set and asks before applying)
-npm run deploy:frontend    # ng build, sync to S3, invalidate CloudFront
+npm run deploy:frontend    # ng build, sync to S3 with cache headers, invalidate CloudFront
 ```
 
-Requires the AWS CLI and SAM CLI configured for the account. `deploy:frontend` reads the bucket and distribution ID from the stack outputs. Hashed `*.js` / `*.css` files are cached for a year; everything else is uploaded with `no-cache`.
+Requires the AWS CLI and SAM CLI configured for the account. `deploy:frontend` reads the bucket and distribution ID from the stack outputs.
+
+### Secret scanning
+
+The repository is public, so a pre-commit hook blocks AWS keys, tokens, private keys, AWS account ids and files such as `.env` or `samconfig.toml`. Enable it once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
 
 ## Environment Configuration
 
@@ -80,7 +95,7 @@ Environment files are located in `src/environments/`:
 - `environment.ts` — development config
 - `environment.prod.ts` — production config
 
-Configuration includes GitHub username and API URL for the contribution graph.
+Configuration includes the GitHub username and the API URL for the contribution graph.
 
 ## Project Structure Decisions
 
@@ -91,8 +106,9 @@ Configuration includes GitHub username and API URL for the contribution graph.
 | OnPush everywhere | Signals + OnPush = optimal change detection |
 | BEM + SCSS variables | Scalable CSS without runtime overhead |
 | Helper functions (pure) | Testable mapping logic, separated from framework |
-| Lazy routes | Demonstrates code splitting awareness |
+| Lazy routes | Smaller initial bundle, each page loads on demand |
+| Infrastructure as code (SAM) | Reproducible hosting, reviewed through change sets |
 
 ## License
 
-Private project.
+© Krzysztof Szkudlarek. All rights reserved. The code is public to show how the site is built; please don't reuse the content or design as your own portfolio.

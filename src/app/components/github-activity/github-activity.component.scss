@@ -141,6 +141,17 @@
     }
   }
 
+  &__details {
+    margin-top: $spacing-sm;
+    min-height: 1.5em;
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+  }
+
+  &__sr-table {
+    @include visually-hidden;
+  }
+
   &__legend {
     display: flex;
     align-items: center;

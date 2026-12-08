@@ -51,7 +51,7 @@ export const PORTFOLIO_DATA: Portfolio = {
     {
       title: 'Frontend Development',
       skills: [
-        { label: 'Angular 20', dot: 'angular' },
+        { label: 'Angular', dot: 'angular' },
         { label: 'Angular Material', dot: 'angular' },
         { label: 'PrimeNG', dot: 'angular' },
         { label: 'RxJS', dot: 'rxjs' },
@@ -209,7 +209,7 @@ export const PORTFOLIO_DATA: Portfolio = {
         id: 'lot-booking-engine',
         title: 'LOT.com Booking Engine',
         subtitle: 'Next-generation flight booking system for LOT Polish Airlines',
-        status: { label: 'Finished', variant: 'done' },
+        status: { label: 'Completed', variant: 'done' },
         description:
           'A next-generation booking engine powering lot.com flight reservations. Focused on performance, ' +
           'accessibility, and seamless user experience for multi-step booking flows across all device types. ' +
@@ -235,7 +235,7 @@ export const PORTFOLIO_DATA: Portfolio = {
         id: 'lot-shop-more',
         title: 'LOT Shop&More',
         subtitle: 'E-commerce platform for LOT Polish Airlines',
-        status: { label: 'Finished', variant: 'done' },
+        status: { label: 'Completed', variant: 'done' },
         description:
           "A high-performance e-commerce platform serving millions of customers for LOT Polish Airlines. " +
           "Built with a monorepo architecture using Nx, integrated with Adobe's ecosystem for personalized " +
@@ -289,21 +289,25 @@ export const PORTFOLIO_DATA: Portfolio = {
         id: 'portfolio-2026',
         title: 'Portfolio 2026',
         subtitle: 'This website — GitHub-inspired developer portfolio',
-        status: { label: 'Finished', variant: 'done' },
+        status: { label: 'Completed', variant: 'done' },
         description:
-          "A personal portfolio website inspired by GitHub's admin panel design. Built with Angular, " +
-          'featuring a dark theme, modular component architecture, and responsive layout.',
+          "A personal portfolio inspired by GitHub's profile page. Built with Angular 21 and hosted on AWS, " +
+          'with all content driven by typed data and the infrastructure defined as code. The source is public on GitHub.',
         cardDescription:
-          'This website — GitHub-inspired developer portfolio built with Angular, dark theme, modular components, and responsive layout.',
+          'This website — Angular 21 with Signals, data-driven content, WCAG 2.1 AA, and AWS infrastructure as code (SAM, CloudFront, Route 53).',
         features: [
-          'Angular standalone components with modular architecture',
-          'GitHub-inspired dark UI with custom SCSS variables and mixins',
-          'Responsive design with mobile-first approach',
-          'Multi-page routing with dedicated experience and project pages',
-          'CloudFront + S3 for hosting and delivery'
+          'Angular 21 standalone components with Signals, OnPush change detection and lazy-loaded routes',
+          'Data-driven content: one typed data file served through a service, ready to swap for a real API',
+          'Accessibility to WCAG 2.1 AA: skip link, semantic landmarks, keyboard support and screen reader text',
+          'Responsive layout from desktop down to mobile, with BEM and shared SCSS variables and mixins',
+          'Infrastructure as code with AWS SAM: private S3 bucket behind CloudFront with Origin Access Control, Route 53 DNS',
+          'CloudFront Function for the www redirect and app routing, with real 404s',
+          'Cache strategy: hashed assets cached for a year, index.html revalidated on every request',
+          'Pre-commit hook that blocks secrets and AWS account ids from the public repository',
+          'Unit tests with Vitest'
         ],
         webLink: 'https://www.krzszk.pl',
-        tech: ['Angular', 'TypeScript', 'SCSS', 'S3', 'CloudFront', 'CloudFormation'],
+        tech: ['Angular 21', 'TypeScript', 'Signals', 'RxJS', 'SCSS', 'Vitest', 'AWS SAM', 'CloudFront', 'S3', 'Route 53'],
         langs: [AWS, TYPESCRIPT],
         primaryStack: 'Angular 21'
       },
@@ -311,7 +315,7 @@ export const PORTFOLIO_DATA: Portfolio = {
         id: 'vowprintables',
         title: 'VowPrintables',
         subtitle: 'Online shop selling editable Canva wedding invitation templates',
-        status: { label: 'Finished', variant: 'done' },
+        status: { label: 'Completed', variant: 'done' },
         description:
           'A live e-commerce shop selling editable, printable wedding invitation templates made in Canva. ' +
           'Built with Angular 21 on an AWS serverless backend, with Stripe Checkout and automated digital delivery.',

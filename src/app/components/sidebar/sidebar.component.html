@@ -19,9 +19,9 @@
           }
         </div>
       </div>
-      <div class="sidebar__icons">
+      <div class="sidebar__icons" aria-hidden="true">
         @for (icon of icons; track icon.label) {
-          <img [src]="icon.icon" [alt]="icon.label" />
+          <img [src]="icon.icon" alt="" />
         }
       </div>
       <p class="sidebar__bio">{{ contact.bio }}</p>

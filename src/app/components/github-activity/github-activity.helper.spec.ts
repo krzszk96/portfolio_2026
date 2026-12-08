@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   mapContributionResponse,
+  describeContributionDay,
   ContributionGraph,
   ContributionWeek,
   ContributionDay
@@ -84,9 +85,8 @@ describe('github-activity.helper', () => {
     });
 
     it('should pad first week with nulls if not starting on Sunday', () => {
-      // 2025-01-01 — use the helper's own logic to determine padding
-      const firstDate = new Date('2025-01-01T00:00:00');
-      const expectedPadding = firstDate.getUTCDay();
+      // 2025-01-01 is a Wednesday
+      const expectedPadding = 3;
 
       const data: GitHubContributionResponse = {
         total: { '2025': 2 },
@@ -158,6 +158,47 @@ describe('github-activity.helper', () => {
       expect(result.months[0].name).toBe('Jan');
       expect(result.months[1].name).toBe('Feb');
       expect(result.months[0].colStart).toBe(0);
+    });
+
+    it('should not pad the first week when it starts on a Sunday, in any timezone', () => {
+      const data: GitHubContributionResponse = {
+        total: { '2025': 1 },
+        contributions: [{ date: '2025-01-05', count: 1, level: 1 }]
+      };
+
+      const result = mapContributionResponse(data);
+
+      expect((result.weeks[0].days[0] as ContributionDay).date).toBe('2025-01-05');
+    });
+
+    it('should sum contributions per calendar month', () => {
+      const data: GitHubContributionResponse = {
+        total: { lastYear: 10 },
+        contributions: [
+          { date: '2024-12-30', count: 2, level: 1 },
+          { date: '2024-12-31', count: 3, level: 2 },
+          { date: '2025-01-01', count: 0, level: 0 },
+          { date: '2025-01-02', count: 5, level: 3 }
+        ]
+      };
+
+      const result = mapContributionResponse(data);
+
+      expect(result.monthTotals).toEqual([
+        { label: 'Dec 2024', count: 5 },
+        { label: 'Jan 2025', count: 5 }
+      ]);
+    });
+  });
+
+  describe('describeContributionDay', () => {
+    it('should describe a day with plural and singular counts', () => {
+      expect(describeContributionDay({ date: '2025-01-05', count: 3, level: 2 })).toBe(
+        '3 contributions on Sun, Jan 5, 2025'
+      );
+      expect(describeContributionDay({ date: '2025-01-05', count: 1, level: 1 })).toBe(
+        '1 contribution on Sun, Jan 5, 2025'
+      );
     });
   });
 });

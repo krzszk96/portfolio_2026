@@ -45,7 +45,8 @@
                   <div
                     class="activity__cell"
                     [ngClass]="getCellClass(cell)"
-                    [title]="getTooltip(cell)">
+                    (mouseenter)="selectDay(cell)"
+                    (click)="selectDay(cell)">
                   </div>
                 }
               </div>
@@ -54,6 +55,32 @@
         </div>
       </div>
     </div>
+
+    <p class="activity__details" aria-hidden="true">
+      @if (selectedDay(); as day) {
+        {{ describeDay(day) }}
+      } @else {
+        Hover or tap a day to see its contributions.
+      }
+    </p>
+
+    <table class="activity__sr-table">
+      <caption>GitHub contributions per month</caption>
+      <thead>
+        <tr>
+          <th scope="col">Month</th>
+          <th scope="col">Contributions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (month of monthTotals(); track month.label) {
+          <tr>
+            <th scope="row">{{ month.label }}</th>
+            <td>{{ month.count }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
 
     <div class="activity__legend" aria-hidden="true">
       <span class="activity__legend-label">Less</span>

@@ -19,13 +19,35 @@ export interface MonthLabel {
   colStart: number;
 }
 
+export interface MonthTotal {
+  label: string;
+  count: number;
+}
+
 export interface ContributionGraph {
   weeks: ContributionWeek[];
   months: MonthLabel[];
+  monthTotals: MonthTotal[];
   totalContributions: number;
 }
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+// Dates are calendar days ('2025-01-05'); parse them as UTC so the weekday doesn't depend on the visitor's timezone.
+function parseDay(date: string): Date {
+  return new Date(date + 'T00:00:00Z');
+}
+
+export function describeContributionDay(day: ContributionDay): string {
+  const formatted = parseDay(day.date).toLocaleDateString('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC'
+  });
+  return `${day.count} contribution${day.count !== 1 ? 's' : ''} on ${formatted}`;
+}
 
 export function mapContributionResponse(data: GitHubContributionResponse): ContributionGraph {
   const totalContributions = extractTotal(data.total);
@@ -38,8 +60,9 @@ export function mapContributionResponse(data: GitHubContributionResponse): Contr
 
   const weeks = groupIntoWeeks(contributions);
   const months = calculateMonths(weeks);
+  const monthTotals = calculateMonthTotals(contributions);
 
-  return { weeks, months, totalContributions };
+  return { weeks, months, monthTotals, totalContributions };
 }
 
 function extractTotal(total: Record<string, number> | undefined): number {
@@ -64,8 +87,7 @@ function groupIntoWeeks(contributions: ContributionDay[]): ContributionWeek[] {
   let currentWeek: WeekCell[] = [];
 
   // Pad the first week if it doesn't start on Sunday
-  const firstDate = new Date(contributions[0].date + 'T00:00:00');
-  const firstDay = firstDate.getUTCDay();
+  const firstDay = parseDay(contributions[0].date).getUTCDay();
   for (let i = 0; i < firstDay; i++) {
     currentWeek.push(null);
   }
@@ -95,7 +117,7 @@ function calculateMonths(weeks: ContributionWeek[]): MonthLabel[] {
   weeks.forEach((week, index) => {
     const firstValidDay = week.days.find((d): d is ContributionDay => d !== null);
     if (firstValidDay) {
-      const month = new Date(firstValidDay.date + 'T00:00:00').getUTCMonth();
+      const month = parseDay(firstValidDay.date).getUTCMonth();
       if (month !== lastMonth) {
         monthPositions.push({ name: MONTH_NAMES[month], colStart: index });
         lastMonth = month;
@@ -104,4 +126,21 @@ function calculateMonths(weeks: ContributionWeek[]): MonthLabel[] {
   });
 
   return monthPositions;
+}
+
+function calculateMonthTotals(contributions: ContributionDay[]): MonthTotal[] {
+  const totals: MonthTotal[] = [];
+  let lastKey = '';
+
+  for (const day of contributions) {
+    const date = parseDay(day.date);
+    const key = `${date.getUTCFullYear()}-${date.getUTCMonth()}`;
+    if (key !== lastKey) {
+      totals.push({ label: `${MONTH_NAMES[date.getUTCMonth()]} ${date.getUTCFullYear()}`, count: 0 });
+      lastKey = key;
+    }
+    totals[totals.length - 1].count += day.count;
+  }
+
+  return totals;
 }
