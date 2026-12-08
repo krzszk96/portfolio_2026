@@ -5,7 +5,7 @@
   <div class="skills__container">
     @for (category of categories(); track category.title) {
       <div class="skills__category">
-        <h4 class="skills__category-title">{{ category.title }}</h4>
+        <h3 class="skills__category-title">{{ category.title }}</h3>
         <div class="skills__tags">
           @for (skill of category.skills; track skill.label) {
             <span class="skills__tag">

@@ -27,7 +27,7 @@ export class Sidebar {
 
   readonly contact = computed(() => this.data()?.contact);
 
-  readonly avatar = '/assets/images/profile.jpg';
+  readonly avatar = '/assets/images/profile.webp';
 
   readonly icons = [
     { icon: '/assets/icons/coffee.svg', label: 'Coffee' },

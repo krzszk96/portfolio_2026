@@ -6,6 +6,15 @@ A GitHub-inspired developer portfolio built with Angular 21 and hosted on AWS. A
 
 ![Portfolio overview page](docs/screenshot.png)
 
+## Lighthouse
+
+| | Performance | Accessibility | Best Practices | SEO |
+|---|:---:|:---:|:---:|:---:|
+| Desktop | 99 | 100 | 100 | 100 |
+| Mobile | 93 | 100 | 100 | 100 |
+
+Lighthouse 12 on `https://www.krzszk.pl/`, December 2026. Desktop LCP 0.7 s; mobile LCP 2.8–3.0 s on Lighthouse's simulated slow 4G, CLS ≤ 0.02.
+
 ## Tech Stack
 
 - **Framework:** Angular 21: standalone components, Signals, OnPush change detection, lazy-loaded routes
