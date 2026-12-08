@@ -9,9 +9,10 @@ Personal developer portfolio of Krzysztof Szkudlarek, live at https://www.krzszk
 - **Frontend:** Angular 21, standalone components, signals, OnPush, SCSS. Source in `src/app`. Static build, no SSR, no backend API.
 - **Content:** all portfolio content (about, experience, projects, skills, certificates, education, contact) lives in `src/app/shared/data/portfolio.data.ts`, typed by `portfolio.model.ts`. It is served through `PortfolioService`, which mimics an API (`of(...)` + simulated latency + `shareReplay`). Components never import the data file directly, so a real endpoint later changes one place.
 - **External data:** the GitHub contribution graph comes from a public third-party API (`environment.githubApiUrl`) through `GithubService`.
-- **Hosting:** AWS, region `eu-north-1`, stack `portfolio-2026` defined in `infrastructure/cloudformation.yaml`: private S3 bucket, CloudFront with Origin Access Control, custom domain `www.krzszk.pl`. The ACM certificate is in `us-east-1` (CloudFront requires it) and is passed in as a parameter.
+- **Hosting:** AWS, region `eu-north-1`, stack `portfolio-2026` defined in `infrastructure/cloudformation.yaml`: private S3 bucket, CloudFront with Origin Access Control, custom domain `www.krzszk.pl`, Route 53 hosted zone. A CloudFront Function 301-redirects the bare `krzszk.pl` to `www`. The ACM certificate is in `us-east-1` (CloudFront requires it) and is passed in as a parameter.
 - **Language:** all site text, code, comments, tests and commit messages are in English.
 - **Accessibility:** the site targets WCAG 2.1 AA. Keep the skip link, semantic HTML, `aria-*` labels on icon-only links and buttons, visible focus styles and sufficient contrast.
+- **Roadmap:** `TODO.md`. Tick items off and add newly found work there as tasks are done.
 - **Costs:** the site runs on a near-zero budget. Always propose the cheapest solution that does the job (free tiers, pay-per-use, services already paid for) and recommend it first. Give the monthly cost of every paid option.
 
 ## Commands
@@ -50,7 +51,7 @@ Personal developer portfolio of Krzysztof Szkudlarek, live at https://www.krzszk
 - `src/app/shared/components/`: presentational UI used in two or more places (`project-card`, `experience-card`, `status-badge`, `web-link`, `spinner`). They take data only through `input()` and inject no services. When markup would repeat, extract a shared component instead of copying it.
 - `src/app/shared/services/`: `PortfolioService` (content), `GithubService` (contributions API), `ScrollService` (fragment scrolling with navbar offset).
 - To add or change content, edit `portfolio.data.ts` and, if the shape changes, `portfolio.model.ts`. Don't hard-code content in templates.
-- Icons are SVG files in `src/assets/icons/`; images in `src/assets/images/`. Font Awesome is also available.
+- Icons are SVG files in `src/assets/icons/`; images in `src/assets/images/`. Add new icons as SVG files there; there is no icon font.
 
 ## Styles
 
@@ -67,7 +68,7 @@ Personal developer portfolio of Krzysztof Szkudlarek, live at https://www.krzszk
 - The template is plain CloudFormation, deployed with the SAM CLI so the commands match the user's other projects. There are no Lambdas.
 - `deploy:frontend` (`scripts/deploy-frontend.mjs`) reads `BucketName`, `CloudFrontDistributionId` and `CloudFrontURL` from the stack outputs. Don't rename those outputs without updating the script.
 - Hashed `*.js` / `*.css` files are uploaded with a one-year immutable cache; everything else with `no-cache`. Old hashed files are kept so open tabs can still load lazy chunks.
-- The SPA fallback is done by CloudFront custom error responses (403/404 → `/index.html` with 200).
+- Routing: the CloudFront Function `ViewerRequestFunction` rewrites the known app routes to `/index.html` (200). Any other missing path gets `index.html` with status 404 through the custom error responses, and the app shows its not-found page. When you add or remove a route, update `app.routes.ts`, `APP_ROUTES` in the template and `public/sitemap.xml` together, then deploy the stack.
 - Deploying changes live AWS resources. Prepare templates and commands; the user runs or approves every deploy. Read-only AWS CLI calls (describe, get, list) are fine.
 - Before the user applies a stack update, tell them to check the change set. Stop if any resource shows `Replacement: True`; replacing the bucket or distribution takes the site down.
 - Never ask for or handle secrets (AWS access keys) in chat, code or git.

@@ -8,7 +8,13 @@ Parameters:
     Description: Custom domain name
   CertificateArn:
     Type: String
-    Description: ARN of the ACM certificate (must be in us-east-1)
+    Description: ARN of the ACM certificate (must be in us-east-1, cover the domain and www)
+  CertificateValidationRecordName:
+    Type: String
+    Description: Name of the ACM DNS validation CNAME, kept in the zone so the certificate renews
+  CertificateValidationRecordValue:
+    Type: String
+    Description: Value of the ACM DNS validation CNAME
 
 Resources:
   # ─── S3 Bucket for Portfolio Static Website (private) ──────────────────────
@@ -55,14 +61,53 @@ Resources:
         SigningBehavior: always
         SigningProtocol: sigv4
 
+  # ─── Viewer request: bare domain → www, app routes → index.html ────────────
+  ViewerRequestFunction:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: portfolio-2026-viewer-request
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Redirects the bare domain to www and serves index.html for app routes
+        Runtime: cloudfront-js-2.0
+      FunctionCode: !Sub |
+        // Keep in sync with src/app/app.routes.ts and public/sitemap.xml.
+        var APP_ROUTES = ['/', '/experience', '/projects'];
+
+        function handler(event) {
+          var request = event.request;
+          if (request.headers.host.value !== '${DomainName}') {
+            var path = request.uri.length > 1 ? request.uri.replace(/\/+$/, '') : request.uri;
+            if (APP_ROUTES.indexOf(path) !== -1) {
+              request.uri = '/index.html';
+            }
+            return request;
+          }
+          var query = Object.keys(request.querystring)
+            .map(function (key) {
+              var param = request.querystring[key];
+              return param.value === '' ? key : key + '=' + param.value;
+            })
+            .join('&');
+          return {
+            statusCode: 301,
+            statusDescription: 'Moved Permanently',
+            headers: {
+              location: { value: 'https://www.${DomainName}' + request.uri + (query ? '?' + query : '') }
+            }
+          };
+        }
+
   # ─── CloudFront Distribution ───────────────────────────────────────────────
   CloudFrontDistribution:
     Type: AWS::CloudFront::Distribution
     Properties:
       DistributionConfig:
         Enabled: true
+        IPV6Enabled: true
         DefaultRootObject: index.html
         Aliases:
+          - !Ref DomainName
           - !Sub "www.${DomainName}"
         Origins:
           - Id: S3Origin
@@ -82,17 +127,64 @@ Resources:
           Compress: true
           # Managed CachePolicy: CachingOptimized
           CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt ViewerRequestFunction.FunctionMetadata.FunctionARN
+        # Unknown paths get the app with a real 404 status; the app shows its not-found page.
+        # S3 answers 403 for missing keys because OAC has no s3:ListBucket.
         CustomErrorResponses:
-          - ErrorCode: 404
-            ResponseCode: 200
-            ResponsePagePath: /index.html
           - ErrorCode: 403
-            ResponseCode: 200
+            ResponseCode: 404
             ResponsePagePath: /index.html
+            ErrorCachingMinTTL: 60
+          - ErrorCode: 404
+            ResponseCode: 404
+            ResponsePagePath: /index.html
+            ErrorCachingMinTTL: 60
         ViewerCertificate:
           AcmCertificateArn: !Ref CertificateArn
           SslSupportMethod: sni-only
           MinimumProtocolVersion: TLSv1.2_2021
+
+  # ─── DNS (Route 53) ────────────────────────────────────────────────────────
+  HostedZone:
+    Type: AWS::Route53::HostedZone
+    Properties:
+      Name: !Ref DomainName
+      HostedZoneConfig:
+        Comment: Portfolio domain
+
+  DnsRecords:
+    Type: AWS::Route53::RecordSetGroup
+    Properties:
+      HostedZoneId: !Ref HostedZone
+      RecordSets:
+        - Name: !Ref DomainName
+          Type: A
+          # Z2FDTNDATAQYW2 is the fixed hosted zone id of every CloudFront distribution
+          AliasTarget:
+            DNSName: !GetAtt CloudFrontDistribution.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+        - Name: !Ref DomainName
+          Type: AAAA
+          AliasTarget:
+            DNSName: !GetAtt CloudFrontDistribution.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+        - Name: !Sub "www.${DomainName}"
+          Type: A
+          AliasTarget:
+            DNSName: !GetAtt CloudFrontDistribution.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+        - Name: !Sub "www.${DomainName}"
+          Type: AAAA
+          AliasTarget:
+            DNSName: !GetAtt CloudFrontDistribution.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+        - Name: !Ref CertificateValidationRecordName
+          Type: CNAME
+          TTL: "300"
+          ResourceRecords:
+            - !Ref CertificateValidationRecordValue
 
 Outputs:
   BucketName:
@@ -104,3 +196,6 @@ Outputs:
   CloudFrontDistributionId:
     Description: CloudFront distribution ID (for cache invalidation)
     Value: !Ref CloudFrontDistribution
+  NameServers:
+    Description: Set these as the domain's nameservers at the registrar
+    Value: !Join [", ", !GetAtt HostedZone.NameServers]

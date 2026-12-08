@@ -155,11 +155,13 @@ export const PORTFOLIO_DATA: Portfolio = {
       dateDotColor: '#dd0031',
       project: 'Project: Next-Gen Internet Booking Engine (IBE) & LOT Shop&More (E-commerce)',
       cardDescription:
-        'Polskie Linie Lotnicze „LOT” S.A. — Building the next-generation Internet Booking Engine (IBE) ' +
-        'for lot.com with complex multi-step flows, reactive state, and i18n. Technical owner of the A/B ' +
+        'Polskie Linie Lotnicze „LOT” S.A. — Built the next-generation Internet Booking Engine (IBE) ' +
+        'for lot.com with complex multi-step flows, reactive state, and i18n, and now maintain and improve it ' +
+        'in production. Technical owner of the A/B ' +
         'testing process and one of a few engineers trusted to prepare release packages for AEM and the Frontend.',
       responsibilities: [
-        'Building the next-generation Internet Booking Engine (IBE) for lot.com with Angular 20 — complex multi-step booking flows, reactive state management, and i18n support optimized for large result sets.',
+        'Built the next-generation Internet Booking Engine (IBE) for lot.com with Angular 20 — complex multi-step booking flows, reactive state management, and i18n support optimized for large result sets.',
+        'Maintain and improve the booking engine in production since its launch.',
         'Technical owner of the A/B testing process, defining experiment setup, instrumentation, and rollout to validate UX and conversion improvements.',
         'One of only a few engineers trusted to prepare release packages for both AEM and the Frontend, bundling changes across the content and application layers for the deployment team.',
         'Implemented a Nx/Monorepo strategy to unify digital services, increasing code reuse across teams.',
@@ -210,7 +212,8 @@ export const PORTFOLIO_DATA: Portfolio = {
         status: { label: 'Finished', variant: 'done' },
         description:
           'A next-generation booking engine powering lot.com flight reservations. Focused on performance, ' +
-          'accessibility, and seamless user experience for multi-step booking flows across all device types.',
+          'accessibility, and seamless user experience for multi-step booking flows across all device types. ' +
+          'Delivered and live on lot.com; I now maintain and improve it in production.',
         cardDescription:
           'Next-gen flight booking system. Multi-step forms, reactive state, i18n, performance-optimized for large result sets.',
         features: [
@@ -220,7 +223,8 @@ export const PORTFOLIO_DATA: Portfolio = {
           'Integrated with backend booking APIs and payment gateways',
           'Internationalization (i18n) for multi-language support',
           'WCAG 2.1 AA accessibility compliance',
-          'Monorepo shared with Shop&More for code reuse'
+          'Monorepo shared with Shop&More for code reuse',
+          'In production on lot.com, with ongoing maintenance and improvements'
         ],
         webLink: 'https://www.lot.com/pl/en',
         tech: ['Angular 20', 'TypeScript', 'RxJS', 'NgRx', 'Nx', 'AEM', 'REST APIs', 'i18n', 'Jest', 'WCAG'],

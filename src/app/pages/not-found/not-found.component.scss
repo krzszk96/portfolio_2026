@@ -1,0 +1,40 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.not-found {
+  @include section-container;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-sm;
+  text-align: center;
+
+  &__code {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $color-text-accent;
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  &__text {
+    font-size: $font-size-base;
+    color: $color-text-secondary;
+  }
+
+  &__link {
+    margin-top: $spacing-sm;
+    font-size: $font-size-base;
+    color: $color-text-link;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}

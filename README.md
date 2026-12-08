@@ -56,7 +56,7 @@ npm test
 
 ## Deployment (AWS SAM CLI)
 
-Infrastructure lives in `infrastructure/cloudformation.yaml` (private S3 bucket, CloudFront with OAC, custom domain). Stack name, region and parameters are in `infrastructure/samconfig.toml`, which is git-ignored because it holds account-specific values. To set it up, copy `infrastructure/samconfig.example.toml` to `infrastructure/samconfig.toml` and fill in your ACM certificate ARN (us-east-1).
+Infrastructure lives in `infrastructure/cloudformation.yaml` (private S3 bucket, CloudFront with OAC, Route 53 hosted zone, custom domain with a CloudFront Function redirecting the bare domain to `www`). Stack name, region and parameters are in `infrastructure/samconfig.toml`, which is git-ignored because it holds account-specific values. To set it up, copy `infrastructure/samconfig.example.toml` to `infrastructure/samconfig.toml` and fill in your ACM certificate ARN (us-east-1).
 
 A pre-commit hook blocks secrets and account ids. Enable it once per clone:
 

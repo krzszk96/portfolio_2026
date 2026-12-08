@@ -16,4 +16,4 @@ resolve_s3 = true
 s3_prefix = "portfolio-2026"
 confirm_changeset = true
 fail_on_empty_changeset = false
-parameter_overrides = "DomainName=krzszk.pl CertificateArn=arn:aws:acm:us-east-1:<ACCOUNT_ID>:certificate/<CERTIFICATE_ID>"
+parameter_overrides = "DomainName=krzszk.pl CertificateArn=arn:aws:acm:us-east-1:<ACCOUNT_ID>:certificate/<CERTIFICATE_ID> CertificateValidationRecordName=<ACM_VALIDATION_NAME> CertificateValidationRecordValue=<ACM_VALIDATION_VALUE>"
