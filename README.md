@@ -54,6 +54,25 @@ npm run build
 npm test
 ```
 
+## Deployment (AWS SAM CLI)
+
+Infrastructure lives in `infrastructure/cloudformation.yaml` (private S3 bucket, CloudFront with OAC, custom domain). Stack name, region and parameters are in `infrastructure/samconfig.toml`, which is git-ignored because it holds account-specific values. To set it up, copy `infrastructure/samconfig.example.toml` to `infrastructure/samconfig.toml` and fill in your ACM certificate ARN (us-east-1).
+
+A pre-commit hook blocks secrets and account ids. Enable it once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+```bash
+npm run backend:validate   # sam validate --lint
+npm run backend:build      # sam build
+npm run backend:deploy     # sam deploy (shows the change set and asks before applying)
+npm run deploy:frontend    # ng build, sync to S3, invalidate CloudFront
+```
+
+Requires the AWS CLI and SAM CLI configured for the account. `deploy:frontend` reads the bucket and distribution ID from the stack outputs. Hashed `*.js` / `*.css` files are cached for a year; everything else is uploaded with `no-cache`.
+
 ## Environment Configuration
 
 Environment files are located in `src/environments/`:

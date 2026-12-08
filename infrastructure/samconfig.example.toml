@@ -1,0 +1,19 @@
+version = 0.1
+
+[default.global.parameters]
+stack_name = "portfolio-2026"
+region = "eu-north-1"
+
+[default.build.parameters]
+template_file = "cloudformation.yaml"
+
+[default.validate.parameters]
+template_file = "cloudformation.yaml"
+lint = true
+
+[default.deploy.parameters]
+resolve_s3 = true
+s3_prefix = "portfolio-2026"
+confirm_changeset = true
+fail_on_empty_changeset = false
+parameter_overrides = "DomainName=krzszk.pl CertificateArn=arn:aws:acm:us-east-1:<ACCOUNT_ID>:certificate/<CERTIFICATE_ID>"

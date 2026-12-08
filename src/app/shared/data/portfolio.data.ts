@@ -207,7 +207,7 @@ export const PORTFOLIO_DATA: Portfolio = {
         id: 'lot-booking-engine',
         title: 'LOT.com Booking Engine',
         subtitle: 'Next-generation flight booking system for LOT Polish Airlines',
-        status: { label: 'In Progress', variant: 'progress' },
+        status: { label: 'Finished', variant: 'done' },
         description:
           'A next-generation booking engine powering lot.com flight reservations. Focused on performance, ' +
           'accessibility, and seamless user experience for multi-step booking flows across all device types.',
@@ -304,23 +304,25 @@ export const PORTFOLIO_DATA: Portfolio = {
         primaryStack: 'Angular 21'
       },
       {
-        id: 'canva-shop',
-        title: 'Canva Templates Shop',
-        subtitle: 'Online store selling Canva templates with Stripe payments',
-        status: { label: 'In Progress', variant: 'progress' },
+        id: 'vowprintables',
+        title: 'VowPrintables',
+        subtitle: 'Online shop selling editable Canva wedding invitation templates',
+        status: { label: 'Finished', variant: 'done' },
         description:
-          'An e-commerce platform for selling Canva design templates. Built with Angular 21 and powered by ' +
-          'AWS serverless infrastructure with Stripe payment integration for secure checkout flows.',
+          'A live e-commerce shop selling editable, printable wedding invitation templates made in Canva. ' +
+          'Built with Angular 21 on an AWS serverless backend, with Stripe Checkout and automated digital delivery.',
         cardDescription:
-          'Online store selling Canva templates. Angular 21, AWS serverless backend, Stripe payment integration, automated digital delivery.',
+          'Live shop selling Canva wedding invitation templates. Angular 21, AWS serverless backend, Stripe Checkout, automated digital delivery.',
         features: [
-          'Angular 21 frontend with responsive UI',
-          'Stripe integration for secure payment processing',
-          'AWS Lambda and DynamoDB for serverless backend',
-          'CloudFront + S3 for hosting and delivery'
+          'Angular 21 storefront with product catalog, collections, cart and responsive UI',
+          'Stripe Checkout with BLIK, Przelewy24, Google Pay and Apple Pay; orders confirmed by a verified webhook',
+          'Automated delivery: confirmation email via Amazon SES with Canva links and terms PDF',
+          'Admin panel secured with Amazon Cognito for managing products, collections and image uploads',
+          'Serverless backend: API Gateway, two Lambda functions and DynamoDB, defined with AWS SAM',
+          'CloudFront + S3 hosting with custom domain, Route 53 and monitoring alarms'
         ],
-        webLink: null,
-        tech: ['Angular 21', 'TypeScript', 'Stripe', 'AWS Lambda', 'DynamoDB', 'S3', 'CloudFront', 'CloudFormation'],
+        webLink: 'https://vowprintables.pl',
+        tech: ['Angular 21', 'TypeScript', 'Stripe', 'AWS Lambda', 'API Gateway', 'DynamoDB', 'Cognito', 'SES', 'S3', 'CloudFront', 'AWS SAM'],
         langs: [AWS, TYPESCRIPT, STRIPE],
         primaryStack: 'Angular 21'
       }

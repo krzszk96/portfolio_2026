@@ -38,6 +38,17 @@ yarn-error.log
 testem.log
 /typings
 __screenshots__/
+.aws-sam/
+/.playwright-mcp
+
+# Secrets and account-specific config (public repo)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials*
+/infrastructure/samconfig.toml
 
 # System files
 .DS_Store

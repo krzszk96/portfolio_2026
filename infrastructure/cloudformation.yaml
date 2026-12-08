@@ -9,10 +9,6 @@ Parameters:
   CertificateArn:
     Type: String
     Description: ARN of the ACM certificate (must be in us-east-1)
-  BucketRegion:
-    Type: String
-    Default: eu-north-1
-    Description: Region where this stack and the S3 bucket are deployed (deploy with --region matching this value)
 
 Resources:
   # ─── S3 Bucket for Portfolio Static Website (private) ──────────────────────

@@ -1,0 +1,79 @@
+# CLAUDE.md
+
+Guidance for AI coding agents working in this repository.
+
+## Project
+
+Personal developer portfolio of Krzysztof Szkudlarek, live at https://www.krzszk.pl. GitHub-inspired dark theme.
+
+- **Frontend:** Angular 21, standalone components, signals, OnPush, SCSS. Source in `src/app`. Static build, no SSR, no backend API.
+- **Content:** all portfolio content (about, experience, projects, skills, certificates, education, contact) lives in `src/app/shared/data/portfolio.data.ts`, typed by `portfolio.model.ts`. It is served through `PortfolioService`, which mimics an API (`of(...)` + simulated latency + `shareReplay`). Components never import the data file directly, so a real endpoint later changes one place.
+- **External data:** the GitHub contribution graph comes from a public third-party API (`environment.githubApiUrl`) through `GithubService`.
+- **Hosting:** AWS, region `eu-north-1`, stack `portfolio-2026` defined in `infrastructure/cloudformation.yaml`: private S3 bucket, CloudFront with Origin Access Control, custom domain `www.krzszk.pl`. The ACM certificate is in `us-east-1` (CloudFront requires it) and is passed in as a parameter.
+- **Language:** all site text, code, comments, tests and commit messages are in English.
+- **Accessibility:** the site targets WCAG 2.1 AA. Keep the skip link, semantic HTML, `aria-*` labels on icon-only links and buttons, visible focus styles and sufficient contrast.
+- **Costs:** the site runs on a near-zero budget. Always propose the cheapest solution that does the job (free tiers, pay-per-use, services already paid for) and recommend it first. Give the monthly cost of every paid option.
+
+## Commands
+
+- `npm start`: dev server on http://localhost:4200. The user often has one running already; reuse it.
+- `npx ng build`: run after every code change and fix any errors and budget warnings before finishing.
+- `npx ng test --watch=false`: Vitest unit tests. On Windows, run it from `C:\PROJECTS\portfolio_2026` with an uppercase drive letter.
+- `npm run backend:validate` (`sam validate --lint`) and `npm run backend:build` (`sam build`) are local and safe to run.
+- `npm run backend:deploy` (`sam deploy`, settings in `infrastructure/samconfig.toml`) and `npm run deploy:frontend` (build, sync to S3, invalidate CloudFront) change the live site: the user runs them.
+
+## Git workflow
+
+- Never commit without the user's explicit approval for that commit. Replies like "continue", or "yes" to a different question, are not approval.
+- Once approved, commit directly on `master` and push to `origin master`. Don't create branches.
+- Never commit `.claude/skills/` if it exists.
+- **This repository is public** and recruiters may read the code and history. Nothing secret or account-specific may ever reach git: no AWS keys, tokens, passwords, private keys, AWS account ids or ARNs with an account id. A leaked value stays in the history even after a later commit removes it.
+- Account-specific deploy settings live in the git-ignored `infrastructure/samconfig.toml`. Only `infrastructure/samconfig.example.toml`, with placeholders, is committed. Keep new account-specific values out of committed files the same way (read them from stack outputs or the git-ignored config).
+- The pre-commit hook `.githooks/pre-commit` (enabled with `git config core.hooksPath .githooks`) blocks secret patterns, AWS account ids in ARNs and files such as `.env`, `*.pem`, `credentials*`, `samconfig.toml` and `.aws-sam/`. Never bypass it with `--no-verify`. If it reports something, unstage it, stop and tell the user.
+- Before every commit, also read `git diff --cached` yourself for anything the hook can't catch (passwords, personal data, internal URLs). The public contact email and LinkedIn/GitHub links in `portfolio.data.ts` are intentional.
+
+## Angular code
+
+- If an Angular skill is installed (`angular-developer`), consult it before writing or reviewing Angular code.
+- Keep the project's existing file naming: `*.component.ts|html|scss`, `*.service.ts`, `*.helper.ts`, `*.model.ts`, `*.data.ts`. Component classes have no `Component` suffix (`About`, `ProjectCard`).
+- Every component uses `changeDetection: ChangeDetectionStrategy.OnPush`, `input()` / `output()` for bindings, and separate `templateUrl` / `styleUrl` files.
+- Use signals and `computed()` for derived state. Convert service observables with `toSignal`; treat `undefined` as "loading" and show the shared `app-spinner`. Use `effect()` only to sync to outside APIs, never to copy state between signals.
+- Routes are lazy-loaded with `loadComponent()` in `app.routes.ts`. Unknown paths redirect to `''`.
+- Prefer `inject(DOCUMENT)` / `DOCUMENT.defaultView` over the `document` / `window` globals in new code.
+- Put pure mapping or calculation logic in a `*.helper.ts` file beside the component, with a `*.helper.spec.ts` unit test (see `github-activity`).
+- Write minimal to no comments. At most one short line where the reason isn't obvious; put longer explanations in the reply or the commit message.
+
+## Component structure
+
+- `src/app/pages/`: route-level components (`overview`, `experience-page`, `projects-page`). A page template only lists its sections in visual order; it has no other markup.
+- `src/app/components/`: one folder per page section or layout part (`about`, `experience`, `projects`, `skills`, `github-activity`, `certificates`, `education`, `navbar`, `sidebar`, `background-mesh`). Section components inject `PortfolioService` and pick their slice of the data with `computed()`.
+- `src/app/shared/components/`: presentational UI used in two or more places (`project-card`, `experience-card`, `status-badge`, `web-link`, `spinner`). They take data only through `input()` and inject no services. When markup would repeat, extract a shared component instead of copying it.
+- `src/app/shared/services/`: `PortfolioService` (content), `GithubService` (contributions API), `ScrollService` (fragment scrolling with navbar offset).
+- To add or change content, edit `portfolio.data.ts` and, if the shape changes, `portfolio.model.ts`. Don't hard-code content in templates.
+- Icons are SVG files in `src/assets/icons/`; images in `src/assets/images/`. Font Awesome is also available.
+
+## Styles
+
+- SCSS with BEM naming: `.block`, `.block__element`, `.block--modifier`, written with `&__` and `&--` nesting. One block per component, named after its selector without `app-` (`app-project-card` → `.project-card`). Don't style a child component's classes from the parent; give the child an input or a modifier instead.
+- No styles in HTML: no `style="..."` attributes and no `[style.x]` / `[ngStyle]` for static styling. Switch styles with BEM modifier classes (`[class.block--active]`). Values that come from data and cannot be classes (the month `grid-column-start` in `github-activity`, `dateDotColor` in `experience`) are the exception.
+- Never hard-code design values. Use the shared partials in `src/styles`, imported with relative paths:
+  - `@use '../../../styles/variables' as *;`: colors (`$color-bg-primary`, `$color-text-link`, ...), typography (`$font-size-base`, `$font-weight-semibold`), spacing (`$spacing-base`, ...), radii, layout sizes, `$breakpoint-mobile`, `$transition-fast`.
+  - `@use '../../../styles/mixins' as *;`: `mobile` (no raw `@media` widths), `card`, `section-container`, `button-secondary`, `flex-center`, `flex-between`.
+  - Only 1px borders, 2px focus outlines and named component sizes (a variable at the top of the component file) stay literal.
+- If a value is missing from the partials, add a variable or mixin there rather than writing a literal in a component.
+
+## Infrastructure
+
+- The template is plain CloudFormation, deployed with the SAM CLI so the commands match the user's other projects. There are no Lambdas.
+- `deploy:frontend` (`scripts/deploy-frontend.mjs`) reads `BucketName`, `CloudFrontDistributionId` and `CloudFrontURL` from the stack outputs. Don't rename those outputs without updating the script.
+- Hashed `*.js` / `*.css` files are uploaded with a one-year immutable cache; everything else with `no-cache`. Old hashed files are kept so open tabs can still load lazy chunks.
+- The SPA fallback is done by CloudFront custom error responses (403/404 → `/index.html` with 200).
+- Deploying changes live AWS resources. Prepare templates and commands; the user runs or approves every deploy. Read-only AWS CLI calls (describe, get, list) are fine.
+- Before the user applies a stack update, tell them to check the change set. Stop if any resource shows `Replacement: True`; replacing the bucket or distribution takes the site down.
+- Never ask for or handle secrets (AWS access keys) in chat, code or git.
+
+## Browser testing (Playwright)
+
+- After testing, delete the `.playwright-mcp/` folder.
+- Leave the Playwright browser open between tasks; don't close it.
+- Check both the desktop layout and the mobile layout (below `$breakpoint-mobile`, 968px) after visual changes.
