@@ -50,6 +50,9 @@ __screenshots__/
 credentials*
 /infrastructure/samconfig.toml
 
+# Local roadmap
+/TODO.md
+
 # System files
 .DS_Store
 Thumbs.db

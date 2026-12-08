@@ -12,7 +12,7 @@ Personal developer portfolio of Krzysztof Szkudlarek, live at https://www.krzszk
 - **Hosting:** AWS, region `eu-north-1`, stack `portfolio-2026` defined in `infrastructure/cloudformation.yaml`: private S3 bucket, CloudFront with Origin Access Control, custom domain `www.krzszk.pl`, Route 53 hosted zone. A CloudFront Function 301-redirects the bare `krzszk.pl` to `www`. The ACM certificate is in `us-east-1` (CloudFront requires it) and is passed in as a parameter.
 - **Language:** all site text, code, comments, tests and commit messages are in English.
 - **Accessibility:** the site targets WCAG 2.1 AA. Keep the skip link, semantic HTML, `aria-*` labels on icon-only links and buttons, visible focus styles and sufficient contrast.
-- **Roadmap:** `TODO.md`. Tick items off and add newly found work there as tasks are done.
+- **Roadmap:** `TODO.md`, local only and git-ignored. Tick items off and add newly found work there as tasks are done.
 - **Costs:** the site runs on a near-zero budget. Always propose the cheapest solution that does the job (free tiers, pay-per-use, services already paid for) and recommend it first. Give the monthly cost of every paid option.
 
 ## Commands
