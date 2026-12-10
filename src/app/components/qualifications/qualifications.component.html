@@ -2,14 +2,14 @@
   <app-section-heading
     index="06"
     command="gpg --verify credentials/*"
-    title="Certified and educated"
+    heading="Certified and educated"
     headingId="qualifications-title" />
 
   @if (loading()) {
     <app-spinner label="Loading credentials…" />
   } @else {
     <div class="qualifications">
-      <app-window title="credentials/certificates">
+      <app-window label="credentials/certificates">
         <span windowMeta>{{ certificates().length }} files</span>
         <h3 class="qualifications__heading">Certificates</h3>
         <ul class="qualifications__list">
@@ -33,7 +33,7 @@
         </ul>
       </app-window>
 
-      <app-window title="EDUCATION.md">
+      <app-window label="EDUCATION.md">
         <h3 class="qualifications__heading">Education</h3>
         <div class="qualifications__list">
           @for (item of education(); track item.title) {

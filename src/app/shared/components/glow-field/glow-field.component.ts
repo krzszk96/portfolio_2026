@@ -9,18 +9,17 @@ import {
   input,
   viewChild
 } from '@angular/core';
-import { GlowGrid, cellSize, generateGlowLevels } from './glow-field.helper';
+import { GlowGrid, cellSize, generateGlowLevels, rowCount } from './glow-field.helper';
 
 export type GlowFieldVariant = 'hero' | 'page' | 'lost';
 
 const GRIDS: Record<GlowFieldVariant, { desktop: GlowGrid; mobile: GlowGrid }> = {
-  hero: { desktop: { cols: 44, rows: 18, gap: 6 }, mobile: { cols: 30, rows: 14, gap: 4 } },
-  page: { desktop: { cols: 34, rows: 14, gap: 6 }, mobile: { cols: 22, rows: 10, gap: 4 } },
-  lost: { desktop: { cols: 48, rows: 22, gap: 6 }, mobile: { cols: 18, rows: 34, gap: 4 } }
+  hero: { desktop: { cols: 44, gap: 6 }, mobile: { cols: 30, gap: 4 } },
+  page: { desktop: { cols: 34, gap: 6 }, mobile: { cols: 22, gap: 4 } },
+  lost: { desktop: { cols: 48, gap: 6 }, mobile: { cols: 18, gap: 4 } }
 };
 
 const SEED = 11;
-const MOBILE_QUERY = '(max-width: 968px)';
 const RADIUS = 3;
 
 @Component({
@@ -65,18 +64,20 @@ export class GlowField {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, width, height);
 
+    const style = view.getComputedStyle(this.host.nativeElement);
+    const mobileQuery = `(max-width: ${style.getPropertyValue('--glow-mobile-max').trim()})`;
     const grids = GRIDS[this.variant()];
-    const grid = view.matchMedia(MOBILE_QUERY).matches ? grids.mobile : grids.desktop;
+    const grid = view.matchMedia(mobileQuery).matches ? grids.mobile : grids.desktop;
     const size = cellSize(width, grid);
     const step = size + grid.gap;
-    const top = (height - (grid.rows * step - grid.gap)) / 2;
+    const rows = rowCount(height, size, grid.gap);
+    const top = (height - (rows * step - grid.gap)) / 2;
 
-    const style = view.getComputedStyle(this.host.nativeElement);
     const colors = [0, 1, 2, 3, 4].map(l => style.getPropertyValue(`--glow-level-${l}`).trim());
     const glows = [0, 0, 0, 10, 16];
     const glowColors = ['', '', '', style.getPropertyValue('--glow-shadow-3'), style.getPropertyValue('--glow-shadow-4')];
 
-    generateGlowLevels(grid.cols, grid.rows, SEED).forEach((level, i) => {
+    generateGlowLevels(grid.cols, rows, SEED).forEach((level, i) => {
       const x = (i % grid.cols) * step;
       const y = top + Math.floor(i / grid.cols) * step;
       ctx.shadowBlur = glows[level];

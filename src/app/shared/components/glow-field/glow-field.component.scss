@@ -1,6 +1,9 @@
 @use '../../../../styles/variables' as *;
 @use '../../../../styles/mixins' as *;
 
+$page-bleed: 20px;
+$page-height-mobile: 260px;
+
 :host {
   --glow-level-0: #{$color-cell-empty};
   --glow-level-1: #{$color-green-1};
@@ -9,6 +12,7 @@
   --glow-level-4: #{$color-green-4};
   --glow-shadow-3: rgba($color-green-3, 0.45);
   --glow-shadow-4: rgba($color-green-4, 0.7);
+  --glow-mobile-max: #{$breakpoint-mobile};
 
   position: absolute;
   display: block;
@@ -16,25 +20,24 @@
 }
 
 :host(.glow-field--hero) {
-  inset: -40px -10% 0 34%;
+  inset: 0 -10% 0 34%;
   mask-image: radial-gradient(ellipse 60% 70% at 62% 50%, #000 30%, transparent 75%);
 
   @include mobile {
-    inset: auto -30% 0 -30%;
-    height: 420px;
-    opacity: 0.8;
+    inset: 0 -30%;
+    opacity: 0.45;
     mask-image: radial-gradient(ellipse 60% 60% at 60% 50%, #000 20%, transparent 75%);
   }
 }
 
 :host(.glow-field--page) {
-  inset: -20px -6% -20px 48%;
+  inset: (-$page-bleed) -6% (-$page-bleed) 48%;
   opacity: 0.85;
   mask-image: radial-gradient(ellipse 55% 75% at 65% 50%, #000 20%, transparent 72%);
 
   @include mobile {
     inset: -10% -40% auto 10%;
-    height: 260px;
+    height: $page-height-mobile;
     opacity: 0.55;
   }
 }

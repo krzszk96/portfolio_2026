@@ -41,4 +41,10 @@ describe('about.helper', () => {
     expect(role.find(token => token.kind === 'property')?.text).toBe('role');
     expect(role.find(token => token.kind === 'string')?.text).toBe("'Front-end developer'");
   });
+
+  it('should escape quotes and backslashes in strings', () => {
+    const lines = buildProfileCode({ ...profile, based: "Kraków's C:\\centre" }).map(lineText);
+
+    expect(lines[2]).toBe("  based: 'Kraków\\'s C:\\\\centre',");
+  });
 });

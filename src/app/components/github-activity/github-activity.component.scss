@@ -8,6 +8,7 @@ $arrow-size: 10px;
 $total-size: 88px;
 $total-size-mobile: 64px;
 $mobile-graph-width: 640px;
+$summary-width: 240px;
 $levels: (
   none: transparent,
   0: $color-cell-empty,
@@ -23,7 +24,7 @@ $levels: (
 
 .activity {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-columns: $summary-width minmax(0, 1fr);
   gap: $spacing-3xl;
   align-items: center;
   padding: $spacing-xl $spacing-xl $spacing-xl;
@@ -44,7 +45,7 @@ $levels: (
     line-height: 0.9;
     letter-spacing: -0.04em;
     color: $color-green-4;
-    text-shadow: 0 0 40px rgba($color-green-4, 0.45);
+    text-shadow: 0 0 $glow-blur-lg rgba($color-green-4, 0.45);
 
     @include mobile {
       font-size: $total-size-mobile;
@@ -135,10 +136,10 @@ $levels: (
   &__cell {
     position: relative;
     aspect-ratio: 1;
-    border-radius: 2px;
+    border-radius: $border-radius-2xs;
 
     &--level-4 {
-      box-shadow: 0 0 6px rgba($color-green-4, 0.6);
+      box-shadow: 0 0 $glow-blur-sm rgba($color-green-4, 0.6);
     }
 
     &--selected {
@@ -160,7 +161,7 @@ $levels: (
     font-size: $font-size-xs;
     font-weight: $font-weight-semibold;
     white-space: nowrap;
-    box-shadow: 0 8px 24px rgba($color-shadow, 0.4);
+    box-shadow: $shadow-tooltip;
     pointer-events: none;
 
     &::after {
@@ -216,7 +217,7 @@ $levels: (
   &__swatch {
     width: $swatch-size;
     height: $swatch-size;
-    border-radius: 2px;
+    border-radius: $border-radius-2xs;
   }
 
   &__sr-only {

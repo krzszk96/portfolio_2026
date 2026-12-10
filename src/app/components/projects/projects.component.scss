@@ -46,12 +46,12 @@ $dot-size: 10px;
 
   &__card {
     flex: 1;
+    border-radius: $border-radius-xl;
     transition: transform $transition-fast, box-shadow $transition-fast;
 
     &:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 0 0 1px rgba($color-green-4, 0.3), $shadow-float, 0 0 50px rgba($color-green-4, 0.1);
-      border-radius: $border-radius-xl;
+      transform: translateY(-$spacing-xs);
+      box-shadow: 0 0 0 1px rgba($color-green-4, 0.3), $shadow-float, 0 0 $glow-blur-lg rgba($color-green-4, 0.1);
     }
   }
 
@@ -59,7 +59,7 @@ $dot-size: 10px;
     @include display($font-size-xl, 122%);
     line-height: 1;
     color: $color-text-primary;
-    text-shadow: 0 2px 18px rgba($color-shadow, 0.6);
+    text-shadow: 0 $spacing-2xs $glow-blur-md rgba($color-shadow, 0.6);
   }
 
   &__body {

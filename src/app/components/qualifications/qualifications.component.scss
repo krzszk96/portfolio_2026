@@ -4,6 +4,8 @@
 $badge-size: 64px;
 $badge-size-mobile: 52px;
 $icon-size: 28px;
+$image-size: 52px;
+$image-size-mobile: 42px;
 
 :host {
   @include section;
@@ -57,7 +59,7 @@ $icon-size: 28px;
     width: $badge-size;
     height: $badge-size;
     border: 1px solid $color-border-default;
-    border-radius: 14px;
+    border-radius: $border-radius-lg;
     background: $color-bg-tertiary;
 
     &--round {
@@ -71,12 +73,12 @@ $icon-size: 28px;
   }
 
   &__image {
-    width: 52px;
-    height: 52px;
+    width: $image-size;
+    height: $image-size;
 
     @include mobile {
-      width: 42px;
-      height: 42px;
+      width: $image-size-mobile;
+      height: $image-size-mobile;
     }
   }
 

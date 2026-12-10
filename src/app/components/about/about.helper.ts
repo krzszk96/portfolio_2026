@@ -14,7 +14,7 @@ export interface CodeLine {
 
 const t = (kind: CodeTokenKind, text: string): CodeToken => ({ kind, text });
 const indent = (level: number) => t('plain', '  '.repeat(level));
-const str = (value: string) => t('string', `'${value}'`);
+const str = (value: string) => t('string', `'${value.replace(/[\\']/g, '\\$&')}'`);
 
 function property(level: number, key: string, value: CodeToken[]): CodeToken[] {
   return [indent(level), t('property', key), t('plain', ': '), ...value];

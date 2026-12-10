@@ -2,6 +2,7 @@
 @use '../../../styles/mixins' as *;
 
 $rail-width: 3px;
+$status-dot: 7px;
 
 :host {
   @include section;
@@ -24,11 +25,11 @@ $rail-width: 3px;
 
     &::before {
       content: '';
-      width: 7px;
-      height: 7px;
+      width: $status-dot;
+      height: $status-dot;
       border-radius: 50%;
       background: currentColor;
-      box-shadow: 0 0 8px currentColor;
+      box-shadow: 0 0 $glow-blur-sm currentColor;
     }
   }
 
@@ -45,7 +46,7 @@ $rail-width: 3px;
       width: $rail-width;
       border-radius: 0 $rail-width $rail-width 0;
       background: var(--rail);
-      box-shadow: 0 0 16px var(--rail);
+      box-shadow: 0 0 $glow-blur-md var(--rail);
     }
   }
 

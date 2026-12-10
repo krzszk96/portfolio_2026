@@ -1,12 +1,12 @@
 <section aria-labelledby="skills-title">
-  <app-section-heading index="04" command="npm ls --all" title="Toolbox" headingId="skills-title" />
+  <app-section-heading index="04" command="npm ls --all" heading="Toolbox" headingId="skills-title" />
 
   @if (loading()) {
     <app-spinner label="Loading skills…" />
   } @else {
     <div class="skills">
       @for (category of categories(); track category.tree.name) {
-        <app-window [title]="category.tree.name">
+        <app-window [label]="category.tree.name">
           <div class="skills__body">
             <h3 class="skills__title">{{ category.title }}</h3>
             <p class="skills__command" aria-hidden="true"><span class="skills__prompt">$</span> npm ls --depth=0</p>

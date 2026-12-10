@@ -12,7 +12,7 @@ import { Prompt } from '../prompt/prompt.component';
 export class SectionHeading {
   index = input.required<string>();
   command = input.required<string>();
-  title = input.required<string>();
+  heading = input.required<string>();
   headingId = input.required<string>();
   link = input<string>();
   linkLabel = input<string>();

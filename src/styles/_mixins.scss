@@ -7,6 +7,12 @@
   }
 }
 
+@mixin small {
+  @media (max-width: $breakpoint-small) {
+    @content;
+  }
+}
+
 // Desktop widths too narrow for side-by-side hero content.
 @mixin narrow {
   @media (max-width: $breakpoint-narrow) {

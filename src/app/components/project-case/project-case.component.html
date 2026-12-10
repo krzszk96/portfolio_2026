@@ -1,5 +1,5 @@
 @let p = project();
-<app-browser-window [url]="url()" [state]="p.state" [longStatus]="true">
+<app-browser-window [id]="p.id" [url]="url()" [state]="p.state" [longStatus]="true">
   <article class="project-case" [attr.aria-labelledby]="p.id + '-title'">
     <app-project-cover variant="case" [image]="p.cover" [accent]="p.accentColor">
       <h3 class="project-case__title" [id]="p.id + '-title'">{{ p.title }}</h3>
@@ -37,7 +37,7 @@
       </div>
 
       @if (p.terminal; as terminal) {
-        <app-window class="project-case__terminal" [title]="terminal.title + ' — zsh'" aria-hidden="true">
+        <app-window class="project-case__terminal" [label]="terminal.title + ' — zsh'" aria-hidden="true">
           <div class="project-case__lines">
             @for (line of terminal.lines; track $index) {
               <div [class]="'project-case__line project-case__line--' + line.kind">{{ line.text }}</div>

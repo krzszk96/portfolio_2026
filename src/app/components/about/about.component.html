@@ -1,21 +1,20 @@
 @if (about(); as about) {
   <section class="about" aria-labelledby="about-title">
-    <div>
+    <div class="about__intro">
       <app-prompt path="01" command="cat about.ts" />
       <h2 class="about__title" id="about-title">About me</h2>
       <p class="about__statement">
         {{ about.statement }} <span class="about__dim">{{ about.statementDim }}</span>
       </p>
-      <dl class="about__stats">
-        @for (stat of about.stats; track stat.label) {
-          <div class="about__stat">
-            <dt class="about__stat-label">{{ stat.label }}</dt>
-            <dd class="about__stat-value">
-              {{ stat.value }}@if (stat.suffix) {<span class="about__stat-suffix">{{ stat.suffix }}</span>}
-            </dd>
-          </div>
+      <ul class="about__highlights">
+        @for (item of about.highlights; track item.title) {
+          <li class="about__highlight">
+            <app-icon class="about__highlight-icon" name="check" />
+            <span class="about__highlight-title">{{ item.title }}</span>
+            <span class="about__highlight-detail">{{ item.detail }}</span>
+          </li>
         }
-      </dl>
+      </ul>
     </div>
 
     <app-window aria-hidden="true">

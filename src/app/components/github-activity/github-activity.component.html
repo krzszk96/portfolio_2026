@@ -2,11 +2,11 @@
   <app-section-heading
     index="05"
     [command]="'gh api users/' + username + '/contributions'"
-    title="Commit history"
+    heading="Commit history"
     headingId="activity-title"
   />
 
-  <app-window [title]="'github.com/' + username">
+  <app-window [label]="'github.com/' + username">
     @if (!loading() && !error()) {
       <app-http-status windowMeta />
     }
@@ -46,7 +46,7 @@
                   <span>{{ label }}</span>
                 }
               </div>
-              <div class="activity__grid">
+              <div class="activity__grid" (mouseleave)="selectDay(null)">
                 @for (week of weeks(); track $index; let w = $index) {
                   @for (day of week.days; track $index) {
                     <span

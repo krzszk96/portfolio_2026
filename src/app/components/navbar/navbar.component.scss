@@ -3,6 +3,10 @@
 
 // Puts the active-tab underline on the navbar's bottom border.
 $underline-offset: 15px;
+$logo-size: 26px;
+$underline-height: 2px;
+$burger-size: 38px;
+$indicator-width: 3px;
 
 :host {
   position: sticky;
@@ -11,7 +15,7 @@ $underline-offset: 15px;
   display: block;
   border-bottom: 1px solid $color-border-soft;
   background: rgba($color-bg-primary, 0.8);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur($backdrop-blur-strong);
 }
 
 .navbar {
@@ -38,8 +42,8 @@ $underline-offset: 15px;
   }
 
   &__logo {
-    width: 26px;
-    height: 26px;
+    width: $logo-size;
+    height: $logo-size;
   }
 
   &__tabs {
@@ -78,10 +82,10 @@ $underline-offset: 15px;
         left: $spacing-md;
         right: $spacing-md;
         bottom: -$underline-offset;
-        height: 2px;
-        border-radius: 2px;
+        height: $underline-height;
+        border-radius: $border-radius-2xs;
         background: $color-green-4;
-        box-shadow: 0 0 10px rgba($color-green-4, 0.8);
+        box-shadow: 0 0 $glow-blur-sm rgba($color-green-4, 0.8);
       }
     }
   }
@@ -101,8 +105,8 @@ $underline-offset: 15px;
 
   &__burger {
     display: none;
-    width: 38px;
-    height: 38px;
+    width: $burger-size;
+    height: $burger-size;
     border: 1px solid $color-border-default;
     border-radius: $border-radius-md;
     background: none;
@@ -132,7 +136,7 @@ $underline-offset: 15px;
     align-items: center;
     gap: $spacing-md;
     padding: $spacing-md $spacing-xl;
-    border-left: 3px solid transparent;
+    border-left: $indicator-width solid transparent;
     color: $color-text-primary;
     font-size: $font-size-base;
 
@@ -150,7 +154,7 @@ $underline-offset: 15px;
 @keyframes slide-down {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-$spacing-sm);
   }
   to {
     opacity: 1;

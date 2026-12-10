@@ -10,14 +10,15 @@
         <div class="contact__actions">
           <a class="contact__button contact__button--primary" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
           @for (social of contact.socials; track social.platform) {
-            <a class="contact__button" [href]="social.href" target="_blank" rel="noopener noreferrer" [attr.aria-label]="social.ariaLabel">
-              {{ social.label }}
+            <a class="contact__button contact__button--social" [href]="social.href" target="_blank" rel="noopener noreferrer" [attr.aria-label]="social.ariaLabel">
+              <app-icon [name]="social.platform" />
+              <span class="contact__button-label">{{ social.label }}</span>
             </a>
           }
         </div>
       </div>
 
-      <app-window class="contact__terminal" title="contact — zsh" aria-hidden="true">
+      <app-window class="contact__terminal" label="contact — zsh" aria-hidden="true">
         <div class="contact__lines">
           <div><span class="contact__path">~/krzszk96</span> $ whoami</div>
           <div>{{ contact.name }}, {{ contact.role }}</div>

@@ -1,48 +1,48 @@
 <section class="hero" aria-labelledby="hero-title">
-  <app-glow-field variant="hero" />
-
   @if (hero(); as hero) {
-    <div class="hero__inner">
-      <div class="hero__who">
-        <img class="hero__avatar" [src]="hero.avatar" alt="" width="64" height="64" fetchpriority="high" />
-        <div>
-          <p class="hero__name">{{ hero.name }}</p>
-          <p class="hero__tagline">{{ hero.tagline }}</p>
+    <div class="hero__stage">
+      <app-glow-field variant="hero" />
+
+      <div class="hero__inner">
+        <div class="hero__who">
+          <img class="hero__avatar" [src]="hero.avatar" alt="" width="64" height="64" fetchpriority="high" />
+          <div>
+            <p class="hero__name">{{ hero.name }}</p>
+            <p class="hero__tagline">{{ hero.tagline }}</p>
+          </div>
+          <span class="hero__status"><span class="hero__status-dot" aria-hidden="true"></span>{{ hero.availability }}</span>
         </div>
-        <span class="hero__status"><span class="hero__status-dot" aria-hidden="true"></span>{{ hero.availability }}</span>
-      </div>
 
-      <h1 class="hero__title" id="hero-title">
-        {{ hero.headline }} <span class="hero__dim">{{ hero.headlineDim }}</span>
-      </h1>
-      <p class="hero__intro">{{ hero.intro }}</p>
+        <h1 class="hero__title" id="hero-title">
+          {{ hero.headline }} <span class="hero__dim">{{ hero.headlineDim }}</span>
+        </h1>
+        <p class="hero__intro">{{ hero.intro }}</p>
 
-      @if (contact(); as contact) {
-        <div class="hero__actions">
-          <a class="hero__button hero__button--primary" [href]="'mailto:' + contact.email">Email me</a>
-          @for (social of socials(); track social.platform) {
-            <a class="hero__button" [href]="social.href" target="_blank" rel="noopener noreferrer" [attr.aria-label]="social.ariaLabel">
-              @if (social.platform === 'github') {
-                <app-icon name="github" />
-              }
-              {{ social.label }}
-            </a>
-          }
-        </div>
-      }
-    </div>
-
-    <aside class="hero__card" aria-label="Current work">
-      <div class="hero__card-top">
-        <span class="hero__card-branch">{{ hero.commitCard.branch }}</span>
-        <span>{{ hero.commitCard.repo }}</span>
-      </div>
-      <p class="hero__card-message">{{ hero.commitCard.message }}</p>
-      <ul class="hero__card-tags">
-        @for (tag of hero.commitCard.tags; track tag) {
-          <li>{{ tag }}</li>
+        @if (contact(); as contact) {
+          <div class="hero__actions">
+            <a class="hero__button hero__button--primary" [href]="'mailto:' + contact.email">Email me</a>
+            @for (social of socials(); track social.platform) {
+              <a class="hero__button hero__button--social" [href]="social.href" target="_blank" rel="noopener noreferrer" [attr.aria-label]="social.ariaLabel">
+                <app-icon [name]="social.platform" />
+                <span class="hero__button-label">{{ social.label }}</span>
+              </a>
+            }
+          </div>
         }
-      </ul>
-    </aside>
+      </div>
+
+      <div class="hero__card" aria-hidden="true">
+        <div class="hero__card-top">
+          <span class="hero__card-branch">{{ hero.commitCard.branch }}</span>
+          <span>{{ hero.commitCard.repo }}</span>
+        </div>
+        <p class="hero__card-message">{{ hero.commitCard.message }}</p>
+        <ul class="hero__card-tags">
+          @for (tag of hero.commitCard.tags; track tag) {
+            <li>{{ tag }}</li>
+          }
+        </ul>
+      </div>
+    </div>
   }
 </section>

@@ -3,9 +3,13 @@
 
 $avatar-size: 64px;
 $card-width: 380px;
-$card-offset: 120px;
 $hero-padding-top: 88px;
 $hero-padding-bottom: 96px;
+$fade-height: 160px;
+$avatar-ring-gap: 3px;
+$avatar-ring: 2px;
+$pulse-size: 8px;
+$pulse-ring: 4px;
 
 :host {
   display: block;
@@ -20,13 +24,17 @@ $hero-padding-bottom: 96px;
     content: '';
     position: absolute;
     inset: auto 0 0;
-    height: 160px;
+    height: $fade-height;
     background: linear-gradient(transparent, $color-bg-primary);
     pointer-events: none;
   }
 
   @include mobile {
     padding: $spacing-3xl 0 $spacing-5xl;
+  }
+
+  &__stage {
+    position: relative;
   }
 
   &__inner {
@@ -48,7 +56,7 @@ $hero-padding-bottom: 96px;
     height: $avatar-size;
     border-radius: 50%;
     object-fit: cover;
-    box-shadow: 0 0 0 3px $color-bg-primary, 0 0 0 5px $color-green-3;
+    box-shadow: 0 0 0 $avatar-ring-gap $color-bg-primary, 0 0 0 ($avatar-ring-gap + $avatar-ring) $color-green-3;
   }
 
   &__name {
@@ -77,11 +85,11 @@ $hero-padding-bottom: 96px;
   }
 
   &__status-dot {
-    width: 8px;
-    height: 8px;
+    width: $pulse-size;
+    height: $pulse-size;
     border-radius: 50%;
     background: $color-green-4;
-    box-shadow: 0 0 0 4px rgba($color-green-4, 0.18);
+    box-shadow: 0 0 0 $pulse-ring rgba($color-green-4, 0.18);
   }
 
   &__title {
@@ -115,43 +123,53 @@ $hero-padding-bottom: 96px;
 
   &__actions {
     display: flex;
-    flex-wrap: wrap;
     gap: $spacing-md;
     margin-top: $spacing-3xl;
+
+    @include mobile {
+      gap: $spacing-sm;
+    }
   }
 
   &__button {
     @include button-ghost;
+    white-space: nowrap;
 
     &--primary {
       @include button-primary;
+    }
+
+    &--social {
+      position: relative;
+      flex-shrink: 0;
+
+      @include small {
+        padding: $spacing-md;
+      }
+    }
+  }
+
+  &__button-label {
+    @include small {
+      @include visually-hidden;
     }
   }
 
   &__card {
     position: absolute;
     z-index: 3;
-    right: $page-padding;
-    bottom: $card-offset;
+    right: max(#{$page-padding}, calc((100% - #{$max-content-width}) / 2 + #{$page-padding}));
+    bottom: 0;
     width: $card-width;
     padding: $spacing-base $spacing-base;
     border: 1px solid $color-border-default;
     border-radius: $border-radius-lg;
     background: rgba($color-bg-secondary, 0.9);
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur($backdrop-blur);
     box-shadow: $shadow-float;
 
     @include narrow {
-      position: relative;
-      right: auto;
-      bottom: auto;
-      z-index: 2;
-      margin: $spacing-3xl $page-padding 0;
-    }
-
-    @include mobile {
-      width: auto;
-      margin: $spacing-3xl $page-padding-mobile 0;
+      display: none;
     }
   }
 

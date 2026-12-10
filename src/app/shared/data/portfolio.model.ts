@@ -96,10 +96,9 @@ export interface Hero {
   commitCard: CommitCard;
 }
 
-export interface AboutStat {
-  value: string;
-  suffix?: string;
-  label: string;
+export interface AboutHighlight {
+  title: string;
+  detail: string;
 }
 
 export interface AboutProfile {
@@ -113,7 +112,7 @@ export interface AboutProfile {
 export interface About {
   statement: string;
   statementDim: string;
-  stats: AboutStat[];
+  highlights: AboutHighlight[];
   profile: AboutProfile;
 }
 
@@ -149,13 +148,11 @@ export interface SkillCategory {
   skills: SkillTag[];
 }
 
-export type CertificateBadge = 'aws' | 'shield';
 
 export interface Certificate {
   title: string;
   issuer: string;
   date: string;
-  badge: CertificateBadge;
   image?: string;
 }
 

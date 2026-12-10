@@ -5,6 +5,9 @@ $side-width: 300px;
 $logo-size: 56px;
 $pr-icon-size: 28px;
 $commit-dot: 10px;
+$rail-width: 3px;
+$status-dot: 7px;
+$timeline-width: 2px;
 
 :host {
   @include page-wrap;
@@ -42,9 +45,9 @@ $commit-dot: 10px;
       content: '';
       position: absolute;
       inset: 0 auto 0 0;
-      width: 3px;
+      width: $rail-width;
       background: var(--rail);
-      box-shadow: 0 0 18px var(--rail);
+      box-shadow: 0 0 $glow-blur-md var(--rail);
     }
 
     @include mobile {
@@ -60,7 +63,7 @@ $commit-dot: 10px;
     width: $logo-size;
     height: $logo-size;
     border: 1px solid $color-border-default;
-    border-radius: 14px;
+    border-radius: $border-radius-lg;
     background: $color-bg-tertiary;
     font-size: $font-size-lg;
     font-stretch: $font-stretch-widest;
@@ -107,11 +110,11 @@ $commit-dot: 10px;
 
     &::before {
       content: '';
-      width: 7px;
-      height: 7px;
+      width: $status-dot;
+      height: $status-dot;
       border-radius: 50%;
       background: currentColor;
-      box-shadow: 0 0 8px currentColor;
+      box-shadow: 0 0 $glow-blur-sm currentColor;
     }
   }
 
@@ -164,7 +167,7 @@ $commit-dot: 10px;
     align-items: start;
     padding: $spacing-md $spacing-base;
     border: 1px solid $color-border-default;
-    border-radius: 10px;
+    border-radius: $border-radius-md;
     background: $color-bg-overlay;
   }
 
@@ -206,7 +209,7 @@ $commit-dot: 10px;
       left: $spacing-sm;
       top: $spacing-md;
       bottom: $spacing-md;
-      width: 2px;
+      width: $timeline-width;
       background: $color-border-default;
     }
   }
@@ -233,7 +236,7 @@ $commit-dot: 10px;
     &:first-child::before {
       border-color: $color-green-4;
       background: $color-green-4;
-      box-shadow: 0 0 10px rgba($color-green-4, 0.8);
+      box-shadow: 0 0 $glow-blur-sm rgba($color-green-4, 0.8);
     }
   }
 }

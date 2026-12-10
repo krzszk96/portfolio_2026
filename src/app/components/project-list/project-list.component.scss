@@ -24,7 +24,7 @@
     gap: $spacing-xs;
     padding: $spacing-xs;
     border: 1px solid $color-border-default;
-    border-radius: 10px;
+    border-radius: $border-radius-md;
     background: $color-bg-secondary;
 
     @include mobile {
@@ -39,7 +39,7 @@
     gap: $spacing-sm;
     padding: $spacing-sm $spacing-md;
     border: 0;
-    border-radius: 7px;
+    border-radius: $border-radius-sm;
     background: none;
     color: $color-text-secondary;
     font: inherit;

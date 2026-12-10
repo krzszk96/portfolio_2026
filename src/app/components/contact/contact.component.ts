@@ -1,12 +1,13 @@
 import { Component, ChangeDetectionStrategy, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { Icon } from '../../shared/components/icon/icon.component';
 import { Prompt } from '../../shared/components/prompt/prompt.component';
 import { Window } from '../../shared/components/window/window.component';
 import { PortfolioService } from '../../shared/services/portfolio.service';
 
 @Component({
   selector: 'app-contact',
-  imports: [Prompt, Window],
+  imports: [Icon, Prompt, Window],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

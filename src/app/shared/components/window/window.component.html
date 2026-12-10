@@ -3,8 +3,8 @@
     <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
   }
   <ng-content select="[windowBar]" />
-  @if (title()) {
-    <span class="window__title">{{ title() }}</span>
+  @if (label()) {
+    <span class="window__title">{{ label() }}</span>
   }
   <span class="window__meta">
     <ng-content select="[windowMeta]" />

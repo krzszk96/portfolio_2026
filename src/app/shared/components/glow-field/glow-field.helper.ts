@@ -2,7 +2,6 @@ export type GlowLevel = 0 | 1 | 2 | 3 | 4;
 
 export interface GlowGrid {
   cols: number;
-  rows: number;
   gap: number;
 }
 
@@ -37,4 +36,8 @@ export function generateGlowLevels(cols: number, rows: number, seed: number): Gl
 
 export function cellSize(width: number, grid: GlowGrid): number {
   return Math.max(0, (width - grid.gap * (grid.cols - 1)) / grid.cols);
+}
+
+export function rowCount(height: number, size: number, gap: number): number {
+  return size > 0 ? Math.max(0, Math.floor((height + gap) / (size + gap))) : 0;
 }

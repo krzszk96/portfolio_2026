@@ -12,7 +12,7 @@ export type WindowVariant = 'terminal' | 'panel';
   }
 })
 export class Window {
-  title = input('');
+  label = input('');
   dots = input(true);
   variant = input<WindowVariant>('terminal');
 }

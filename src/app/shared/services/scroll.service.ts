@@ -1,4 +1,4 @@
-import { Injectable, DestroyRef, inject } from '@angular/core';
+import { Injectable, DOCUMENT, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
@@ -7,7 +7,7 @@ import { filter } from 'rxjs';
 export class ScrollService {
   private router = inject(Router);
   private destroyRef = inject(DestroyRef);
-  private navbarHeight = 80;
+  private document = inject(DOCUMENT);
 
   init() {
     this.router.events
@@ -25,11 +25,7 @@ export class ScrollService {
 
   private scrollToFragment(fragment: string) {
     setTimeout(() => {
-      const el = document.getElementById(fragment);
-      if (el) {
-        const top = el.getBoundingClientRect().top + window.scrollY - this.navbarHeight;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
+      this.document.getElementById(fragment)?.scrollIntoView({ behavior: 'smooth' });
     }, 100);
   }
 }

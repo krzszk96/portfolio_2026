@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { cellSize, generateGlowLevels, levelFor, seededRandom } from './glow-field.helper';
+import { cellSize, generateGlowLevels, levelFor, rowCount, seededRandom } from './glow-field.helper';
 
 describe('glow-field.helper', () => {
   it('should repeat the same sequence for the same seed', () => {
@@ -33,7 +33,13 @@ describe('glow-field.helper', () => {
   });
 
   it('should fit the columns and gaps into the width', () => {
-    expect(cellSize(100, { cols: 5, rows: 1, gap: 5 })).toBe(16);
-    expect(cellSize(10, { cols: 5, rows: 1, gap: 5 })).toBe(0);
+    expect(cellSize(100, { cols: 5, gap: 5 })).toBe(16);
+    expect(cellSize(10, { cols: 5, gap: 5 })).toBe(0);
+  });
+
+  it('should fit as many whole rows as the height allows', () => {
+    expect(rowCount(100, 16, 5)).toBe(5);
+    expect(rowCount(99, 16, 5)).toBe(4);
+    expect(rowCount(100, 0, 5)).toBe(0);
   });
 });

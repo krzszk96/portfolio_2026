@@ -30,11 +30,11 @@ export const PORTFOLIO_DATA: Portfolio = {
     statement: 'I build Angular front ends backed by AWS serverless services,',
     statementDim:
       'and I use AI tooling to ship them faster without cutting corners on architecture, state or accessibility.',
-    stats: [
-      { value: '4', suffix: '+', label: 'years of Angular' },
-      { value: '5', label: 'products built' },
-      { value: '2', label: 'certifications' },
-      { value: 'AA', label: 'WCAG 2.1 target' }
+    highlights: [
+      { title: 'lot.com', detail: 'booking engine, live' },
+      { title: 'A/B testing', detail: 'technical owner' },
+      { title: 'AWS Certified', detail: 'Cloud Practitioner' },
+      { title: 'WCAG 2.1 AA', detail: 'a11y by default' }
     ],
     profile: {
       role: 'Front-end developer',
@@ -152,14 +152,12 @@ export const PORTFOLIO_DATA: Portfolio = {
       title: 'AWS Certified Cloud Practitioner',
       issuer: 'Amazon Web Services',
       date: 'Issued Oct 2026',
-      badge: 'aws',
       image: '/assets/images/certificates/aws-cloud-practitioner.png'
     },
     {
       title: 'WCAG 2.1 (AA) Application on Websites',
       issuer: 'Widzialni.eu',
-      date: 'Issued Sep 2024',
-      badge: 'shield'
+      date: 'Issued Sep 2024'
     }
   ],
   education: [
@@ -441,9 +439,9 @@ export const PORTFOLIO_DATA: Portfolio = {
       title: 'Experience',
       intro: 'Four years on lot.com at LOT Polish Airlines, and a serverless contract alongside it since 2023.',
       stats: [
-        { value: '4+ yrs', label: 'Angular in production' },
-        { value: '2', label: 'roles in parallel' },
-        { value: 'lot.com', label: 'booking engine, live' }
+        { value: '4+ yrs', label: 'Angular on lot.com' },
+        { value: 'Owner', label: 'A/B testing on lot.com' },
+        { value: 'AWS', label: 'serverless, after hours' }
       ]
     },
     projects: {
@@ -451,9 +449,9 @@ export const PORTFOLIO_DATA: Portfolio = {
       title: 'Projects',
       intro: "Work I've shipped for LOT Polish Airlines and Lincoms, and products I build on my own, end to end.",
       stats: [
-        { value: '5', label: 'projects' },
-        { value: '4', label: 'live in production' },
-        { value: '2', label: 'built solo, end to end' }
+        { value: 'lot.com', label: 'booking engine, live' },
+        { value: 'AWS', label: 'serverless back ends' },
+        { value: 'Solo', label: 'products, end to end' }
       ]
     }
   },

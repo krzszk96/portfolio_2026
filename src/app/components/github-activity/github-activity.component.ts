@@ -66,7 +66,7 @@ export class GithubActivity implements OnInit {
   }
 
   selectDay(day: ContributionDay | null) {
-    if (day) this.selectedDay.set(day);
+    this.selectedDay.set(day);
   }
 
   isStart(week: number): boolean {

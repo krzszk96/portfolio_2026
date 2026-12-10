@@ -1,6 +1,9 @@
 @use '../../../styles/variables' as *;
 @use '../../../styles/mixins' as *;
 
+$title-size: 48px;
+$value-width-mobile: 96px;
+
 :host {
   display: block;
 }
@@ -26,7 +29,7 @@
     @include display($font-size-display);
 
     @include mobile {
-      font-size: $font-size-4xl + 12px;
+      font-size: $title-size;
     }
   }
 
@@ -42,15 +45,17 @@
   }
 
   &__stats {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     width: fit-content;
     margin-top: $spacing-3xl;
     border: 1px solid $color-border-default;
     border-radius: $border-radius-lg;
     background: rgba($color-bg-secondary, 0.75);
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur($backdrop-blur);
 
     @include mobile {
+      grid-template-columns: minmax(0, 1fr);
       width: 100%;
     }
   }
@@ -65,8 +70,16 @@
     }
 
     @include mobile {
-      flex: 1;
-      padding: $spacing-md $spacing-md;
+      display: grid;
+      grid-template-columns: $value-width-mobile minmax(0, 1fr);
+      align-items: baseline;
+      gap: $spacing-md;
+      padding: $spacing-sm $spacing-base;
+
+      & + & {
+        border-left: 0;
+        border-top: 1px solid $color-border-default;
+      }
     }
   }
 
@@ -77,6 +90,7 @@
     line-height: 1.1;
 
     @include mobile {
+      grid-area: 1 / 1;
       font-size: $font-size-lg;
     }
   }
@@ -86,7 +100,7 @@
     color: $color-text-muted;
 
     @include mobile {
-      font-size: $font-size-xs;
+      grid-area: 1 / 2;
     }
   }
 }
