@@ -85,6 +85,12 @@ export interface CommitCard {
   tags: string[];
 }
 
+export interface DownloadLink {
+  href: string;
+  label: string;
+  ariaLabel: string;
+}
+
 export interface Hero {
   name: string;
   tagline: string;
@@ -134,6 +140,7 @@ export interface Contact {
   headingDim: string;
   note: string;
   socials: SocialLink[];
+  cv: DownloadLink;
 }
 
 export interface SkillTag {

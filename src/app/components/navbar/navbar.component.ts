@@ -44,6 +44,7 @@ export class Navbar {
   ];
 
   readonly email = computed(() => this.data()?.contact.email);
+  readonly cv = computed(() => this.data()?.contact.cv);
   readonly menuOpen = signal(false);
 
   toggleMenu() {

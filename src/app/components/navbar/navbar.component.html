@@ -18,9 +18,17 @@
     }
   </nav>
 
-  @if (email(); as email) {
-    <a class="navbar__cta" [href]="'mailto:' + email">Email me</a>
-  }
+  <div class="navbar__actions">
+    @if (cv(); as cv) {
+      <a class="navbar__cv" [href]="cv.href" download type="application/pdf" [attr.aria-label]="cv.ariaLabel">
+        <app-icon name="download" />
+        {{ cv.label }}
+      </a>
+    }
+    @if (email(); as email) {
+      <a class="navbar__cta" [href]="'mailto:' + email">Email me</a>
+    }
+  </div>
 
   <button
     #burger
@@ -47,6 +55,17 @@
         (click)="closeMenu()">
         <app-icon [name]="tab.icon" />
         {{ tab.label }}
+      </a>
+    }
+    @if (cv(); as cv) {
+      <a
+        class="navbar__menu-link navbar__menu-link--download"
+        [href]="cv.href"
+        download
+        type="application/pdf"
+        (click)="closeMenu()">
+        <app-icon name="download" />
+        Download CV <span class="navbar__menu-hint">PDF</span>
       </a>
     }
   </nav>

@@ -70,7 +70,12 @@ export const PORTFOLIO_DATA: Portfolio = {
         href: 'https://github.com/krzszk96',
         ariaLabel: 'GitHub profile, opens in new tab'
       }
-    ]
+    ],
+    cv: {
+      href: '/Krzysztof_Szkudlarek_CV.pdf',
+      label: 'CV',
+      ariaLabel: 'Download CV, PDF'
+    }
   },
   skills: [
     {
@@ -121,7 +126,6 @@ export const PORTFOLIO_DATA: Portfolio = {
       skills: [
         { label: 'Claude Code', dot: 'claude' },
         { label: 'Claude', dot: 'claude' },
-        { label: 'ChatGPT', dot: 'openai' },
         { label: 'Kiro', dot: 'kiro' },
         { label: 'MCP Servers', dot: 'ai' },
         { label: 'Spec-Driven Development', dot: 'ai', pkg: 'spec-driven-dev' },
