@@ -149,10 +149,17 @@ $indicator-width: 3px;
   }
 
   &__menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
     display: none;
     flex-direction: column;
     padding: $spacing-sm 0;
     border-top: 1px solid $color-border-soft;
+    border-bottom: 1px solid $color-border-default;
+    background: $color-bg-primary;
+    box-shadow: $shadow-float;
     animation: slide-down 0.2s ease-out;
 
     @include mobile {
