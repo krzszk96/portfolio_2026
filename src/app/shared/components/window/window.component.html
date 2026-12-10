@@ -1,0 +1,13 @@
+<div class="window__bar">
+  @if (dots()) {
+    <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  }
+  <ng-content select="[windowBar]" />
+  @if (title()) {
+    <span class="window__title">{{ title() }}</span>
+  }
+  <span class="window__meta">
+    <ng-content select="[windowMeta]" />
+  </span>
+</div>
+<ng-content />

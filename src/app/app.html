@@ -1,15 +1,11 @@
 <a class="layout__skip-link" href="#main-content">Skip to main content</a>
 
-<app-background-mesh />
+<app-navbar />
 
-<div class="layout">
-  <app-navbar />
+<main class="layout__main" id="main-content" tabindex="-1">
+  <router-outlet />
+</main>
 
-  <div class="layout__content">
-    <app-sidebar [class.layout__sidebar--hidden]="!isOverview()" />
-
-    <main class="layout__main" id="main-content">
-      <router-outlet />
-    </main>
-  </div>
-</div>
+@if (routeReady()) {
+  <app-status-bar />
+}

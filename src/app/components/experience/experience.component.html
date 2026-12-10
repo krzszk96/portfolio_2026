@@ -1,28 +1,33 @@
-<section class="experience">
-  <div class="experience__header">
-    <h2 class="experience__title">Work Experience</h2>
-    <a routerLink="/experience" class="experience__link">View details →</a>
-  </div>
+<section aria-labelledby="experience-title">
+  <app-section-heading
+    index="02"
+    command="git log --branches"
+    title="Where I work"
+    headingId="experience-title"
+    link="/experience"
+    linkLabel="Full experience" />
 
   @if (loading()) {
     <app-spinner label="Loading experience…" />
   } @else {
-    <div class="experience__grid">
+    <div class="experience">
       @for (job of experience(); track job.id) {
-        <a class="experience__card" routerLink="/experience" [fragment]="job.id">
-          <div class="experience__card-header">
-            <img src="/assets/icons/briefcase.svg" alt="" class="experience__card-icon" />
-            <h3 class="experience__card-title">{{ job.role }}</h3>
-            <app-status-badge [label]="job.employmentType" variant="default" />
-          </div>
-          <p class="experience__card-description">{{ job.cardDescription }}</p>
-          <div class="experience__card-meta">
-            <span class="experience__lang">
-              <span class="experience__lang-dot" [style.background-color]="job.dateDotColor"></span>
-              {{ job.dateRange }}
-            </span>
-          </div>
-        </a>
+        <app-window variant="panel" [dots]="false">
+          <app-branch-pill windowBar [label]="job.branch" [variant]="job.branchVariant" />
+          <span windowBar>{{ job.startDate }} → HEAD</span>
+          <span class="experience__now" windowMeta>{{ job.commitment }}</span>
+
+          <article class="experience__body" [style.--rail]="job.accentColor">
+            <h3 class="experience__role">{{ job.role }}</h3>
+            <p class="experience__company">{{ job.companyShort }}</p>
+            <p class="experience__summary">{{ job.summary }}</p>
+            <ul class="experience__badges">
+              @for (badge of job.badges; track badge.label) {
+                <li><app-pr-badge [label]="badge.label" [state]="badge.state" /></li>
+              }
+            </ul>
+          </article>
+        </app-window>
       }
     </div>
   }

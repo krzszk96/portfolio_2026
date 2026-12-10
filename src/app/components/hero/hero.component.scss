@@ -1,0 +1,181 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+$avatar-size: 64px;
+$card-width: 380px;
+$card-offset: 120px;
+$hero-padding-top: 88px;
+$hero-padding-bottom: 96px;
+
+:host {
+  display: block;
+}
+
+.hero {
+  position: relative;
+  padding: $hero-padding-top 0 $hero-padding-bottom;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 160px;
+    background: linear-gradient(transparent, $color-bg-primary);
+    pointer-events: none;
+  }
+
+  @include mobile {
+    padding: $spacing-3xl 0 $spacing-5xl;
+  }
+
+  &__inner {
+    @include page-wrap;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__who {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $spacing-md;
+  }
+
+  &__avatar {
+    display: block;
+    width: $avatar-size;
+    height: $avatar-size;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 3px $color-bg-primary, 0 0 0 5px $color-green-3;
+  }
+
+  &__name {
+    font-weight: $font-weight-semibold;
+  }
+
+  &__tagline {
+    font-size: $font-size-base;
+    color: $color-text-muted;
+  }
+
+  &__status {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: $spacing-xs $spacing-md $spacing-xs $spacing-md;
+    border: 1px solid $color-border-default;
+    border-radius: $border-radius-pill;
+    background: $color-bg-glass;
+    font-size: $font-size-base;
+    color: $color-text-secondary;
+
+    @include mobile {
+      order: 3;
+    }
+  }
+
+  &__status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $color-green-4;
+    box-shadow: 0 0 0 4px rgba($color-green-4, 0.18);
+  }
+
+  &__title {
+    max-width: 11.5ch;
+    margin-top: $spacing-3xl;
+    @include display($font-size-hero);
+    line-height: 0.94;
+    text-wrap: balance;
+
+    @include mobile {
+      margin-top: $spacing-xl;
+      font-size: $font-size-5xl;
+    }
+  }
+
+  &__dim {
+    color: $color-text-dim;
+  }
+
+  &__intro {
+    max-width: 50ch;
+    margin-top: $spacing-xl;
+    font-size: $font-size-lg;
+    line-height: 1.55;
+    color: $color-text-secondary;
+
+    @include mobile {
+      font-size: $font-size-lead;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+    margin-top: $spacing-3xl;
+  }
+
+  &__button {
+    @include button-ghost;
+
+    &--primary {
+      @include button-primary;
+    }
+  }
+
+  &__card {
+    position: absolute;
+    z-index: 3;
+    right: $page-padding;
+    bottom: $card-offset;
+    width: $card-width;
+    padding: $spacing-base $spacing-base;
+    border: 1px solid $color-border-default;
+    border-radius: $border-radius-lg;
+    background: rgba($color-bg-secondary, 0.9);
+    backdrop-filter: blur(8px);
+    box-shadow: $shadow-float;
+
+    @include narrow {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      z-index: 2;
+      margin: $spacing-3xl $page-padding 0;
+    }
+
+    @include mobile {
+      width: auto;
+      margin: $spacing-3xl $page-padding-mobile 0;
+    }
+  }
+
+  &__card-top {
+    @include flex-between;
+    @include mono($font-size-xs);
+    color: $color-text-muted;
+  }
+
+  &__card-branch {
+    color: $color-green-4;
+  }
+
+  &__card-message {
+    margin-top: $spacing-sm;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm $spacing-md;
+    margin-top: $spacing-md;
+    @include mono($font-size-xs);
+    color: $color-text-muted;
+  }
+}

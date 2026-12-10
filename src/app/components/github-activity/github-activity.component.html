@@ -1,95 +1,113 @@
-<section class="activity">
-  <div class="activity__header">
-    <h2 class="activity__title">GitHub Activity</h2>
-    <a class="activity__link" href="https://github.com/krzszk96" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile krzszk96 — opens in new tab">
-      <img src="/assets/icons/github.svg" alt="" class="activity__link-icon" />
-      krzszk96
-    </a>
-  </div>
+<section aria-labelledby="activity-title">
+  <app-section-heading
+    index="05"
+    [command]="'gh api users/' + username + '/contributions'"
+    title="Commit history"
+    headingId="activity-title"
+  />
 
-  @if (loading()) {
-    <div class="activity__loading" role="status">Loading contribution data...</div>
-  } @else if (error()) {
-    <div class="activity__error" role="alert">Unable to load GitHub contributions.</div>
-  } @else {
-    <div class="activity__summary" aria-hidden="true">
-      <span class="activity__count">{{ totalContributions() }} contributions in the last year</span>
-    </div>
+  <app-window [title]="'github.com/' + username">
+    @if (!loading() && !error()) {
+      <app-http-status windowMeta />
+    }
 
-    <div class="activity__graph-wrapper">
-      <div
-        class="activity__graph"
-        role="img"
-        [attr.aria-label]="totalContributions() + ' contributions in the last year, shown as a daily activity heatmap.'">
-        <div class="activity__day-labels" aria-hidden="true">
-          @for (label of dayLabels; track label + $index) {
-            <span class="activity__day-label">{{ label }}</span>
-          }
+    @if (loading()) {
+      <app-spinner label="Loading contribution data…" />
+    } @else if (error()) {
+      <p class="activity__error" role="alert">Unable to load GitHub contributions.</p>
+    } @else {
+      <div class="activity">
+        <div>
+          <p class="activity__total">{{ totalContributions() }}</p>
+          <p class="activity__label">contributions in the last year</p>
+          <a
+            class="activity__profile"
+            [href]="'https://github.com/' + username"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View on GitHub, opens in new tab"
+          >
+            <app-icon name="git-commit" />View on GitHub
+          </a>
         </div>
 
-        <div class="activity__grid-container" aria-hidden="true">
-          <div class="activity__month-labels">
-            @for (month of months(); track month.name + month.colStart) {
-              <span
-                class="activity__month-label"
-                [style.grid-column-start]="month.colStart + 1">
-                {{ month.name }}
-              </span>
-            }
-          </div>
-
-          <div class="activity__grid">
-            @for (week of weeks(); track $index) {
-              <div class="activity__column">
-                @for (cell of week.days; track $index) {
-                  <div
-                    class="activity__cell"
-                    [ngClass]="getCellClass(cell)"
-                    (mouseenter)="selectDay(cell)"
-                    (click)="selectDay(cell)">
-                  </div>
+        <div class="activity__graph">
+          <div class="activity__scroll" aria-hidden="true">
+            <div class="activity__canvas" [style.--weeks]="weeks().length">
+              <div class="activity__months">
+                @for (month of months(); track month.name + month.colStart) {
+                  <span class="activity__month" [style.grid-column-start]="month.colStart + 1">{{
+                    month.name
+                  }}</span>
                 }
               </div>
-            }
+              <div class="activity__days">
+                @for (label of dayLabels; track $index) {
+                  <span>{{ label }}</span>
+                }
+              </div>
+              <div class="activity__grid">
+                @for (week of weeks(); track $index; let w = $index) {
+                  @for (day of week.days; track $index) {
+                    <span
+                      [class]="'activity__cell activity__cell--level-' + (day?.level ?? 'none')"
+                      [class.activity__cell--selected]="day !== null && day === selectedDay()"
+                      (mouseenter)="selectDay(day)"
+                      (click)="selectDay(day)"
+                    >
+                      @if (day !== null && day === selectedDay()) {
+                        <span
+                          class="activity__tooltip"
+                          [class.activity__tooltip--start]="isStart(w)"
+                          [class.activity__tooltip--end]="isEnd(w)"
+                        >
+                          {{ tooltip() }}
+                        </span>
+                      }
+                    </span>
+                  }
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="activity__footer" aria-hidden="true">
+            <span>Hover or tap a day to see its contributions.</span>
+            <span class="activity__legend">
+              Less
+              @for (level of levels; track level) {
+                <span [class]="'activity__swatch activity__cell--level-' + level"></span>
+              }
+              More
+            </span>
+          </div>
+
+          <div class="activity__sr-only">
+            <table>
+              <caption>
+                {{
+                  totalContributions()
+                }}
+                GitHub contributions in the last year, per month
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Month</th>
+                  <th scope="col">Contributions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (month of monthTotals(); track month.label) {
+                  <tr>
+                    <th scope="row">{{ month.label }}</th>
+                    <td>{{ month.count }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
-    </div>
-
-    <p class="activity__details" aria-hidden="true">
-      @if (selectedDay(); as day) {
-        {{ describeDay(day) }}
-      } @else {
-        Hover or tap a day to see its contributions.
-      }
-    </p>
-
-    <table class="activity__sr-table">
-      <caption>GitHub contributions per month</caption>
-      <thead>
-        <tr>
-          <th scope="col">Month</th>
-          <th scope="col">Contributions</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (month of monthTotals(); track month.label) {
-          <tr>
-            <th scope="row">{{ month.label }}</th>
-            <td>{{ month.count }}</td>
-          </tr>
-        }
-      </tbody>
-    </table>
-
-    <div class="activity__legend" aria-hidden="true">
-      <span class="activity__legend-label">Less</span>
-      <div class="activity__cell activity__cell--level-0"></div>
-      <div class="activity__cell activity__cell--level-1"></div>
-      <div class="activity__cell activity__cell--level-2"></div>
-      <div class="activity__cell activity__cell--level-3"></div>
-      <div class="activity__cell activity__cell--level-4"></div>
-      <span class="activity__legend-label">More</span>
-    </div>
-  }
+    }
+  </app-window>
 </section>

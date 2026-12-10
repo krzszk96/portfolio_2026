@@ -1,0 +1,239 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+$side-width: 300px;
+$logo-size: 56px;
+$pr-icon-size: 28px;
+$commit-dot: 10px;
+
+:host {
+  @include page-wrap;
+  display: block;
+  margin-top: $spacing-5xl;
+}
+
+.roles {
+  display: grid;
+  grid-template-columns: $side-width 1fr;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+
+  &__window + &__window {
+    margin-top: $spacing-xl;
+  }
+
+  &__repo {
+    color: $color-text-secondary;
+
+    @include mobile {
+      display: none;
+    }
+  }
+
+  &__side {
+    position: relative;
+    padding: $spacing-2xl $spacing-xl;
+    border-right: 1px solid $color-border-default;
+    background: radial-gradient(120% 60% at 0% 0%, color-mix(in srgb, var(--rail) 16%, transparent), transparent 70%);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: var(--rail);
+      box-shadow: 0 0 18px var(--rail);
+    }
+
+    @include mobile {
+      padding: $spacing-xl $spacing-lg;
+      border-right: 0;
+      border-bottom: 1px solid $color-border-default;
+    }
+  }
+
+  &__logo {
+    display: grid;
+    place-items: center;
+    width: $logo-size;
+    height: $logo-size;
+    border: 1px solid $color-border-default;
+    border-radius: 14px;
+    background: $color-bg-tertiary;
+    font-size: $font-size-lg;
+    font-stretch: $font-stretch-widest;
+    font-weight: $font-weight-black;
+  }
+
+  &__title {
+    margin-top: $spacing-lg;
+    @include display($font-size-2xl, 115%, $font-weight-heavy);
+    line-height: 1.1;
+    letter-spacing: $letter-spacing-tight;
+
+    @include mobile {
+      font-size: $font-size-xl;
+    }
+  }
+
+  &__company {
+    margin-top: $spacing-sm;
+    font-size: $font-size-body;
+    color: $color-text-secondary;
+  }
+
+  &__meta {
+    display: grid;
+    gap: $spacing-md;
+    margin-top: $spacing-lg;
+    font-size: $font-size-base;
+    color: $color-text-secondary;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+    }
+  }
+
+  &__meta-icon {
+    color: $color-text-muted;
+  }
+
+  &__current {
+    color: $color-green-4;
+
+    &::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+  }
+
+  &__main {
+    min-width: 0;
+    padding: $spacing-2xl $spacing-3xl;
+
+    @include mobile {
+      padding: $spacing-xl $spacing-lg;
+    }
+  }
+
+  &__project-label {
+    @include mono;
+    color: $color-text-muted;
+  }
+
+  &__project {
+    margin-top: $spacing-xs;
+    font-size: $font-size-md;
+    font-stretch: 108%;
+    font-weight: $font-weight-bold;
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    margin-top: $spacing-xl;
+    @include mono($font-size-xs);
+    font-weight: $font-weight-regular;
+    color: $color-text-muted;
+  }
+
+  &__prs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-md;
+    margin-top: $spacing-md;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__pr {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: $spacing-md;
+    align-items: start;
+    padding: $spacing-md $spacing-base;
+    border: 1px solid $color-border-default;
+    border-radius: 10px;
+    background: $color-bg-overlay;
+  }
+
+  &__pr-icon {
+    @include flex-center;
+    width: $pr-icon-size;
+    height: $pr-icon-size;
+    border-radius: 50%;
+    background: $color-merged;
+    color: $color-text-on-badge;
+    font-size: $font-size-base;
+
+    &--open {
+      background: $color-open;
+    }
+  }
+
+  &__sr {
+    @include visually-hidden;
+  }
+
+  &__pr-title {
+    font-size: $font-size-body;
+    font-weight: $font-weight-bold;
+  }
+
+  &__pr-text {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  &__commits {
+    position: relative;
+    margin-top: $spacing-xl;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: $spacing-sm;
+      top: $spacing-md;
+      bottom: $spacing-md;
+      width: 2px;
+      background: $color-border-default;
+    }
+  }
+
+  &__commit {
+    position: relative;
+    padding: 0 0 $spacing-md $spacing-2xl;
+    font-size: $font-size-body;
+    line-height: 1.55;
+    color: $color-text-secondary;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 1px;
+      top: $spacing-xs;
+      width: $commit-dot;
+      height: $commit-dot;
+      border: 2px solid $color-green-3;
+      border-radius: 50%;
+      background: $color-bg-primary;
+    }
+
+    &:first-child::before {
+      border-color: $color-green-4;
+      background: $color-green-4;
+      box-shadow: 0 0 10px rgba($color-green-4, 0.8);
+    }
+  }
+}

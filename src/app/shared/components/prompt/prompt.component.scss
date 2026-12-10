@@ -1,0 +1,18 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+:host {
+  display: block;
+  @include mono;
+  color: $color-text-muted;
+}
+
+.prompt {
+  &__path {
+    color: $color-green-4;
+  }
+
+  &__command {
+    color: $color-text-primary;
+  }
+}

@@ -1,15 +1,27 @@
-<section class="about">
-  <div class="about__header">
-    <h2 class="about__title">About</h2>
-  </div>
-  @if (about(); as about) {
-    <div class="about__content">
-      <p>{{ about.intro }}</p>
-      <ul class="about__highlights">
-        @for (highlight of about.highlights; track highlight) {
-          <li>{{ highlight }}</li>
+@if (about(); as about) {
+  <section class="about" aria-labelledby="about-title">
+    <div>
+      <app-prompt path="01" command="cat about.ts" />
+      <h2 class="about__title" id="about-title">About me</h2>
+      <p class="about__statement">
+        {{ about.statement }} <span class="about__dim">{{ about.statementDim }}</span>
+      </p>
+      <dl class="about__stats">
+        @for (stat of about.stats; track stat.label) {
+          <div class="about__stat">
+            <dt class="about__stat-label">{{ stat.label }}</dt>
+            <dd class="about__stat-value">
+              {{ stat.value }}@if (stat.suffix) {<span class="about__stat-suffix">{{ stat.suffix }}</span>}
+            </dd>
+          </div>
         }
-      </ul>
+      </dl>
     </div>
-  }
-</section>
+
+    <app-window aria-hidden="true">
+      <span class="about__tab" windowBar><img src="/assets/icons/typescript.svg" alt="" width="14" height="14" />about.ts</span>
+      <span class="about__branch" windowMeta><app-icon name="git-branch" />main</span>
+      <pre class="about__code"><code>@for (line of code(); track $index) {<span class="about__line" [class.about__line--highlight]="line.highlight"><span class="about__line-number">{{ $index + 1 }}</span>@for (token of line.tokens; track $index) {<span [class]="'about__token about__token--' + token.kind">{{ token.text }}</span>}</span>}</code></pre>
+    </app-window>
+  </section>
+}

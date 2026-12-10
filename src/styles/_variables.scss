@@ -1,36 +1,101 @@
 // ===== COLORS =====
 $color-bg-primary: #0d1117;
-$color-bg-secondary: #161b22;
-$color-bg-tertiary: #21262d;
+$color-bg-secondary: #131a23;
+$color-bg-tertiary: #19212c;
+$color-bg-window: #0b0f15;
+$color-bg-statusbar: #0a0d12;
+$color-bg-overlay: rgba(13, 17, 23, 0.55);
+$color-bg-glass: rgba(19, 26, 35, 0.8);
 
-$color-border-default: #30363d;
-$color-border-hover: #484f58;
-$color-border-muted: #363b42;
+$color-border-default: #263040;
+$color-border-soft: rgba(38, 48, 64, 0.6);
+$color-border-hover: #3a4658;
 
 $color-text-primary: #e6edf3;
-$color-text-secondary: #adbac7;
+$color-text-secondary: #b4bec9;
 $color-text-muted: #8b949e;
+$color-text-dim: #7d8894;
 $color-text-link: #58a6ff;
-$color-text-accent: #f78166;
+$color-text-on-accent: #04130a;
+$color-text-on-badge: #fff;
+$color-line-number: #3d4652;
 
-$color-accent-blue: #58a6ff;
-$color-accent-blue-bg: rgba(88, 166, 255, 0.1);
+$color-green-1: #0e4429;
+$color-green-2: #006d32;
+$color-green-3: #26a641;
+$color-green-4: #39d353;
+$color-green-glow: rgba(57, 211, 83, 0.55);
+$color-green-tint: rgba(57, 211, 83, 0.08);
+$color-green-border: rgba(57, 211, 83, 0.4);
+$color-cell-empty: #1b232e;
+
+$color-amber: #e3b341;
+$color-amber-tint: rgba(227, 179, 65, 0.08);
+$color-amber-border: rgba(227, 179, 65, 0.35);
+$color-blue-tint: rgba(56, 139, 253, 0.1);
+$color-blue-border: rgba(56, 139, 253, 0.3);
+$color-merged: #8957e5;
+$color-open: #1a7f37;
+
+$color-syntax-keyword: #ff7b72;
+$color-syntax-string: #a5d6ff;
+$color-syntax-property: #79c0ff;
+$color-syntax-function: #d2a8ff;
+$color-syntax-comment: #8b949e;
+
+$color-dot-close: #ff5f57;
+$color-dot-minimize: #febc2e;
+$color-dot-zoom: #28c840;
+
+$color-shadow: #000;
+
+$shadow-window: 0 24px 60px rgba(0, 0, 0, 0.35);
+$shadow-float: 0 24px 60px rgba(0, 0, 0, 0.45);
 
 // ===== TYPOGRAPHY =====
-$font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-family: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-family-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+$font-size-2xs: 11px;
 $font-size-xs: 12px;
 $font-size-sm: 13px;
 $font-size-base: 14px;
+$font-size-body: 15px;
 $font-size-md: 16px;
+$font-size-lead: 17px;
 $font-size-lg: 20px;
 $font-size-xl: 24px;
+$font-size-2xl: 28px;
+$font-size-3xl: 32px;
+$font-size-4xl: 36px;
+$font-size-5xl: 44px;
+$font-size-6xl: 52px;
+$font-size-display: 80px;
+$font-size-hero: 92px;
+$font-size-giant: 220px;
 
 $font-weight-light: 300;
 $font-weight-regular: 400;
 $font-weight-medium: 500;
 $font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-heavy: 800;
+$font-weight-black: 850;
+
+$font-stretch-wide: 112%;
+$font-stretch-wider: 118%;
+$font-stretch-widest: 125%;
+
+$letter-spacing-tight: -0.02em;
+$letter-spacing-tighter: -0.035em;
+
+$line-height-tight: 0.95;
+$line-height-snug: 1.15;
+$line-height-body: 1.6;
+$line-height-code: 1.75;
 
 // ===== SPACING =====
+$spacing-2xs: 2px;
 $spacing-xs: 4px;
 $spacing-sm: 8px;
 $spacing-md: 12px;
@@ -38,17 +103,52 @@ $spacing-base: 16px;
 $spacing-lg: 20px;
 $spacing-xl: 24px;
 $spacing-2xl: 32px;
+$spacing-3xl: 40px;
+$spacing-4xl: 48px;
+$spacing-5xl: 56px;
+$spacing-6xl: 72px;
+$spacing-7xl: 104px;
 
 // ===== LAYOUT =====
-$sidebar-width: 296px;
-$max-content-width: 1280px;
+$max-content-width: 1240px;
+$page-padding: 40px;
+$page-padding-mobile: 18px;
+$border-radius-xs: 4px;
 $border-radius-sm: 6px;
-$border-radius-pill: 20px;
-$border-radius-badge: 12px;
+$border-radius-md: 8px;
+$border-radius-lg: 12px;
+$border-radius-xl: 16px;
+$border-radius-pill: 999px;
 $nav-height: 64px;
 
 // ===== BREAKPOINTS =====
 $breakpoint-mobile: 968px;
+$breakpoint-narrow: 1280px;
 
 // ===== TRANSITIONS =====
 $transition-fast: 0.2s ease;
+
+// ===== BRAND DOTS (skills, project languages) =====
+$brand-colors: (
+  angular: #dd0031,
+  rxjs: #b7178c,
+  kiro: #9046ff,
+  ngrx: #a371f7,
+  typescript: #3178c6,
+  javascript: #f1e05a,
+  postgres: #336791,
+  python: #3572a5,
+  node: #3c873a,
+  jwt: #8b949e,
+  api: #58a6ff,
+  aws: #ff9900,
+  stripe: #635bff,
+  git: #f05032,
+  aem: #eb1000,
+  magento: #ee672f,
+  jest: #99425b,
+  figma: #f24e1e,
+  claude: #d97757,
+  openai: #10a37f,
+  ai: #a371f7
+);

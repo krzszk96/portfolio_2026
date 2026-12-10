@@ -1,0 +1,58 @@
+<section aria-labelledby="qualifications-title">
+  <app-section-heading
+    index="06"
+    command="gpg --verify credentials/*"
+    title="Certified and educated"
+    headingId="qualifications-title" />
+
+  @if (loading()) {
+    <app-spinner label="Loading credentials…" />
+  } @else {
+    <div class="qualifications">
+      <app-window title="credentials/certificates">
+        <span windowMeta>{{ certificates().length }} files</span>
+        <h3 class="qualifications__heading">Certificates</h3>
+        <ul class="qualifications__list">
+          @for (cert of certificates(); track cert.title) {
+            <li class="qualifications__item">
+              <span class="qualifications__badge">
+                @if (cert.image) {
+                  <img class="qualifications__image" [src]="cert.image" alt="" width="52" height="52" loading="lazy" />
+                } @else {
+                  <app-icon class="qualifications__icon" name="shield-check" />
+                }
+              </span>
+              <div>
+                <p class="qualifications__title">{{ cert.title }}</p>
+                <p class="qualifications__subtitle">{{ cert.issuer }}</p>
+                <p class="qualifications__detail">{{ cert.date }}</p>
+              </div>
+              <span class="qualifications__verified"><app-icon name="check" />Verified</span>
+            </li>
+          }
+        </ul>
+      </app-window>
+
+      <app-window title="EDUCATION.md">
+        <h3 class="qualifications__heading">Education</h3>
+        <div class="qualifications__list">
+          @for (item of education(); track item.title) {
+            <h4 class="qualifications__md-heading"><span aria-hidden="true">## </span>{{ item.heading }}</h4>
+            <div class="qualifications__item qualifications__item--plain">
+              <span class="qualifications__badge qualifications__badge--round">
+                <app-icon class="qualifications__icon" [name]="item.iconName" />
+              </span>
+              <div>
+                <p class="qualifications__title">{{ item.title }}</p>
+                <p class="qualifications__subtitle">{{ item.subtitle }}</p>
+                @if (item.detail) {
+                  <p class="qualifications__detail">{{ item.detail }}</p>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </app-window>
+    </div>
+  }
+</section>

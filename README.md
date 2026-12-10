@@ -43,10 +43,10 @@ flowchart LR
 ```
 src/
 ├── app/
-│   ├── components/       # Page sections and layout (navbar, sidebar, GitHub activity, ...)
+│   ├── components/       # Page sections and layout (navbar, hero, GitHub activity, contact, ...)
 │   ├── pages/            # Route-level pages (lazy loaded), including the 404 page
 │   ├── shared/
-│   │   ├── components/   # Reusable presentational UI (project card, status badge, ...)
+│   │   ├── components/   # Reusable presentational UI (window, browser window, glow field, ...)
 │   │   ├── data/         # Typed portfolio content and its model
 │   │   └── services/     # PortfolioService, GithubService, ScrollService
 │   ├── app.config.ts     # Providers (router, http)

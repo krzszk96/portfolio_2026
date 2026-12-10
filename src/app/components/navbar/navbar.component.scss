@@ -1,50 +1,52 @@
 @use '../../../styles/variables' as *;
 @use '../../../styles/mixins' as *;
 
+// Puts the active-tab underline on the navbar's bottom border.
+$underline-offset: 15px;
+
 :host {
-  display: block;
-  background-color: $color-bg-secondary;
-  border-bottom: 1px solid $color-border-default;
   position: sticky;
   top: 0;
   z-index: 100;
+  display: block;
+  border-bottom: 1px solid $color-border-soft;
+  background: rgba($color-bg-primary, 0.8);
+  backdrop-filter: blur(12px);
 }
 
 .navbar {
-  @include flex-between;
+  display: flex;
+  align-items: center;
+  gap: $spacing-2xl;
   max-width: $max-content-width;
+  height: $nav-height;
   margin: 0 auto;
-  padding: $spacing-base $spacing-2xl;
+  padding: 0 $page-padding;
 
   @include mobile {
-    padding: $spacing-sm $spacing-base;
+    gap: $spacing-md;
+    padding: 0 $page-padding-mobile;
   }
 
-  &__left {
+  &__brand {
     display: flex;
     align-items: center;
     gap: $spacing-md;
-  }
-
-  &__logo {
-    width: 32px;
-    height: 32px;
-  }
-
-  &__username {
-    font-size: $font-size-md;
-    font-weight: $font-weight-semibold;
+    font-weight: $font-weight-bold;
+    font-stretch: 110%;
     color: $color-text-primary;
   }
 
-  &__right {
-    display: flex;
-    align-items: center;
+  &__logo {
+    width: 26px;
+    height: 26px;
   }
 
   &__tabs {
     display: flex;
     gap: $spacing-xs;
+    margin-left: auto;
+    font-size: $font-size-base;
 
     @include mobile {
       display: none;
@@ -52,107 +54,100 @@
   }
 
   &__tab {
-    display: flex;
+    position: relative;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: $spacing-sm $spacing-base;
-    color: $color-text-primary;
-    text-decoration: none;
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-md;
     border-radius: $border-radius-sm;
-    font-size: $font-size-base;
-    cursor: pointer;
-    transition: background-color $transition-fast;
+    color: $color-text-secondary;
+    transition: background-color $transition-fast, color $transition-fast;
 
     &:hover {
-      background-color: $color-bg-tertiary;
+      color: $color-text-primary;
+      background: $color-bg-secondary;
     }
 
     &--active {
-      background-color: $color-bg-tertiary;
-      border-bottom: 2px solid $color-text-accent;
+      color: $color-text-primary;
+      background: $color-bg-tertiary;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: $spacing-md;
+        right: $spacing-md;
+        bottom: -$underline-offset;
+        height: 2px;
+        border-radius: 2px;
+        background: $color-green-4;
+        box-shadow: 0 0 10px rgba($color-green-4, 0.8);
+      }
     }
   }
 
-  &__tab-icon {
-    width: 16px;
-    height: 16px;
+  &__cta {
+    padding: $spacing-sm $spacing-md;
+    border-radius: $border-radius-sm;
+    background: $color-green-4;
+    color: $color-text-on-accent;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+
+    @include mobile {
+      margin-left: auto;
+    }
   }
 
   &__burger {
     display: none;
+    width: 38px;
+    height: 38px;
+    border: 1px solid $color-border-default;
+    border-radius: $border-radius-md;
     background: none;
-    border: none;
+    color: $color-text-primary;
+    font-size: $font-size-md;
     cursor: pointer;
-    padding: $spacing-sm;
-    border-radius: $border-radius-sm;
-    transition: background-color $transition-fast;
-
-    &:hover {
-      background-color: $color-bg-tertiary;
-    }
 
     @include mobile {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    img {
-      width: 24px;
-      height: 24px;
+      @include flex-center;
     }
   }
 
-  &__mobile-menu {
-    position: fixed;
-    top: 49px;
-    left: 0;
-    right: 0;
-    background-color: $color-bg-secondary;
-    border-bottom: 1px solid $color-border-default;
-    z-index: 99;
-    padding: $spacing-sm 0;
+  &__menu {
     display: none;
-    animation: slideDown 0.2s ease-out;
+    flex-direction: column;
+    padding: $spacing-sm 0;
+    border-top: 1px solid $color-border-soft;
+    animation: slide-down 0.2s ease-out;
 
     @include mobile {
       display: flex;
-      flex-direction: column;
     }
   }
 
-  &__mobile-link {
+  &__menu-link {
     display: flex;
     align-items: center;
     gap: $spacing-md;
     padding: $spacing-md $spacing-xl;
-    color: $color-text-primary;
-    text-decoration: none;
-    font-size: $font-size-base;
-    transition: background-color $transition-fast;
     border-left: 3px solid transparent;
+    color: $color-text-primary;
+    font-size: $font-size-base;
 
     &:hover {
-      background-color: $color-bg-tertiary;
-    }
-
-    &:active {
-      background-color: $color-border-default;
+      background: $color-bg-secondary;
     }
 
     &--active {
-      border-left-color: $color-text-accent;
-      background-color: $color-bg-tertiary;
+      border-left-color: $color-green-4;
+      background: $color-bg-tertiary;
     }
-  }
-
-  &__mobile-icon {
-    width: 16px;
-    height: 16px;
   }
 }
 
-@keyframes slideDown {
+@keyframes slide-down {
   from {
     opacity: 0;
     transform: translateY(-8px);

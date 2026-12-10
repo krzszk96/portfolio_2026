@@ -1,54 +1,120 @@
-import { StatusVariant } from '../components/status-badge/status-badge.component';
-
-export type LangDot = 'typescript' | 'aws' | 'stripe';
+export type LangDot = 'angular' | 'typescript' | 'aws' | 'stripe';
 
 export interface ProjectLang {
   label: string;
   dot: LangDot;
 }
 
+export type ProjectState = 'live' | 'building';
+
+export type TerminalLineKind = 'command' | 'output' | 'success';
+
+export interface TerminalLine {
+  kind: TerminalLineKind;
+  text: string;
+}
+
+export interface Terminal {
+  title: string;
+  lines: TerminalLine[];
+}
+
 export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  status: { label: string; variant: StatusVariant };
+  state: ProjectState;
   description: string;
   cardDescription: string;
   features: string[];
-  webLink: string | null;
+  webLink: string;
+  linkLabel: string;
+  sourceLink?: string;
+  shortUrl: string;
+  cover: string;
+  accentColor: string;
+  role: string;
+  stack: string;
   tech: string[];
   langs: ProjectLang[];
-  primaryStack: string;
+  terminal?: Terminal;
+}
+
+export type BranchVariant = 'blue' | 'amber';
+
+export type PullRequestState = 'merged' | 'open';
+
+export interface PullRequestBadge {
+  label: string;
+  state: PullRequestState;
+}
+
+export interface PullRequest {
+  title: string;
+  text: string;
+  state: PullRequestState;
 }
 
 export interface ExperienceItem {
   id: string;
   role: string;
   company: string;
-  period: string;
-  badgeVariant: StatusVariant;
-  employmentType: string;
+  companyShort: string;
+  logo: string;
+  branch: string;
+  branchVariant: BranchVariant;
+  repo: string;
+  startDate: string;
   dateRange: string;
-  dateDotColor: string;
+  employmentType: string;
+  commitment: string;
+  location: string;
+  accentColor: string;
   project: string;
-  cardDescription: string;
-  responsibilities: string[];
+  summary: string;
+  badges: PullRequestBadge[];
+  highlights: PullRequest[];
+  commits: string[];
   tech: string[];
 }
 
-export interface About {
-  name: string;
-  bio: string;
-  intro: string;
-  highlights: string[];
+export interface CommitCard {
+  branch: string;
+  repo: string;
+  message: string;
+  tags: string[];
 }
 
-export type ContactMetaType = 'education' | 'location' | 'email';
+export interface Hero {
+  name: string;
+  tagline: string;
+  availability: string;
+  avatar: string;
+  headline: string;
+  headlineDim: string;
+  intro: string;
+  commitCard: CommitCard;
+}
 
-export interface ContactMeta {
-  type: ContactMetaType;
+export interface AboutStat {
+  value: string;
+  suffix?: string;
   label: string;
-  href: string | null;
+}
+
+export interface AboutProfile {
+  role: string;
+  based: string;
+  experience: string;
+  focus: Record<string, string[]>;
+  accessibility: string;
+}
+
+export interface About {
+  statement: string;
+  statementDim: string;
+  stats: AboutStat[];
+  profile: AboutProfile;
 }
 
 export type SocialPlatform = 'github' | 'linkedin';
@@ -56,39 +122,71 @@ export type SocialPlatform = 'github' | 'linkedin';
 export interface SocialLink {
   platform: SocialPlatform;
   label: string;
+  handle: string;
   href: string;
   ariaLabel: string;
 }
 
 export interface Contact {
   name: string;
-  bio: string;
-  meta: ContactMeta[];
+  role: string;
+  email: string;
+  heading: string;
+  headingDim: string;
+  note: string;
   socials: SocialLink[];
 }
 
 export interface SkillTag {
   label: string;
   dot: string;
+  pkg?: string;
 }
 
 export interface SkillCategory {
   title: string;
+  pkg: string;
   skills: SkillTag[];
 }
+
+export type CertificateBadge = 'aws' | 'shield';
 
 export interface Certificate {
   title: string;
   issuer: string;
   date: string;
-  status: { label: string; variant: StatusVariant };
+  badge: CertificateBadge;
   image?: string;
 }
 
+export type EducationIcon = 'degree' | 'language';
+
 export interface EducationItem {
+  heading: string;
+  icon: EducationIcon;
   title: string;
   subtitle: string;
-  detail: string;
+  detail?: string;
+}
+
+export interface PageStat {
+  value: string;
+  label: string;
+}
+
+export interface PageHeader {
+  command: string;
+  title: string;
+  intro: string;
+  stats: PageStat[];
+}
+
+export interface StatusBar {
+  branch: string;
+  status: string;
+  items: string[];
+  region: string;
+  copyright: string;
 }
 
 export interface PortfolioProjects {
@@ -97,6 +195,7 @@ export interface PortfolioProjects {
 }
 
 export interface Portfolio {
+  hero: Hero;
   about: About;
   contact: Contact;
   skills: SkillCategory[];
@@ -104,4 +203,9 @@ export interface Portfolio {
   education: EducationItem[];
   experience: ExperienceItem[];
   projects: PortfolioProjects;
+  pages: {
+    experience: PageHeader;
+    projects: PageHeader;
+  };
+  statusBar: StatusBar;
 }

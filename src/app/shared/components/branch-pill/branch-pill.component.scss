@@ -1,0 +1,22 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  flex: none;
+  padding: 1px $spacing-sm;
+  border: 1px solid $color-blue-border;
+  border-radius: $border-radius-sm;
+  background: $color-blue-tint;
+  color: $color-text-link;
+  @include mono($font-size-xs);
+  white-space: nowrap;
+}
+
+:host(.branch-pill--amber) {
+  border-color: $color-amber-border;
+  background: $color-amber-tint;
+  color: $color-amber;
+}

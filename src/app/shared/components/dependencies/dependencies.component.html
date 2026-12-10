@@ -1,0 +1,6 @@
+<h3 class="dependencies__label"><app-icon name="package" />dependencies</h3>
+<ul class="dependencies__list">
+  @for (item of items(); track item) {
+    <li class="dependencies__chip">{{ item }}</li>
+  }
+</ul>

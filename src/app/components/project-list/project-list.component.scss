@@ -1,0 +1,115 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+:host {
+  @include page-wrap;
+  display: block;
+}
+
+.project-list {
+  &__toolbar {
+    @include flex-between;
+    margin-top: $spacing-4xl;
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-md;
+      margin-top: $spacing-2xl;
+    }
+  }
+
+  &__filters {
+    display: inline-flex;
+    gap: $spacing-xs;
+    padding: $spacing-xs;
+    border: 1px solid $color-border-default;
+    border-radius: 10px;
+    background: $color-bg-secondary;
+
+    @include mobile {
+      width: 100%;
+    }
+  }
+
+  &__filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-md;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: $color-text-secondary;
+    font: inherit;
+    font-size: $font-size-base;
+    cursor: pointer;
+
+    &:hover {
+      color: $color-text-primary;
+    }
+
+    &--active {
+      background: $color-bg-tertiary;
+      color: $color-text-primary;
+      box-shadow: inset 0 0 0 1px $color-border-default;
+    }
+
+    @include mobile {
+      flex: 1;
+      padding: $spacing-sm $spacing-sm;
+    }
+  }
+
+  &__count {
+    padding: 0 $spacing-sm;
+    border-radius: $border-radius-pill;
+    background: $color-bg-tertiary;
+    @include mono($font-size-xs);
+    color: $color-text-muted;
+
+    .project-list__filter--active & {
+      background: $color-green-4;
+      color: $color-text-on-accent;
+    }
+  }
+
+  &__sort {
+    @include mono;
+    color: $color-text-muted;
+  }
+
+  &__sort-value {
+    color: $color-text-primary;
+  }
+
+  &__group {
+    margin-top: $spacing-xl;
+
+    & + & {
+      margin-top: $spacing-4xl;
+    }
+  }
+
+  &__case + &__case {
+    margin-top: $spacing-xl;
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    margin-bottom: $spacing-md;
+    @include mono;
+    font-weight: $font-weight-regular;
+    color: $color-text-muted;
+
+    &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: $color-border-soft;
+    }
+  }
+}

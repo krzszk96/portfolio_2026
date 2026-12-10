@@ -1,21 +1,21 @@
 import { Component, ChangeDetectionStrategy, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
-import { StatusBadge } from '../../shared/components/status-badge/status-badge.component';
+import { BranchPill } from '../../shared/components/branch-pill/branch-pill.component';
+import { PrBadge } from '../../shared/components/pr-badge/pr-badge.component';
+import { SectionHeading } from '../../shared/components/section-heading/section-heading.component';
 import { Spinner } from '../../shared/components/spinner/spinner.component';
+import { Window } from '../../shared/components/window/window.component';
 import { PortfolioService } from '../../shared/services/portfolio.service';
 
 @Component({
   selector: 'app-experience',
-  imports: [RouterLink, StatusBadge, Spinner],
+  imports: [BranchPill, PrBadge, SectionHeading, Spinner, Window],
   templateUrl: './experience.component.html',
   styleUrl: './experience.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class Experience {
-  private portfolio = inject(PortfolioService);
-
-  private data = toSignal(this.portfolio.load());
+  private data = toSignal(inject(PortfolioService).load());
 
   readonly loading = computed(() => this.data() === undefined);
   readonly experience = computed(() => this.data()?.experience ?? []);

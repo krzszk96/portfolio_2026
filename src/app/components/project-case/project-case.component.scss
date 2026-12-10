@@ -1,0 +1,174 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+$cover-width: 420px;
+$check-size: 18px;
+
+:host {
+  display: block;
+}
+
+.project-case {
+  display: grid;
+  grid-template-columns: $cover-width 1fr;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+
+  &__title {
+    @include display($font-size-3xl, $font-stretch-wider);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+
+    @include mobile {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  &__subtitle {
+    margin-top: $spacing-sm;
+    font-size: $font-size-body;
+    color: $color-text-secondary;
+  }
+
+  &__visit {
+    @include button-ghost;
+    align-self: flex-start;
+    margin-top: $spacing-lg;
+    padding: $spacing-sm $spacing-md;
+    font-size: $font-size-base;
+  }
+
+  &__facts {
+    display: grid;
+    gap: $spacing-md;
+    margin-top: auto;
+    padding-top: $spacing-xl;
+
+    @include mobile {
+      grid-template-columns: 1fr 1fr;
+      padding-top: $spacing-lg;
+    }
+  }
+
+  &__fact-label {
+    @include mono($font-size-xs);
+    color: $color-text-muted;
+  }
+
+  &__fact {
+    font-size: $font-size-body;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__main {
+    min-width: 0;
+    padding: $spacing-2xl $spacing-2xl;
+
+    @include mobile {
+      padding: $spacing-lg;
+    }
+  }
+
+  &__description {
+    max-width: 70ch;
+    font-size: $font-size-lead;
+    line-height: $line-height-body;
+
+    @include mobile {
+      font-size: $font-size-body;
+    }
+  }
+
+  &__readme {
+    margin-top: $spacing-lg;
+    border: 1px solid $color-border-default;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  &__readme-title {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-md;
+    border-bottom: 1px solid $color-border-default;
+    background: $color-bg-overlay;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-md $spacing-xl;
+    padding: $spacing-base;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__feature {
+    position: relative;
+    padding-left: $spacing-2xl;
+    font-size: $font-size-base;
+    line-height: 1.55;
+    color: $color-text-secondary;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: $spacing-2xs;
+      width: $check-size;
+      height: $check-size;
+      border: 1px solid rgba($color-green-4, 0.35);
+      border-radius: 5px;
+      background: rgba($color-green-4, 0.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2339d353' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+    }
+  }
+
+  &__terminal {
+    margin-top: $spacing-base;
+    box-shadow: none;
+  }
+
+  &__lines {
+    padding: $spacing-md $spacing-base;
+    @include mono($font-size-sm);
+    line-height: 1.7;
+    overflow-x: auto;
+
+    @include mobile {
+      font-size: $font-size-xs;
+    }
+  }
+
+  &__line {
+    white-space: pre-wrap;
+
+    &--command {
+      color: $color-text-primary;
+
+      &::before {
+        content: '$ ';
+        color: $color-green-4;
+      }
+    }
+
+    &--output {
+      color: $color-syntax-comment;
+    }
+
+    &--success {
+      color: $color-text-primary;
+
+      &::before {
+        content: '✓ ';
+        color: $color-green-4;
+      }
+    }
+  }
+}

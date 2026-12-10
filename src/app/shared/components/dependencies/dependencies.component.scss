@@ -1,0 +1,36 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+:host {
+  display: block;
+  margin-top: $spacing-lg;
+  padding-top: $spacing-lg;
+  border-top: 1px solid $color-border-soft;
+}
+
+.dependencies {
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    margin-bottom: $spacing-md;
+    @include mono($font-size-xs);
+    font-weight: $font-weight-regular;
+    color: $color-text-muted;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+  }
+
+  &__chip {
+    padding: $spacing-xs $spacing-md;
+    border: 1px solid $color-border-default;
+    border-radius: $border-radius-pill;
+    background: $color-bg-overlay;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+}

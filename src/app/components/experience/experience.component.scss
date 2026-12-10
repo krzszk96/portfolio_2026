@@ -1,95 +1,78 @@
 @use '../../../styles/variables' as *;
 @use '../../../styles/mixins' as *;
 
+$rail-width: 3px;
+
+:host {
+  @include section;
+}
+
 .experience {
-  @include section-container;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-base;
 
-  &__header {
-    @include flex-between;
-    margin-bottom: $spacing-base;
+  @include mobile {
+    grid-template-columns: 1fr;
   }
 
-  &__title {
-    font-size: $font-size-md;
-    font-weight: $font-weight-semibold;
-    color: $color-text-primary;
-  }
-
-  &__link {
-    font-size: $font-size-xs;
-    color: $color-text-link;
-    text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-
-  &__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: $spacing-base;
-
-    @include mobile {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  &__card {
-    @include card;
-    text-decoration: none;
-    display: block;
-    cursor: pointer;
-  }
-
-  &__card-header {
-    display: flex;
+  &__now {
+    display: inline-flex;
     align-items: center;
     gap: $spacing-sm;
-    margin-bottom: $spacing-sm;
+    color: $color-green-4;
 
-    app-status-badge {
-      margin-left: auto;
+    &::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
     }
   }
 
-  &__card-icon {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
+  &__body {
+    position: relative;
+    padding: $spacing-lg $spacing-xl $spacing-xl $spacing-2xl;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: $spacing-lg;
+      bottom: $spacing-lg;
+      width: $rail-width;
+      border-radius: 0 $rail-width $rail-width 0;
+      background: var(--rail);
+      box-shadow: 0 0 16px var(--rail);
+    }
   }
 
-  &__card-title {
-    font-size: $font-size-base;
-    font-weight: $font-weight-semibold;
-    color: $color-text-link;
+  &__role {
+    font-size: $font-size-xl;
+    font-stretch: $font-stretch-wide;
+    font-weight: 750;
+    line-height: $line-height-snug;
+    letter-spacing: -0.015em;
   }
 
-  &__card-description {
-    font-size: $font-size-sm;
+  &__company {
+    margin-top: $spacing-2xs;
+    font-size: $font-size-body;
     color: $color-text-secondary;
-    line-height: 1.5;
-    margin-bottom: $spacing-md;
   }
 
-  &__card-meta {
-    display: flex;
-    align-items: center;
-    gap: $spacing-base;
-    font-size: $font-size-xs;
+  &__summary {
+    margin-top: $spacing-md;
+    font-size: $font-size-body;
     color: $color-text-secondary;
   }
 
-  &__lang {
+  &__badges {
     display: flex;
-    align-items: center;
-    gap: $spacing-xs;
-  }
-
-  &__lang-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    display: inline-block;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+    margin-top: $spacing-base;
   }
 }

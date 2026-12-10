@@ -1,0 +1,36 @@
+@if (contact(); as contact) {
+  <section class="contact" aria-labelledby="contact-title">
+    <div class="contact__inner">
+      <div>
+        <app-prompt command="./contact.sh" />
+        <h2 class="contact__title" id="contact-title">
+          {{ contact.heading }} <span class="contact__dim">{{ contact.headingDim }}</span>
+        </h2>
+        <p class="contact__note">{{ contact.note }}</p>
+        <div class="contact__actions">
+          <a class="contact__button contact__button--primary" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+          @for (social of contact.socials; track social.platform) {
+            <a class="contact__button" [href]="social.href" target="_blank" rel="noopener noreferrer" [attr.aria-label]="social.ariaLabel">
+              {{ social.label }}
+            </a>
+          }
+        </div>
+      </div>
+
+      <app-window class="contact__terminal" title="contact — zsh" aria-hidden="true">
+        <div class="contact__lines">
+          <div><span class="contact__path">~/krzszk96</span> $ whoami</div>
+          <div>{{ contact.name }}, {{ contact.role }}</div>
+          <div><span class="contact__path">~/krzszk96</span> $ cat contact.json</div>
+          <div>{{ '{' }} <span class="contact__key">"email"</span>: <span class="contact__string">"{{ contact.email }}"</span>,</div>
+          @for (social of contact.socials; track social.platform; let last = $last) {
+            <div class="contact__indent">
+              <span class="contact__key">"{{ social.platform }}"</span>: <span class="contact__string">"{{ social.handle }}"</span>{{ last ? ' }' : ',' }}
+            </div>
+          }
+          <div><span class="contact__path">~/krzszk96</span> $ <span class="contact__cursor"></span></div>
+        </div>
+      </app-window>
+    </div>
+  </section>
+}

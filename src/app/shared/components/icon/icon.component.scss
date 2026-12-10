@@ -1,0 +1,9 @@
+// Tinted with currentColor through a mask, so one SVG file serves every colour.
+:host {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  mask: var(--icon-url) center / contain no-repeat;
+}

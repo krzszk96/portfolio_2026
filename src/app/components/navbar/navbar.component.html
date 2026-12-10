@@ -1,44 +1,53 @@
-<nav class="navbar" aria-label="Main navigation">
-  <div class="navbar__left">
-    <img src="/assets/icons/code-logo.svg" alt="" class="navbar__logo" />
-    <span class="navbar__username">krzszk96</span>
-  </div>
+<div class="navbar">
+  <a class="navbar__brand" routerLink="/" aria-label="krzszk96, home">
+    <img src="/assets/icons/code-logo.svg" alt="" class="navbar__logo" width="26" height="26" />
+    <span aria-hidden="true">krzszk96</span>
+  </a>
 
-  <div class="navbar__right">
-    <div class="navbar__tabs">
-      <a class="navbar__tab" routerLink="/" routerLinkActive="navbar__tab--active" [routerLinkActiveOptions]="{ exact: true }">
-        <img src="/assets/icons/overview.svg" alt="" class="navbar__tab-icon" />
-        Overview
+  <nav class="navbar__tabs" aria-label="Main navigation">
+    @for (tab of tabs; track tab.path) {
+      <a
+        class="navbar__tab"
+        [routerLink]="tab.path"
+        routerLinkActive="navbar__tab--active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: tab.path === '/' }">
+        <app-icon [name]="tab.icon" />
+        {{ tab.label }}
       </a>
-      <a class="navbar__tab" routerLink="/experience" routerLinkActive="navbar__tab--active">
-        <img src="/assets/icons/briefcase.svg" alt="" class="navbar__tab-icon" />
-        Experience
-      </a>
-      <a class="navbar__tab" routerLink="/projects" routerLinkActive="navbar__tab--active">
-        <img src="/assets/icons/repo.svg" alt="" class="navbar__tab-icon" />
-        Projects
-      </a>
-    </div>
+    }
+  </nav>
 
-    <button #burger class="navbar__burger" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
-      <img [src]="menuOpen() ? '/assets/icons/close.svg' : '/assets/icons/menu.svg'" alt="" />
-    </button>
-  </div>
-</nav>
+  @if (email(); as email) {
+    <a class="navbar__cta" [href]="'mailto:' + email">Email me</a>
+  }
+
+  <button
+    #burger
+    type="button"
+    class="navbar__burger"
+    (click)="toggleMenu()"
+    [attr.aria-expanded]="menuOpen()"
+    aria-controls="mobile-menu"
+    aria-label="Toggle navigation menu">
+    <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+  </button>
+</div>
 
 @if (menuOpen()) {
-  <nav class="navbar__mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
-    <a #firstMobileLink class="navbar__mobile-link" routerLink="/" routerLinkActive="navbar__mobile-link--active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">
-      <img src="/assets/icons/overview.svg" alt="" class="navbar__mobile-icon" />
-      Overview
-    </a>
-    <a class="navbar__mobile-link" routerLink="/experience" routerLinkActive="navbar__mobile-link--active" (click)="closeMenu()">
-      <img src="/assets/icons/briefcase.svg" alt="" class="navbar__mobile-icon" />
-      Experience
-    </a>
-    <a class="navbar__mobile-link" routerLink="/projects" routerLinkActive="navbar__mobile-link--active" (click)="closeMenu()">
-      <img src="/assets/icons/repo.svg" alt="" class="navbar__mobile-icon" />
-      Projects
-    </a>
+  <nav class="navbar__menu" id="mobile-menu" aria-label="Mobile navigation">
+    @for (tab of tabs; track tab.path; let first = $first) {
+      <a
+        #mobileLink
+        class="navbar__menu-link"
+        [routerLink]="tab.path"
+        routerLinkActive="navbar__menu-link--active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: tab.path === '/' }"
+        (click)="closeMenu()">
+        <app-icon [name]="tab.icon" />
+        {{ tab.label }}
+      </a>
+    }
   </nav>
 }

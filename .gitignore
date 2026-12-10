@@ -56,3 +56,6 @@ credentials*
 # System files
 .DS_Store
 Thumbs.db
+
+# Local design explorations
+/design-proposals/

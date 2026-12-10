@@ -4,15 +4,26 @@ import {
   ElementRef,
   Injector,
   afterNextRender,
+  computed,
   inject,
   signal,
-  viewChild
+  viewChild,
+  viewChildren
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Icon } from '../../shared/components/icon/icon.component';
+import { PortfolioService } from '../../shared/services/portfolio.service';
+
+interface NavTab {
+  path: string;
+  label: string;
+  icon: string;
+}
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, Icon],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,10 +33,18 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class Navbar {
   private injector = inject(Injector);
+  private data = toSignal(inject(PortfolioService).load());
   private burger = viewChild.required<ElementRef<HTMLButtonElement>>('burger');
-  private firstMobileLink = viewChild<ElementRef<HTMLAnchorElement>>('firstMobileLink');
+  private mobileLinks = viewChildren<ElementRef<HTMLAnchorElement>>('mobileLink');
 
-  menuOpen = signal(false);
+  readonly tabs: NavTab[] = [
+    { path: '/', label: 'Overview', icon: 'book' },
+    { path: '/experience', label: 'Experience', icon: 'table' },
+    { path: '/projects', label: 'Projects', icon: 'repo' }
+  ];
+
+  readonly email = computed(() => this.data()?.contact.email);
+  readonly menuOpen = signal(false);
 
   toggleMenu() {
     if (this.menuOpen()) {
@@ -33,7 +52,7 @@ export class Navbar {
       return;
     }
     this.menuOpen.set(true);
-    afterNextRender(() => this.firstMobileLink()?.nativeElement.focus(), { injector: this.injector });
+    afterNextRender(() => this.mobileLinks()[0]?.nativeElement.focus(), { injector: this.injector });
   }
 
   closeMenu() {

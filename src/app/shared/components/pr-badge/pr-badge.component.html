@@ -1,0 +1,3 @@
+<app-icon [name]="state() === 'open' ? 'git-branch' : 'git-merge'" />
+<span class="pr-badge__state">{{ state() === 'open' ? 'Open:' : 'Merged:' }}</span>
+{{ label() }}

@@ -1,6 +1,16 @@
 <section class="not-found" aria-labelledby="not-found-title">
-  <p class="not-found__code" aria-hidden="true">404</p>
-  <h1 class="not-found__title" id="not-found-title">Page not found</h1>
-  <p class="not-found__text">The page you are looking for doesn't exist or has been moved.</p>
-  <a class="not-found__link" routerLink="/">Back to overview</a>
+  <app-glow-field variant="lost" />
+  <div class="not-found__inner">
+    <p class="not-found__code" aria-hidden="true">404</p>
+    <div class="not-found__terminal" aria-hidden="true">
+      <div><span class="not-found__prompt">$</span> git checkout {{ path() }}</div>
+      <div><span class="not-found__error">error:</span> pathspec '{{ path() }}' did not match any route</div>
+    </div>
+    <h1 class="not-found__title" id="not-found-title">This page doesn't exist</h1>
+    <p class="not-found__text">It may have moved, or the link has a typo.</p>
+    <div class="not-found__actions">
+      <a class="not-found__button not-found__button--primary" routerLink="/">Back to overview</a>
+      <a class="not-found__button" routerLink="/projects">See projects</a>
+    </div>
+  </div>
 </section>

@@ -1,62 +1,48 @@
-<section class="projects">
-  <div class="projects__header">
-    <h2 class="projects__title">Projects</h2>
-    <a routerLink="/projects" class="projects__link">View all →</a>
-  </div>
+<section aria-labelledby="projects-title">
+  <app-section-heading
+    index="03"
+    command="ls ~/projects"
+    title="Things I've shipped"
+    headingId="projects-title"
+    link="/projects"
+    linkLabel="All projects" />
 
   @if (loading()) {
     <app-spinner label="Loading projects…" />
   } @else {
-    <h3 class="projects__subsection-title">Work</h3>
-    <div class="projects__grid">
-      @for (project of workProjects(); track project.id) {
-        <a class="projects__card projects__card--pinned" routerLink="/projects" [fragment]="project.id">
-          <div class="projects__card-header">
-            <img src="/assets/icons/repo.svg" alt="" class="projects__card-icon" />
-            <h3 class="projects__card-title">{{ project.title }}</h3>
-            <app-status-badge [label]="project.status.label" [variant]="project.status.variant" />
-          </div>
-          <p class="projects__card-description">{{ project.cardDescription }}</p>
-          <div class="projects__card-meta">
-            @for (lang of project.langs; track lang.label) {
-              <span class="projects__lang">
-                <span class="projects__lang-dot" [class]="'projects__lang-dot--' + lang.dot"></span>
-                {{ lang.label }}
-              </span>
-            }
-            <span class="projects__stat">
-              <img src="/assets/icons/star.svg" alt="" class="projects__stat-icon" />
-              {{ project.primaryStack }}
-            </span>
-          </div>
-        </a>
-      }
-    </div>
-
-    <h3 class="projects__subsection-title">Personal</h3>
-    <div class="projects__grid">
-      @for (project of personalProjects(); track project.id) {
-        <a class="projects__card projects__card--personal" routerLink="/projects" [fragment]="project.id">
-          <div class="projects__card-header">
-            <img src="/assets/icons/repo.svg" alt="" class="projects__card-icon" />
-            <h3 class="projects__card-title">{{ project.title }}</h3>
-            <app-status-badge [label]="project.status.label" [variant]="project.status.variant" />
-          </div>
-          <p class="projects__card-description">{{ project.cardDescription }}</p>
-          <div class="projects__card-meta">
-            @for (lang of project.langs; track lang.label) {
-              <span class="projects__lang">
-                <span class="projects__lang-dot" [class]="'projects__lang-dot--' + lang.dot"></span>
-                {{ lang.label }}
-              </span>
-            }
-            <span class="projects__stat">
-              <img src="/assets/icons/star.svg" alt="" class="projects__stat-icon" />
-              {{ project.primaryStack }}
-            </span>
-          </div>
-        </a>
-      }
-    </div>
+    @for (group of groups(); track group.label) {
+      <h3 class="projects__group">{{ group.label }}</h3>
+      <ul class="projects__grid" [class.projects__grid--two]="group.projects.length === 2">
+        @for (project of group.projects; track project.id) {
+          <li>
+            <app-browser-window class="projects__card" [url]="project.shortUrl" [state]="project.state">
+              <app-project-cover [image]="project.cover" [accent]="project.accentColor">
+                <h4 class="projects__title">{{ project.title }}</h4>
+              </app-project-cover>
+              <div class="projects__body">
+                <p class="projects__description">{{ project.cardDescription }}</p>
+                <div class="projects__footer">
+                  <ul class="projects__langs" aria-label="Stack">
+                    @for (lang of project.langs; track lang.label) {
+                      <li class="projects__lang">
+                        <span class="projects__dot" [class]="'projects__dot projects__dot--' + lang.dot"></span>{{ lang.label }}
+                      </li>
+                    }
+                  </ul>
+                  <a
+                    class="projects__link"
+                    [href]="project.sourceLink ?? project.webLink"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    [attr.aria-label]="(project.sourceLink ? 'Source on GitHub: ' : 'Visit: ') + project.title + ', opens in new tab'">
+                    {{ project.sourceLink ? 'Source on GitHub' : 'Visit' }} <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </app-browser-window>
+          </li>
+        }
+      </ul>
+    }
   }
 </section>

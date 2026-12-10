@@ -1,0 +1,23 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-2xs $spacing-md $spacing-2xs $spacing-sm;
+  border-radius: $border-radius-pill;
+  background: $color-merged;
+  color: $color-text-on-badge;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  white-space: nowrap;
+}
+
+:host(.pr-badge--open) {
+  background: $color-open;
+}
+
+.pr-badge__state {
+  @include visually-hidden;
+}

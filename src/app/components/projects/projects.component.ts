@@ -1,23 +1,28 @@
 import { Component, ChangeDetectionStrategy, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
-import { StatusBadge } from '../../shared/components/status-badge/status-badge.component';
+import { BrowserWindow } from '../../shared/components/browser-window/browser-window.component';
+import { ProjectCover } from '../../shared/components/project-cover/project-cover.component';
+import { SectionHeading } from '../../shared/components/section-heading/section-heading.component';
 import { Spinner } from '../../shared/components/spinner/spinner.component';
 import { PortfolioService } from '../../shared/services/portfolio.service';
 
 @Component({
   selector: 'app-projects',
-  imports: [RouterLink, StatusBadge, Spinner],
+  imports: [BrowserWindow, ProjectCover, SectionHeading, Spinner],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class Projects {
-  private portfolio = inject(PortfolioService);
-
-  private data = toSignal(this.portfolio.load());
+  private data = toSignal(inject(PortfolioService).load());
 
   readonly loading = computed(() => this.data() === undefined);
-  readonly workProjects = computed(() => this.data()?.projects.work ?? []);
-  readonly personalProjects = computed(() => this.data()?.projects.personal ?? []);
+  readonly groups = computed(() => {
+    const projects = this.data()?.projects;
+    if (!projects) return [];
+    return [
+      { label: 'work/', projects: projects.work },
+      { label: 'personal/', projects: projects.personal }
+    ];
+  });
 }

@@ -1,140 +1,75 @@
 @use '../../../styles/variables' as *;
 @use '../../../styles/mixins' as *;
 
-.skills {
-  @include section-container;
+$dot-size: 8px;
 
-  &__header {
-    @include flex-between;
-    margin-bottom: $spacing-base;
+:host {
+  @include section;
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-base;
+
+  @include mobile {
+    grid-template-columns: 1fr;
   }
 
-  &__title {
-    font-size: $font-size-md;
-    font-weight: $font-weight-semibold;
+  &__body {
+    padding: $spacing-md $spacing-base $spacing-base;
+    @include mono($font-size-sm);
+    line-height: $line-height-code;
+    color: $color-text-secondary;
+
+    @include mobile {
+      font-size: $font-size-xs;
+    }
+  }
+
+  &__title,
+  &__label {
+    @include visually-hidden;
+  }
+
+  &__command {
+    color: $color-text-muted;
+  }
+
+  &__prompt {
+    color: $color-green-4;
+  }
+
+  &__root {
+    margin-top: $spacing-sm;
     color: $color-text-primary;
   }
 
-  &__container {
-    display: flex;
-    flex-direction: column;
-    gap: $spacing-lg;
+  &__version {
+    color: $color-text-muted;
   }
 
-  &__category-title {
-    font-size: $font-size-sm;
-    font-weight: $font-weight-semibold;
-    color: $color-text-secondary;
-    margin-bottom: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  &__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: $spacing-sm;
-  }
-
-  &__tag {
+  &__item {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: $spacing-xs $spacing-md;
-    font-size: $font-size-sm;
-    color: $color-text-primary;
-    background-color: $color-bg-tertiary;
-    border: 1px solid $color-border-default;
-    border-radius: $border-radius-pill;
-    transition: background-color $transition-fast, border-color $transition-fast;
-    user-select: none;
+    gap: $spacing-sm;
+    white-space: nowrap;
 
-    &:hover {
-      background-color: $color-border-default;
-      border-color: $color-border-hover;
+    &::before {
+      content: '├──';
+      color: $color-line-number;
+    }
+
+    &:last-child::before {
+      content: '└──';
     }
   }
 
   &__dot {
-    width: 8px;
-    height: 8px;
+    flex: none;
+    width: $dot-size;
+    height: $dot-size;
     border-radius: 50%;
-    display: inline-block;
-
-    &--angular {
-      background-color: #dd0031;
-    }
-
-    &--rxjs, &--kiro {
-      background-color: #b7178c;
-    }
-
-    &--ngrx {
-      background-color: #764abc;
-    }
-
-    &--typescript {
-      background-color: #3178c6;
-    }
-
-    &--javascript {
-      background-color: #f1e05a;
-    }
-
-    &--postgres {
-      background-color: #336791;
-    }
-
-    &--python {
-      background-color: #4f5d95;
-    }
-
-    &--node {
-      background-color: #68a063;
-    }
-
-    &--jwt {
-      background-color: #000000;
-    }
-
-    &--api {
-      background-color: #58a6ff;
-    }
-
-    &--aws {
-      background-color: #ff9900;
-    }
-
-    &--git {
-      background-color: #f05032;
-    }
-
-    &--aem {
-      background-color: #fa0f00;
-    }
-
-    &--magento {
-      background-color: #f46f25;
-    }
-
-    &--jest {
-      background-color: #99425b;
-    }
-
-    &--figma {
-      background-color: #f24e1e;
-    }
-
-    &--claude {
-      background-color: #d97757;
-    }
-
-    &--openai {
-      background-color: #10a37f;
-    }
-
-    &--ai {
-      background-color: #a371f7;
-    }
+    @include brand-dot-modifiers;
   }
 }

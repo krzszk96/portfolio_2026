@@ -1,0 +1,52 @@
+@let p = project();
+<app-browser-window [url]="url()" [state]="p.state" [longStatus]="true">
+  <article class="project-case" [attr.aria-labelledby]="p.id + '-title'">
+    <app-project-cover variant="case" [image]="p.cover" [accent]="p.accentColor">
+      <h3 class="project-case__title" [id]="p.id + '-title'">{{ p.title }}</h3>
+      <p class="project-case__subtitle">{{ p.subtitle }}</p>
+      <a
+        class="project-case__visit"
+        [href]="href()"
+        target="_blank"
+        rel="noopener noreferrer"
+        [attr.aria-label]="p.linkLabel + ', opens in new tab'">
+        {{ p.linkLabel }}<app-icon name="arrow-up-right" />
+      </a>
+      <dl class="project-case__facts">
+        <div>
+          <dt class="project-case__fact-label">Role</dt>
+          <dd class="project-case__fact">{{ p.role }}</dd>
+        </div>
+        <div>
+          <dt class="project-case__fact-label">Stack</dt>
+          <dd class="project-case__fact">{{ p.stack }}</dd>
+        </div>
+      </dl>
+    </app-project-cover>
+
+    <div class="project-case__main">
+      <p class="project-case__description">{{ p.description }}</p>
+
+      <div class="project-case__readme">
+        <h4 class="project-case__readme-title"><app-icon name="book" />README.md</h4>
+        <ul class="project-case__features">
+          @for (feature of p.features; track feature) {
+            <li class="project-case__feature">{{ feature }}</li>
+          }
+        </ul>
+      </div>
+
+      @if (p.terminal; as terminal) {
+        <app-window class="project-case__terminal" [title]="terminal.title + ' — zsh'" aria-hidden="true">
+          <div class="project-case__lines">
+            @for (line of terminal.lines; track $index) {
+              <div [class]="'project-case__line project-case__line--' + line.kind">{{ line.text }}</div>
+            }
+          </div>
+        </app-window>
+      }
+
+      <app-dependencies [items]="p.tech" />
+    </div>
+  </article>
+</app-browser-window>

@@ -1,19 +1,30 @@
-<section class="skills">
-  <div class="skills__header">
-    <h2 class="skills__title">Skills</h2>
-  </div>
-  <div class="skills__container">
-    @for (category of categories(); track category.title) {
-      <div class="skills__category">
-        <h3 class="skills__category-title">{{ category.title }}</h3>
-        <div class="skills__tags">
-          @for (skill of category.skills; track skill.label) {
-            <span class="skills__tag">
-              <span class="skills__dot" [class]="'skills__dot--' + skill.dot"></span>{{ skill.label }}
-            </span>
-          }
-        </div>
-      </div>
-    }
-  </div>
+<section aria-labelledby="skills-title">
+  <app-section-heading index="04" command="npm ls --all" title="Toolbox" headingId="skills-title" />
+
+  @if (loading()) {
+    <app-spinner label="Loading skills…" />
+  } @else {
+    <div class="skills">
+      @for (category of categories(); track category.tree.name) {
+        <app-window [title]="category.tree.name">
+          <div class="skills__body">
+            <h3 class="skills__title">{{ category.title }}</h3>
+            <p class="skills__command" aria-hidden="true"><span class="skills__prompt">$</span> npm ls --depth=0</p>
+            <p class="skills__root" aria-hidden="true">
+              {{ category.tree.name }}<span class="skills__version">&#64;{{ category.tree.version }}</span>
+            </p>
+            <ul class="skills__list">
+              @for (pkg of category.tree.packages; track pkg.name) {
+                <li class="skills__item">
+                  <span [class]="'skills__dot skills__dot--' + pkg.dot"></span>
+                  <span class="skills__label">{{ pkg.label }}</span>
+                  <span aria-hidden="true">{{ pkg.name }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        </app-window>
+      }
+    </div>
+  }
 </section>

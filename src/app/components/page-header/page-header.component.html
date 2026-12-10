@@ -1,0 +1,18 @@
+<header class="page-header">
+  <app-glow-field variant="page" />
+  @if (header(); as header) {
+    <div class="page-header__inner">
+      <app-prompt [command]="header.command" />
+      <h1 class="page-header__title">{{ header.title }}</h1>
+      <p class="page-header__intro">{{ header.intro }}</p>
+      <dl class="page-header__stats">
+        @for (stat of header.stats; track stat.label) {
+          <div class="page-header__stat">
+            <dt class="page-header__stat-label">{{ stat.label }}</dt>
+            <dd class="page-header__stat-value">{{ stat.value }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  }
+</header>

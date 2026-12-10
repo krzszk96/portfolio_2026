@@ -1,0 +1,55 @@
+@if (loading()) {
+  <app-spinner label="Loading experience…" />
+} @else {
+  @for (job of experience(); track job.id) {
+    <app-window class="roles__window" variant="panel" [id]="job.id">
+      <app-branch-pill windowBar [label]="job.branch" [variant]="job.branchVariant" />
+      <span class="roles__repo" windowBar>{{ job.repo }}</span>
+      <span windowMeta>{{ job.startDate }} → HEAD</span>
+
+      <article class="roles" [style.--rail]="job.accentColor" [attr.aria-labelledby]="job.id + '-title'">
+        <div class="roles__side">
+          <span class="roles__logo" aria-hidden="true">{{ job.logo }}</span>
+          <h2 class="roles__title" [id]="job.id + '-title'">{{ job.role }}</h2>
+          <p class="roles__company">{{ job.company }}</p>
+          <ul class="roles__meta">
+            <li><app-icon class="roles__meta-icon" name="calendar" />{{ job.dateRange }}</li>
+            <li><app-icon class="roles__meta-icon" name="case" />{{ job.employmentType }}</li>
+            <li><app-icon class="roles__meta-icon" name="pin" />{{ job.location }}</li>
+            <li class="roles__current">Current role</li>
+          </ul>
+        </div>
+
+        <div class="roles__main">
+          <p class="roles__project-label">Project</p>
+          <p class="roles__project">{{ job.project }}</p>
+
+          <h3 class="roles__label"><app-icon name="git-merge" />Pull requests</h3>
+          <ul class="roles__prs">
+            @for (pr of job.highlights; track pr.title) {
+              <li class="roles__pr">
+                <span class="roles__pr-icon" [class.roles__pr-icon--open]="pr.state === 'open'">
+                  <app-icon [name]="pr.state === 'open' ? 'git-branch' : 'git-merge'" />
+                  <span class="roles__sr">{{ pr.state === 'open' ? 'Open:' : 'Merged:' }}</span>
+                </span>
+                <div>
+                  <p class="roles__pr-title">{{ pr.title }}</p>
+                  <p class="roles__pr-text">{{ pr.text }}</p>
+                </div>
+              </li>
+            }
+          </ul>
+
+          <h3 class="roles__label"><app-icon name="git-commit" />git log --oneline</h3>
+          <ul class="roles__commits">
+            @for (commit of job.commits; track commit) {
+              <li class="roles__commit">{{ commit }}</li>
+            }
+          </ul>
+
+          <app-dependencies [items]="job.tech" />
+        </div>
+      </article>
+    </app-window>
+  }
+}

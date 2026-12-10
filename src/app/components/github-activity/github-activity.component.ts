@@ -1,21 +1,27 @@
-import { Component, ChangeDetectionStrategy, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NgClass } from '@angular/common';
 import { GithubService } from '../../shared/services/github.service';
+import { HttpStatus } from '../../shared/components/http-status/http-status.component';
+import { Icon } from '../../shared/components/icon/icon.component';
+import { SectionHeading } from '../../shared/components/section-heading/section-heading.component';
+import { Spinner } from '../../shared/components/spinner/spinner.component';
+import { Window } from '../../shared/components/window/window.component';
 import {
   ContributionDay,
   ContributionWeek,
   MonthLabel,
   MonthTotal,
-  WeekCell,
   describeContributionDay,
   mapContributionResponse
 } from './github-activity.helper';
 import { environment } from '../../../environments/environment';
 
+// Tooltips on the first and last weeks are pinned to one side so they stay inside the graph.
+const EDGE_WEEKS = 5;
+
 @Component({
   selector: 'app-github-activity',
-  imports: [NgClass],
+  imports: [HttpStatus, Icon, SectionHeading, Spinner, Window],
   templateUrl: './github-activity.component.html',
   styleUrl: './github-activity.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -24,18 +30,24 @@ export class GithubActivity implements OnInit {
   private githubService = inject(GithubService);
   private destroyRef = inject(DestroyRef);
 
-  weeks = signal<ContributionWeek[]>([]);
-  totalContributions = signal(0);
-  loading = signal(true);
-  error = signal(false);
-  months = signal<MonthLabel[]>([]);
-  monthTotals = signal<MonthTotal[]>([]);
-  selectedDay = signal<ContributionDay | null>(null);
+  readonly username = environment.githubUsername;
+  readonly weeks = signal<ContributionWeek[]>([]);
+  readonly totalContributions = signal(0);
+  readonly loading = signal(true);
+  readonly error = signal(false);
+  readonly months = signal<MonthLabel[]>([]);
+  readonly monthTotals = signal<MonthTotal[]>([]);
+  readonly selectedDay = signal<ContributionDay | null>(null);
+  readonly tooltip = computed(() => {
+    const day = this.selectedDay();
+    return day ? describeContributionDay(day) : '';
+  });
 
-  dayLabels = ['', 'Mon', '', 'Wed', '', 'Fri', ''];
+  readonly dayLabels = ['', 'Mon', '', 'Wed', '', 'Fri', ''];
+  readonly levels = [0, 1, 2, 3, 4];
 
   ngOnInit() {
-    this.githubService.getContributions(environment.githubUsername)
+    this.githubService.getContributions(this.username)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (data) => {
@@ -53,16 +65,15 @@ export class GithubActivity implements OnInit {
       });
   }
 
-  getCellClass(cell: WeekCell): string {
-    if (!cell) return 'activity__cell--empty';
-    return `activity__cell--level-${cell.level}`;
+  selectDay(day: ContributionDay | null) {
+    if (day) this.selectedDay.set(day);
   }
 
-  describeDay(day: ContributionDay): string {
-    return describeContributionDay(day);
+  isStart(week: number): boolean {
+    return week < EDGE_WEEKS;
   }
 
-  selectDay(cell: WeekCell) {
-    this.selectedDay.set(cell);
+  isEnd(week: number): boolean {
+    return week >= this.weeks().length - EDGE_WEEKS;
   }
 }

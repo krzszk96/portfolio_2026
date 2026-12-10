@@ -1,0 +1,78 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+$dot-size: 10px;
+
+:host {
+  display: block;
+  min-width: 0;
+  border: 1px solid $color-border-default;
+  border-radius: $border-radius-lg;
+  background: $color-bg-window;
+  overflow: hidden;
+  box-shadow: $shadow-window;
+}
+
+:host(.window--panel) {
+  background: linear-gradient(180deg, $color-bg-tertiary, $color-bg-secondary);
+  border-radius: $border-radius-xl;
+  box-shadow: none;
+}
+
+.window {
+  &__bar {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    min-width: 0;
+    padding: $spacing-md $spacing-md;
+    border-bottom: 1px solid $color-border-default;
+    background: $color-bg-secondary;
+    @include mono($font-size-xs);
+    color: $color-text-muted;
+
+    :host(.window--panel) & {
+      background: transparent;
+    }
+  }
+
+  &__dots {
+    display: inline-flex;
+    gap: $spacing-sm;
+    flex: none;
+
+    i {
+      width: $dot-size;
+      height: $dot-size;
+      border-radius: 50%;
+      background: $color-dot-close;
+
+      &:nth-child(2) {
+        background: $color-dot-minimize;
+      }
+
+      &:nth-child(3) {
+        background: $color-dot-zoom;
+      }
+    }
+  }
+
+  &__title {
+    color: $color-text-secondary;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__meta {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-md;
+    flex: none;
+
+    &:empty {
+      display: none;
+    }
+  }
+}

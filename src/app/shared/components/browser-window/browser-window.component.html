@@ -1,0 +1,7 @@
+<app-window class="browser-window__frame" variant="panel">
+  <span class="browser-window__url" windowBar aria-hidden="true">
+    <app-icon class="browser-window__lock" name="lock" />{{ url() }}
+  </span>
+  <app-http-status windowMeta [state]="state()" [long]="longStatus()" />
+  <ng-content />
+</app-window>

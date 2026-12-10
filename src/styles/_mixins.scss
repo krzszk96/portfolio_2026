@@ -7,44 +7,105 @@
   }
 }
 
-// ===== CARD STYLES =====
+// Desktop widths too narrow for side-by-side hero content.
+@mixin narrow {
+  @media (max-width: $breakpoint-narrow) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+// ===== LAYOUT =====
+@mixin page-wrap {
+  max-width: $max-content-width;
+  margin: 0 auto;
+  padding: 0 $page-padding;
+
+  @include mobile {
+    padding: 0 $page-padding-mobile;
+  }
+}
+
+@mixin section {
+  @include page-wrap;
+  display: block;
+  margin-top: $spacing-7xl;
+
+  @include mobile {
+    margin-top: $spacing-6xl;
+  }
+}
+
+// ===== SURFACES =====
+@mixin panel {
+  background: linear-gradient(180deg, $color-bg-tertiary, $color-bg-secondary);
+  border: 1px solid $color-border-default;
+  border-radius: $border-radius-xl;
+}
+
 @mixin card($bg: $color-bg-secondary) {
   padding: $spacing-base;
   border: 1px solid $color-border-default;
   border-radius: $border-radius-sm;
   background-color: $bg;
-  transition: border-color $transition-fast;
+}
+
+// ===== TYPOGRAPHY =====
+@mixin display($size, $stretch: $font-stretch-widest, $weight: $font-weight-black) {
+  font-size: $size;
+  font-stretch: $stretch;
+  font-weight: $weight;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-tighter;
+}
+
+@mixin mono($size: $font-size-sm) {
+  font-family: $font-family-mono;
+  font-size: $size;
+}
+
+// ===== BUTTONS =====
+@mixin button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: $spacing-md $spacing-lg;
+  border-radius: $border-radius-md;
+  font-size: $font-size-body;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  text-decoration: none;
+  transition: transform $transition-fast, border-color $transition-fast, background-color $transition-fast;
 
   &:hover {
-    border-color: $color-border-hover;
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-text-link;
+    outline-offset: 2px;
   }
 }
 
-// ===== SECTION CONTAINER =====
-@mixin section-container {
-  border: 1px solid $color-border-default;
-  border-radius: $border-radius-sm;
-  padding: $spacing-xl;
-  background-color: $color-bg-primary;
-  overflow: hidden;
+@mixin button-primary {
+  @include button;
+  background: $color-green-4;
+  color: $color-text-on-accent;
+  box-shadow: 0 8px 30px rgba(57, 211, 83, 0.25);
 }
 
-// ===== BUTTON =====
-@mixin button-secondary {
-  width: 100%;
-  padding: 5px $spacing-base;
-  font-size: $font-size-base;
-  font-weight: $font-weight-medium;
-  color: $color-text-primary;
-  background-color: $color-bg-tertiary;
-  border: 1px solid $color-border-muted;
-  border-radius: $border-radius-sm;
-  cursor: pointer;
-  transition: background-color $transition-fast, border-color $transition-fast;
+@mixin button-ghost {
+  @include button;
+  border: 1px solid $color-border-default;
+  background: $color-bg-glass;
 
   &:hover {
-    background-color: $color-border-default;
-    border-color: $color-text-secondary;
+    border-color: $color-border-hover;
   }
 }
 
@@ -73,4 +134,14 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+// ===== BRAND DOTS =====
+// Emits a `&--<name>` modifier with the brand colour for every key in $brand-colors.
+@mixin brand-dot-modifiers {
+  @each $name, $color in $brand-colors {
+    &--#{$name} {
+      background: $color;
+    }
+  }
 }

@@ -1,33 +1,30 @@
 import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
-import { RouterOutlet, Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { map, filter } from 'rxjs';
-import { NavigationEnd } from '@angular/router';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter, map, take } from 'rxjs';
 import { Navbar } from './components/navbar/navbar.component';
-import { Sidebar } from './components/sidebar/sidebar.component';
-import { BackgroundMesh } from './components/background-mesh/background-mesh.component';
+import { StatusBar } from './components/status-bar/status-bar.component';
 import { ScrollService } from './shared/services/scroll.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Navbar, Sidebar, BackgroundMesh],
+  imports: [RouterOutlet, Navbar, StatusBar],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class App {
-  private router = inject(Router);
-  private scrollService = inject(ScrollService);
-
-  isOverview = toSignal(
-    this.router.events.pipe(
-      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
-      map(e => e.urlAfterRedirects === '/' || e.urlAfterRedirects === '')
+  // The footer waits for the first page, so the lazy route doesn't push it down after paint (CLS).
+  readonly routeReady = toSignal(
+    inject(Router).events.pipe(
+      filter(e => e instanceof NavigationEnd),
+      take(1),
+      map(() => true)
     ),
-    { initialValue: true }
+    { initialValue: false }
   );
 
   constructor() {
-    this.scrollService.init();
+    inject(ScrollService).init();
   }
 }
