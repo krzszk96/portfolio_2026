@@ -1,6 +1,10 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: S3 Static Website Hosting for Portfolio with CloudFront (OAC) and Custom Domain
 
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+
 Parameters:
   DomainName:
     Type: String
@@ -98,6 +102,54 @@ Resources:
           };
         }
 
+  # ─── Security headers on every response, error pages included ──────────────
+  SecurityHeadersPolicy:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Browser security headers for the static Angular site, graded on securityheaders.com.
+        must:
+          - CSP connect-src must list environment.githubApiUrl, or the contribution graph fails.
+          - style-src keeps 'unsafe-inline' because Angular injects component styles at runtime.
+          - script-src stays 'self' only; inlineCritical is off in angular.json so index.html has no inline handler.
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub "${AWS::StackName}-security-headers"
+        Comment: HSTS, CSP and related security headers for the portfolio
+        SecurityHeadersConfig:
+          StrictTransportSecurity:
+            AccessControlMaxAgeSec: 63072000
+            IncludeSubdomains: true
+            Preload: false
+            Override: true
+          ContentSecurityPolicy:
+            ContentSecurityPolicy: >-
+              default-src 'self';
+              script-src 'self';
+              style-src 'self' 'unsafe-inline';
+              img-src 'self' data:;
+              font-src 'self';
+              connect-src 'self' https://github-contributions-api.jogruber.de;
+              object-src 'none';
+              base-uri 'self';
+              form-action 'none';
+              frame-ancestors 'none';
+              upgrade-insecure-requests
+            Override: true
+          ContentTypeOptions:
+            Override: true
+          FrameOptions:
+            FrameOption: DENY
+            Override: true
+          ReferrerPolicy:
+            ReferrerPolicy: strict-origin-when-cross-origin
+            Override: true
+        CustomHeadersConfig:
+          Items:
+            - Header: Permissions-Policy
+              Value: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+              Override: true
+
   # ─── CloudFront Distribution ───────────────────────────────────────────────
   CloudFrontDistribution:
     Type: AWS::CloudFront::Distribution
@@ -128,6 +180,7 @@ Resources:
           Compress: true
           # Managed CachePolicy: CachingOptimized
           CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          ResponseHeadersPolicyId: !Ref SecurityHeadersPolicy
           FunctionAssociations:
             - EventType: viewer-request
               FunctionARN: !GetAtt ViewerRequestFunction.FunctionMetadata.FunctionARN
