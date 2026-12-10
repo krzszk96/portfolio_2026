@@ -27,6 +27,7 @@ Personal developer portfolio of Krzysztof Szkudlarek, live at https://www.krzszk
 
 - Never commit without the user's explicit approval for that commit. Replies like "continue", or "yes" to a different question, are not approval.
 - Once approved, commit directly on `master` and push to `origin master`. Don't create branches.
+- Write commit messages as Conventional Commits: `type(scope): summary` in the imperative, lowercase, no trailing period. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`. Optional scopes: `infra`, `cv`, or a component name. Split unrelated changes into separate commits.
 - Never commit `.claude/skills/` if it exists.
 - **This repository is public** and recruiters may read the code and history. Nothing secret or account-specific may ever reach git: no AWS keys, tokens, passwords, private keys, AWS account ids or ARNs with an account id. A leaked value stays in the history even after a later commit removes it.
 - Account-specific deploy settings live in the git-ignored `infrastructure/samconfig.toml`. Only `infrastructure/samconfig.example.toml`, with placeholders, is committed. Keep new account-specific values out of committed files the same way (read them from stack outputs or the git-ignored config).
