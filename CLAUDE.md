@@ -7,7 +7,7 @@ Guidance for AI coding agents working in this repository.
 Personal developer portfolio of Krzysztof Szkudlarek, live at https://www.krzszk.pl. GitHub-inspired dark theme.
 
 - **Frontend:** Angular 21, standalone components, signals, OnPush, SCSS. Source in `src/app`. Static build: the app routes are prerendered at build time (`outputMode: static`, `app.routes.server.ts`) and hydrated in the browser. No server, no backend API. Code must run at build time too: guard browser-only work (`afterNextRender`, `isPlatformBrowser`) and fetch live data only in the browser.
-- **Content:** all portfolio content (about, experience, projects, skills, certificates, education, contact) lives in `src/app/shared/data/portfolio.data.ts`, typed by `portfolio.model.ts`. It is served through `PortfolioService`, which mimics an API (`of(...)` + simulated latency + `shareReplay`). Components never import the data file directly, so a real endpoint later changes one place.
+- **Content:** all portfolio content (about, experience, projects, skills, certificates, education, contact) lives in `src/app/shared/data/portfolio.data.ts`, typed by `portfolio.model.ts`. It is served through `PortfolioService`, which returns it as an Observable (`of(...)`) like an API would. Components never import the data file directly, so a real endpoint later changes one place.
 - **External data:** the GitHub contribution graph comes from a public third-party API (`environment.githubApiUrl`) through `GithubService`.
 - **Hosting:** AWS, region `eu-north-1`, stack `portfolio-2026` defined in `infrastructure/cloudformation.yaml`: private S3 bucket, CloudFront with Origin Access Control, custom domain `www.krzszk.pl`, Route 53 hosted zone. A CloudFront Function 301-redirects the bare `krzszk.pl` to `www`. The ACM certificate is in `us-east-1` (CloudFront requires it) and is passed in as a parameter.
 - **Language:** all site text, code, comments, tests and commit messages are in English.
@@ -20,6 +20,7 @@ Personal developer portfolio of Krzysztof Szkudlarek, live at https://www.krzszk
 - `npm start`: dev server on http://localhost:4200. The user often has one running already; reuse it.
 - `npx ng build`: run after every code change and fix any errors and budget warnings before finishing.
 - `npx ng test --watch=false`: Vitest unit tests. On Windows, run it from `C:\PROJECTS\portfolio_2026` with an uppercase drive letter.
+- `npm run lint` (angular-eslint) and `npm run format:check` (Prettier) must pass; `npm run format` fixes formatting.
 - `npm run backend:validate` (`sam validate --lint`) and `npm run backend:build` (`sam build`) are local and safe to run.
 - `npm run backend:deploy` (`sam deploy`, settings in `infrastructure/samconfig.toml`) and `npm run deploy:frontend` (build, sync to S3, invalidate CloudFront) change the live site: the user runs them.
 
@@ -41,17 +42,17 @@ Personal developer portfolio of Krzysztof Szkudlarek, live at https://www.krzszk
 - Every component uses `changeDetection: ChangeDetectionStrategy.OnPush`, `input()` / `output()` for bindings, and separate `templateUrl` / `styleUrl` files.
 - Use `[class]` / `[class.x]` bindings instead of `NgClass`. Add styles only through classes, never `NgStyle` (see Styles).
 - Use signals and `computed()` for derived state. Give every `computed()` an explicit type: `computed<Project[]>(() => ...)`. Convert service observables with `toSignal`; treat `undefined` as "loading" and show the shared `app-spinner`. Use `effect()` only to sync to outside APIs, never to copy state between signals.
-- Routes are lazy-loaded with `loadComponent()` in `app.routes.ts`. Unknown paths redirect to `''`.
+- Routes are lazy-loaded with `loadComponent()` in `app.routes.ts`. Unknown paths (`**`) load the `not-found` page.
 - Prefer `inject(DOCUMENT)` / `DOCUMENT.defaultView` over the `document` / `window` globals in new code.
 - Put pure mapping or calculation logic in a `*.helper.ts` file beside the component, with a `*.helper.spec.ts` unit test (see `github-activity`).
 - Write minimal to no comments. At most one short line where the reason isn't obvious; put longer explanations in the reply or the commit message.
 
 ## Component structure
 
-- `src/app/pages/`: route-level components (`overview`, `experience-page`, `projects-page`). A page template only lists its sections in visual order; it has no other markup.
-- `src/app/components/`: one folder per page section or layout part (`about`, `experience`, `projects`, `skills`, `github-activity`, `certificates`, `education`, `navbar`, `sidebar`, `background-mesh`). Section components inject `PortfolioService` and pick their slice of the data with `computed()`.
-- `src/app/shared/components/`: presentational UI used in two or more places (`project-card`, `experience-card`, `status-badge`, `web-link`, `spinner`). They take data only through `input()` and inject no services. When markup would repeat, extract a shared component instead of copying it.
-- `src/app/shared/services/`: `PortfolioService` (content), `GithubService` (contributions API). Fragment scrolling is the router's `anchorScrolling`, offset by the CSS `scroll-padding-top`.
+- `src/app/pages/`: route-level components (`overview`, `experience-page`, `projects-page`, `not-found`). A page template only lists its sections in visual order; it has no other markup.
+- `src/app/components/`: one folder per page section or layout part (`hero`, `about`, `experience`, `experience-roles`, `projects`, `project-list`, `project-case`, `skills`, `github-activity`, `qualifications`, `contact`, `page-header`, `navbar`, `status-bar`). Section components inject `PortfolioService` and pick their slice of the data with `computed()`.
+- `src/app/shared/components/`: presentational UI used in two or more places (`window`, `browser-window`, `section-heading`, `prompt`, `project-cover`, `branch-pill`, `pr-badge`, `http-status`, `dependencies`, `glow-field`, `icon`, `spinner`). They take data only through `input()` and inject no services. When markup would repeat, extract a shared component instead of copying it.
+- `src/app/shared/services/`: `PortfolioService` (content), `GithubService` (contributions API), `SeoService` (a `TitleStrategy` that sets the title, description, canonical and Open Graph tags per route). Fragment scrolling is the router's `anchorScrolling`, offset by the CSS `scroll-padding-top`.
 - To add or change content, edit `portfolio.data.ts` and, if the shape changes, `portfolio.model.ts`. Don't hard-code content in templates.
 - Icons are SVG files in `src/assets/icons/`; images in `src/assets/images/`. Add new icons as SVG files there; there is no icon font.
 
