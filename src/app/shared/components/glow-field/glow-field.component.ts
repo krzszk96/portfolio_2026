@@ -29,9 +29,7 @@ const RADIUS = 3;
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'aria-hidden': 'true',
-    '[class.glow-field--hero]': "variant() === 'hero'",
-    '[class.glow-field--page]': "variant() === 'page'",
-    '[class.glow-field--lost]': "variant() === 'lost'",
+    '[class]': "'glow-field--' + variant()",
   },
 })
 export class GlowField {
@@ -40,6 +38,7 @@ export class GlowField {
   private canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
   private view = inject(DOCUMENT).defaultView;
+  private drawnSize = '';
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -58,7 +57,10 @@ export class GlowField {
     if (!view || !ctx) return;
 
     const { width, height } = this.host.nativeElement.getBoundingClientRect();
-    const ratio = view.devicePixelRatio || 1;
+    if (`${width}x${height}` === this.drawnSize) return;
+    this.drawnSize = `${width}x${height}`;
+    // The field is blurred and faded, so pixels beyond 2x are never visible.
+    const ratio = Math.min(view.devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
