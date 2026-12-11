@@ -76,7 +76,7 @@ $levels: (
 
   &__scroll {
     @include mobile {
-      margin-right: -$spacing-lg;
+      margin-right: -$page-padding-mobile;
       padding-top: $spacing-3xl;
       margin-top: -$spacing-3xl;
       overflow-x: auto;

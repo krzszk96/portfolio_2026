@@ -1,19 +1,18 @@
 @use '../../../styles/variables' as *;
 @use '../../../styles/mixins' as *;
 
-$status-bar-height: 37px;
 $code-size-mobile: 120px;
 $title-size: 40px;
 
 :host {
-  display: block;
+  display: grid;
+  flex: 1;
 }
 
 .not-found {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: calc(100vh - #{$nav-height} - #{$status-bar-height});
   overflow: hidden;
   text-align: center;
 
