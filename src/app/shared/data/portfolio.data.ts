@@ -23,7 +23,7 @@ export const PORTFOLIO_DATA: Portfolio = {
       branch: 'HEAD → main',
       repo: 'lot.com',
       message: 'Maintaining the booking engine in production',
-      tags: ['A/B testing owner', 'AEM releases', 'WCAG 2.1 AA'],
+      tags: ['A/B technical owner', 'AEM releases', 'WCAG 2.1 AA'],
     },
   },
   about: {
@@ -217,7 +217,7 @@ export const PORTFOLIO_DATA: Portfolio = {
         },
         {
           title: 'A/B testing process',
-          text: 'Technical owner: setup, instrumentation, rollout.',
+          text: 'Technical owner: scripting, setup, consulting.',
           state: 'merged',
         },
         {
@@ -228,11 +228,11 @@ export const PORTFOLIO_DATA: Portfolio = {
       ],
       commits: [
         'Built the booking engine with Angular 20: multi-step flows, reactive state, i18n, fast with large result sets.',
-        'Own the A/B testing process to validate UX and conversion improvements.',
+        'Technical owner of A/B testing: script and set up the tests other teams design, and consult on them.',
         'Prepare release packages across the content and application layers for the deployment team.',
-        'Introduced an Nx monorepo strategy to unify digital services and reuse code across teams.',
+        'Work in an Nx monorepo that unifies digital services and shares code across teams.',
         'Integrated Adobe Experience Manager and Adobe Commerce (Magento) for personalized experiences.',
-        'Optimized Core Web Vitals and ensured WCAG compliance on all device types.',
+        'Ensured WCAG 2.1 AA compliance on all device types, confirmed by several audits.',
         'Use Signals for fine-grained state, alongside RxJS and NgRx for complex data flows.',
       ],
       tech: [
@@ -267,13 +267,13 @@ export const PORTFOLIO_DATA: Portfolio = {
       accentColor: '#ff9900',
       project: 'Serverless e-commerce Order Management System (OMS)',
       summary:
-        'Lead the development of a serverless order management dashboard: Angular and PrimeNG on Lambda ' +
-        'and DynamoDB, API and webhook contracts, RBAC with Cognito.',
+        'Lead the front end of a serverless order management system and take on back-end tasks: Angular and ' +
+        'PrimeNG on Lambda and DynamoDB, API and webhook contracts, RBAC with Cognito.',
       badges: [{ label: 'Serverless OMS, in progress', state: 'open' }],
       highlights: [
         {
           title: 'Serverless OMS dashboard',
-          text: 'Lead developer, Angular 20 and PrimeNG.',
+          text: 'Front-end lead, plus back-end tasks.',
           state: 'open',
         },
         {
@@ -358,7 +358,7 @@ export const PORTFOLIO_DATA: Portfolio = {
         subtitle: 'E-commerce platform for LOT Polish Airlines',
         state: 'live',
         description:
-          'A high-performance e-commerce platform serving millions of LOT customers. Built as an Nx monorepo ' +
+          'An e-commerce platform for LOT customers. Built as an Nx monorepo ' +
           "and integrated with Adobe's ecosystem for personalized content and commerce.",
         cardDescription:
           'E-commerce for LOT Polish Airlines. Nx monorepo, AEM, Adobe Commerce, full WCAG compliance.',
@@ -368,7 +368,6 @@ export const PORTFOLIO_DATA: Portfolio = {
           'Adobe Experience Manager for dynamic content',
           'Adobe Commerce (Magento) catalog and checkout',
           'RxJS and NgRx for reactive state',
-          'Core Web Vitals work, 90+ Lighthouse scores',
           'Full WCAG 2.1 AA compliance on all devices',
           'BEM methodology for maintainable CSS',
         ],
@@ -553,7 +552,7 @@ export const PORTFOLIO_DATA: Portfolio = {
         'Four years on lot.com at LOT Polish Airlines, and a serverless contract alongside it since 2023.',
       stats: [
         { value: '4+ yrs', label: 'Angular on lot.com' },
-        { value: 'Owner', label: 'A/B testing on lot.com' },
+        { value: 'A/B', label: 'technical owner on lot.com' },
         { value: 'AWS', label: 'serverless, after hours' },
       ],
     },
