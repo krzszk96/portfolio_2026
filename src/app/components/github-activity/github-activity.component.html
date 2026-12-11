@@ -7,18 +7,19 @@
   />
 
   <app-window [label]="'github.com/' + username">
-    @if (!loading() && !error()) {
+    @if (graph()) {
       <app-http-status windowMeta />
     }
 
-    @if (loading()) {
+    @let data = graph();
+    @if (data === undefined) {
       <app-spinner label="Loading contribution data…" />
-    } @else if (error()) {
+    } @else if (data === null) {
       <p class="activity__error" role="alert">Unable to load GitHub contributions.</p>
     } @else {
       <div class="activity">
         <div>
-          <p class="activity__total">{{ totalContributions() }}</p>
+          <p class="activity__total">{{ data.totalContributions }}</p>
           <p class="activity__label">contributions in the last year</p>
           <a
             class="activity__profile"
@@ -33,9 +34,9 @@
 
         <div class="activity__graph">
           <div class="activity__scroll" aria-hidden="true">
-            <div class="activity__canvas" [style.--weeks]="weeks().length">
+            <div class="activity__canvas" [style.--weeks]="data.weeks.length">
               <div class="activity__months">
-                @for (month of months(); track month.name + month.colStart) {
+                @for (month of data.months; track month.name + month.colStart) {
                   <span class="activity__month" [style.grid-column-start]="month.colStart + 1">{{
                     month.name
                   }}</span>
@@ -46,20 +47,20 @@
                   <span>{{ label }}</span>
                 }
               </div>
-              <div class="activity__grid" (mouseleave)="selectDay(null)">
-                @for (week of weeks(); track $index; let w = $index) {
+              <div class="activity__grid" (mouseleave)="selectedDay.set(null)">
+                @for (week of data.weeks; track $index; let w = $index) {
                   @for (day of week.days; track $index) {
                     <span
                       [class]="'activity__cell activity__cell--level-' + (day?.level ?? 'none')"
                       [class.activity__cell--selected]="day !== null && day === selectedDay()"
-                      (mouseenter)="selectDay(day)"
-                      (click)="selectDay(day)"
+                      (mouseenter)="selectedDay.set(day)"
+                      (click)="selectedDay.set(day)"
                     >
                       @if (day !== null && day === selectedDay()) {
                         <span
                           class="activity__tooltip"
                           [class.activity__tooltip--start]="isStart(w)"
-                          [class.activity__tooltip--end]="isEnd(w)"
+                          [class.activity__tooltip--end]="isEnd(w, data.weeks.length)"
                         >
                           {{ tooltip() }}
                         </span>
@@ -86,7 +87,7 @@
             <table>
               <caption>
                 {{
-                  totalContributions()
+                  data.totalContributions
                 }}
                 GitHub contributions in the last year, per month
               </caption>
@@ -97,7 +98,7 @@
                 </tr>
               </thead>
               <tbody>
-                @for (month of monthTotals(); track month.label) {
+                @for (month of data.monthTotals; track month.label) {
                   <tr>
                     <th scope="row">{{ month.label }}</th>
                     <td>{{ month.count }}</td>

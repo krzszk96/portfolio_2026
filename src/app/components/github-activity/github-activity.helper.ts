@@ -1,12 +1,6 @@
-import { GitHubContributionResponse } from '../../shared/services/github.service';
+import { ContributionDay, GitHubContributionResponse } from '../../shared/services/github.service';
 
-export type ContributionLevel = 0 | 1 | 2 | 3 | 4;
-
-export interface ContributionDay {
-  date: string;
-  count: number;
-  level: ContributionLevel;
-}
+export type { ContributionDay };
 
 export type WeekCell = ContributionDay | null;
 
@@ -65,15 +59,9 @@ export function describeContributionDay(day: ContributionDay): string {
 export function mapContributionResponse(data: GitHubContributionResponse): ContributionGraph {
   const totalContributions = extractTotal(data.total);
 
-  const contributions: ContributionDay[] = data.contributions.map((day) => ({
-    date: day.date,
-    count: day.count,
-    level: day.level,
-  }));
-
-  const weeks = groupIntoWeeks(contributions);
+  const weeks = groupIntoWeeks(data.contributions);
   const months = calculateMonths(weeks);
-  const monthTotals = calculateMonthTotals(contributions);
+  const monthTotals = calculateMonthTotals(data.contributions);
 
   return { weeks, months, monthTotals, totalContributions };
 }
@@ -99,7 +87,6 @@ function groupIntoWeeks(contributions: ContributionDay[]): ContributionWeek[] {
   const weeks: ContributionWeek[] = [];
   let currentWeek: WeekCell[] = [];
 
-  // Pad the first week if it doesn't start on Sunday
   const firstDay = parseDay(contributions[0].date).getUTCDay();
   for (let i = 0; i < firstDay; i++) {
     currentWeek.push(null);
