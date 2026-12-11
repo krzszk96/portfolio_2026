@@ -227,7 +227,7 @@ export const PORTFOLIO_DATA: Portfolio = {
         },
       ],
       commits: [
-        'Built the booking engine with Angular 20: multi-step flows, reactive state, i18n, fast with large result sets.',
+        'Built the booking engine in Angular, now on Angular 20: multi-step flows, reactive state, i18n, fast with large result sets.',
         'Technical owner of A/B testing: script and set up the tests other teams design, and consult on them.',
         'Prepare release packages across the content and application layers for the deployment team.',
         'Work in an Nx monorepo that unifies digital services and shares code across teams.',
@@ -552,7 +552,7 @@ export const PORTFOLIO_DATA: Portfolio = {
         'Four years on lot.com at LOT Polish Airlines, and a serverless contract alongside it since 2023.',
       stats: [
         { value: '4+ yrs', label: 'Angular on lot.com' },
-        { value: 'A/B', label: 'technical owner on lot.com' },
+        { value: 'A/B tests', label: 'technical owner on lot.com' },
         { value: 'AWS', label: 'serverless, after hours' },
       ],
     },
