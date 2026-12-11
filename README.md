@@ -11,9 +11,9 @@ A GitHub-inspired developer portfolio built with Angular 21 and hosted on AWS. A
 | | Performance | Accessibility | Best Practices | SEO |
 |---|:---:|:---:|:---:|:---:|
 | Desktop | 99 | 100 | 100 | 100 |
-| Mobile | 93 | 100 | 100 | 100 |
+| Mobile | 88 | 100 | 100 | 100 |
 
-Lighthouse 12 on `https://www.krzszk.pl/`, December 2026. Desktop LCP 0.7 s; mobile LCP 2.8–3.0 s on Lighthouse's simulated slow 4G, CLS ≤ 0.02.
+Lighthouse 12 on `https://www.krzszk.pl/`, December 2026, median of three runs (mobile performance 88–92). Desktop LCP 0.9 s; mobile LCP 3.1 s on Lighthouse's simulated slow 4G, CLS ≤ 0.02. Pages are prerendered, so content is in the HTML before Angular boots.
 
 ## Tech Stack
 
