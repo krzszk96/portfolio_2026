@@ -29,13 +29,13 @@ Lighthouse 12 on `https://www.krzszk.pl/`, December 2026. Desktop LCP 0.7 s; mob
 flowchart LR
     user([Visitor]) --> dns[Route 53<br/>krzszk.pl]
     dns --> cf[CloudFront<br/>HTTPS, HTTP/2, IPv6]
-    cf --> fn[CloudFront Function<br/>bare domain → www<br/>app routes → index.html]
+    cf --> fn[CloudFront Function<br/>bare domain → www<br/>app routes → prerendered pages]
     cf -- Origin Access Control --> s3[(Private S3 bucket<br/>Angular build)]
     browser([Browser]) -. contribution graph .-> gh[GitHub contributions API]
 ```
 
 - The bucket is private. CloudFront reads it through Origin Access Control, so the files are reachable only through the CDN.
-- A CloudFront Function redirects `krzszk.pl` to `www.krzszk.pl` (301) and serves `index.html` for the app's routes. Any other missing path returns a real 404 with the app's not-found page.
+- A CloudFront Function redirects `krzszk.pl` to `www.krzszk.pl` (301) and serves the prerendered page for each app route. Any other missing path returns a real 404 with the app's not-found page.
 - Hashed `*.js` / `*.css` files are cached for a year; `index.html` and other unhashed files are revalidated on every request.
 
 ### Source layout

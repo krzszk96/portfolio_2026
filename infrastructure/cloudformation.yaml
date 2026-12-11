@@ -65,25 +65,29 @@ Resources:
         SigningBehavior: always
         SigningProtocol: sigv4
 
-  # ─── Viewer request: bare domain → www, app routes → index.html ────────────
+  # ─── Viewer request: bare domain → www, app routes → prerendered pages ─────
   ViewerRequestFunction:
     Type: AWS::CloudFront::Function
     Properties:
       Name: portfolio-2026-viewer-request
       AutoPublish: true
       FunctionConfig:
-        Comment: Redirects the bare domain to www and serves index.html for app routes
+        Comment: Redirects the bare domain to www and serves the prerendered page for app routes
         Runtime: cloudfront-js-2.0
       FunctionCode: !Sub |
-        // Keep in sync with src/app/app.routes.ts and public/sitemap.xml.
-        var APP_ROUTES = ['/', '/experience', '/projects'];
+        // Keep in sync with src/app/app.routes.ts, app.routes.server.ts and public/sitemap.xml.
+        var APP_ROUTES = {
+          '/': '/index.html',
+          '/experience': '/experience/index.html',
+          '/projects': '/projects/index.html'
+        };
 
         function handler(event) {
           var request = event.request;
           if (request.headers.host.value !== '${DomainName}') {
             var path = request.uri.length > 1 ? request.uri.replace(/\/+$/, '') : request.uri;
-            if (APP_ROUTES.indexOf(path) !== -1) {
-              request.uri = '/index.html';
+            if (APP_ROUTES.hasOwnProperty(path)) {
+              request.uri = APP_ROUTES[path];
             }
             return request;
           }
@@ -189,11 +193,11 @@ Resources:
         CustomErrorResponses:
           - ErrorCode: 403
             ResponseCode: 404
-            ResponsePagePath: /index.html
+            ResponsePagePath: /index.csr.html
             ErrorCachingMinTTL: 60
           - ErrorCode: 404
             ResponseCode: 404
-            ResponsePagePath: /index.html
+            ResponsePagePath: /index.csr.html
             ErrorCachingMinTTL: 60
         ViewerCertificate:
           AcmCertificateArn: !Ref CertificateArn

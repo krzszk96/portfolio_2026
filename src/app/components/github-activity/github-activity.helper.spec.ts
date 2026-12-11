@@ -1,11 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import {
-  mapContributionResponse,
-  describeContributionDay,
-  ContributionGraph,
-  ContributionWeek,
-  ContributionDay
-} from './github-activity.helper';
+import { mapContributionResponse, describeContributionDay, ContributionDay } from './github-activity.helper';
 import { GitHubContributionResponse } from '../../shared/services/github.service';
 
 describe('github-activity.helper', () => {

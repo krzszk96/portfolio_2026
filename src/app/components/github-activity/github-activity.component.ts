@@ -1,6 +1,7 @@
-import { Component, ChangeDetectionStrategy, computed, inject, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, PLATFORM_ID, computed, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { catchError, map, of } from 'rxjs';
+import { NEVER, catchError, map, of } from 'rxjs';
 import { GithubService } from '../../shared/services/github.service';
 import { HttpStatus } from '../../shared/components/http-status/http-status.component';
 import { Icon } from '../../shared/components/icon/icon.component';
@@ -35,13 +36,16 @@ interface GraphState {
 export class GithubActivity {
   readonly username = environment.githubUsername;
 
+  // Prerendering leaves the spinner in place, so the build never bakes in stale contributions.
   private state = toSignal<GraphState>(
-    inject(GithubService)
-      .getContributions(this.username)
-      .pipe(
-        map(data => ({ graph: mapContributionResponse(data) })),
-        catchError(() => of({ graph: null }))
-      )
+    isPlatformBrowser(inject(PLATFORM_ID))
+      ? inject(GithubService)
+          .getContributions(this.username)
+          .pipe(
+            map(data => ({ graph: mapContributionResponse(data) })),
+            catchError(() => of({ graph: null }))
+          )
+      : NEVER
   );
   private graph = computed<ContributionGraph | null>(() => this.state()?.graph ?? null);
 
