@@ -9,8 +9,8 @@ import { PullRequestState } from '../../data/portfolio.model';
   styleUrl: './pr-badge.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    '[class.pr-badge--open]': "state() === 'open'"
-  }
+    '[class.pr-badge--open]': "state() === 'open'",
+  },
 })
 export class PrBadge {
   label = input.required<string>();

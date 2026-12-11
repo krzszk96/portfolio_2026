@@ -1,4 +1,11 @@
-import { Component, ChangeDetectionStrategy, PLATFORM_ID, computed, inject, signal } from '@angular/core';
+import {
+  Component,
+  ChangeDetectionStrategy,
+  PLATFORM_ID,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NEVER, catchError, map, of } from 'rxjs';
@@ -15,7 +22,7 @@ import {
   MonthLabel,
   MonthTotal,
   describeContributionDay,
-  mapContributionResponse
+  mapContributionResponse,
 } from './github-activity.helper';
 import { environment } from '../../../environments/environment';
 
@@ -31,7 +38,7 @@ interface GraphState {
   imports: [HttpStatus, Icon, SectionHeading, Spinner, Window],
   templateUrl: './github-activity.component.html',
   styleUrl: './github-activity.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GithubActivity {
   readonly username = environment.githubUsername;
@@ -42,10 +49,10 @@ export class GithubActivity {
       ? inject(GithubService)
           .getContributions(this.username)
           .pipe(
-            map(data => ({ graph: mapContributionResponse(data) })),
-            catchError(() => of({ graph: null }))
+            map((data) => ({ graph: mapContributionResponse(data) })),
+            catchError(() => of({ graph: null })),
           )
-      : NEVER
+      : NEVER,
   );
   private graph = computed<ContributionGraph | null>(() => this.state()?.graph ?? null);
 

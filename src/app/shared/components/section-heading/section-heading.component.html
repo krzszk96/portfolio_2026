@@ -3,5 +3,7 @@
   <h2 class="section-heading__title" [id]="headingId()">{{ heading() }}</h2>
 </div>
 @if (link() && linkLabel()) {
-  <a class="section-heading__more" [routerLink]="link()">{{ linkLabel() }} <span aria-hidden="true">→</span></a>
+  <a class="section-heading__more" [routerLink]="link()"
+    >{{ linkLabel() }} <span aria-hidden="true">→</span></a
+  >
 }

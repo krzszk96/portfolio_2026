@@ -7,7 +7,7 @@ import { Prompt } from '../prompt/prompt.component';
   imports: [RouterLink, Prompt],
   templateUrl: './section-heading.component.html',
   styleUrl: './section-heading.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SectionHeading {
   index = input.required<string>();

@@ -12,7 +12,7 @@ describe('GithubActivity', () => {
   beforeEach(async () => {
     response = new Subject();
     TestBed.configureTestingModule({
-      providers: [{ provide: GithubService, useValue: { getContributions: () => response } }]
+      providers: [{ provide: GithubService, useValue: { getContributions: () => response } }],
     });
     fixture = TestBed.createComponent(GithubActivity);
     element = fixture.nativeElement;
@@ -29,7 +29,9 @@ describe('GithubActivity', () => {
     await fixture.whenStable();
 
     expect(element.querySelector('app-spinner')).toBeNull();
-    expect(element.querySelector('[role="alert"]')?.textContent).toContain('Unable to load GitHub contributions');
+    expect(element.querySelector('[role="alert"]')?.textContent).toContain(
+      'Unable to load GitHub contributions',
+    );
   });
 
   it('should render the total and one cell per day once the data arrives', async () => {
@@ -37,13 +39,17 @@ describe('GithubActivity', () => {
       total: { lastYear: 7 },
       contributions: [
         { date: '2026-12-06', count: 3, level: 2 },
-        { date: '2026-12-07', count: 4, level: 3 }
-      ]
+        { date: '2026-12-07', count: 4, level: 3 },
+      ],
     });
     await fixture.whenStable();
 
     expect(element.querySelector('app-spinner')).toBeNull();
     expect(element.querySelector('.activity__total')?.textContent?.trim()).toBe('7');
-    expect(element.querySelectorAll('.activity__grid .activity__cell--level-2, .activity__grid .activity__cell--level-3').length).toBe(2);
+    expect(
+      element.querySelectorAll(
+        '.activity__grid .activity__cell--level-2, .activity__grid .activity__cell--level-3',
+      ).length,
+    ).toBe(2);
   });
 });

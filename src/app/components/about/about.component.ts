@@ -11,7 +11,7 @@ import { buildProfileCode } from './about.helper';
   imports: [Icon, Prompt, Window],
   templateUrl: './about.component.html',
   styleUrl: './about.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class About {
   private data = toSignal(inject(PortfolioService).load());

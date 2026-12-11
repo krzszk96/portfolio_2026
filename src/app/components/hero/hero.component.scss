@@ -58,7 +58,9 @@ $title-max-width: 9.1em;
     height: $avatar-size;
     border-radius: 50%;
     object-fit: cover;
-    box-shadow: 0 0 0 $avatar-ring-gap $color-bg-primary, 0 0 0 ($avatar-ring-gap + $avatar-ring) $color-green-3;
+    box-shadow:
+      0 0 0 $avatar-ring-gap $color-bg-primary,
+      0 0 0 ($avatar-ring-gap + $avatar-ring) $color-green-3;
   }
 
   &__name {

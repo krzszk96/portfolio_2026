@@ -11,7 +11,7 @@ import { Project } from '../../shared/data/portfolio.model';
   imports: [BrowserWindow, Dependencies, Icon, ProjectCover, Window],
   templateUrl: './project-case.component.html',
   styleUrl: './project-case.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectCase {
   project = input.required<Project>();

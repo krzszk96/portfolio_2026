@@ -23,8 +23,8 @@ export const PORTFOLIO_DATA: Portfolio = {
       branch: 'HEAD → main',
       repo: 'lot.com',
       message: 'Maintaining the booking engine in production',
-      tags: ['A/B testing owner', 'AEM releases', 'WCAG 2.1 AA']
-    }
+      tags: ['A/B testing owner', 'AEM releases', 'WCAG 2.1 AA'],
+    },
   },
   about: {
     statement: 'I build Angular front ends backed by AWS serverless services,',
@@ -34,7 +34,7 @@ export const PORTFOLIO_DATA: Portfolio = {
       { title: 'lot.com', detail: 'booking engine, live' },
       { title: 'A/B testing', detail: 'technical owner' },
       { title: 'AWS Certified', detail: 'Cloud Practitioner' },
-      { title: 'WCAG 2.1 AA', detail: 'a11y by default' }
+      { title: 'WCAG 2.1 AA', detail: 'a11y by default' },
     ],
     profile: {
       role: 'Front-end developer',
@@ -43,10 +43,10 @@ export const PORTFOLIO_DATA: Portfolio = {
       focus: {
         frontend: ['Angular', 'Signals', 'NgRx', 'Nx'],
         serverless: ['Lambda', 'DynamoDB', 'Cognito'],
-        ai: ['Claude Code', 'MCP servers']
+        ai: ['Claude Code', 'MCP servers'],
       },
-      accessibility: 'WCAG 2.1 AA'
-    }
+      accessibility: 'WCAG 2.1 AA',
+    },
   },
   contact: {
     name: 'Krzysztof Szkudlarek',
@@ -61,21 +61,21 @@ export const PORTFOLIO_DATA: Portfolio = {
         label: 'LinkedIn',
         handle: '/in/krzysiek-szkudlarek',
         href: 'https://www.linkedin.com/in/krzysiek-szkudlarek/',
-        ariaLabel: 'LinkedIn profile, opens in new tab'
+        ariaLabel: 'LinkedIn profile, opens in new tab',
       },
       {
         platform: 'github',
         label: 'GitHub',
         handle: 'krzszk96',
         href: 'https://github.com/krzszk96',
-        ariaLabel: 'GitHub profile, opens in new tab'
-      }
+        ariaLabel: 'GitHub profile, opens in new tab',
+      },
     ],
     cv: {
       href: '/Krzysztof_Szkudlarek_CV.pdf',
       label: 'CV',
-      ariaLabel: 'Download CV, PDF'
-    }
+      ariaLabel: 'Download CV, PDF',
+    },
   },
   skills: [
     {
@@ -92,8 +92,8 @@ export const PORTFOLIO_DATA: Portfolio = {
         { label: 'JavaScript', dot: 'javascript' },
         { label: 'HTML / CSS / SCSS', dot: 'scss' },
         { label: 'Jest', dot: 'jest' },
-        { label: 'Vitest', dot: 'vitest' }
-      ]
+        { label: 'Vitest', dot: 'vitest' },
+      ],
     },
     {
       title: 'Backend & APIs',
@@ -105,8 +105,8 @@ export const PORTFOLIO_DATA: Portfolio = {
         { label: 'RESTful APIs', dot: 'api', pkg: 'rest-apis' },
         { label: 'Webhooks', dot: 'api' },
         { label: 'Stripe', dot: 'stripe' },
-        { label: 'Serverless', dot: 'api' }
-      ]
+        { label: 'Serverless', dot: 'api' },
+      ],
     },
     {
       title: 'Cloud & DevOps',
@@ -123,8 +123,8 @@ export const PORTFOLIO_DATA: Portfolio = {
         { label: 'API Gateway', dot: 'aws' },
         { label: 'SES', dot: 'aws' },
         { label: 'Route 53', dot: 'aws' },
-        { label: 'Git', dot: 'git' }
-      ]
+        { label: 'Git', dot: 'git' },
+      ],
     },
     {
       title: 'AI-Assisted Development',
@@ -134,16 +134,16 @@ export const PORTFOLIO_DATA: Portfolio = {
         { label: 'Kiro', dot: 'kiro' },
         { label: 'MCP Servers', dot: 'ai' },
         { label: 'Spec-Driven Development', dot: 'ai', pkg: 'spec-driven-dev' },
-        { label: 'AI Code Review', dot: 'ai' }
-      ]
+        { label: 'AI Code Review', dot: 'ai' },
+      ],
     },
     {
       title: 'CMS & E-commerce',
       pkg: 'cms-ecommerce',
       skills: [
         { label: 'Adobe Experience Manager', dot: 'aem' },
-        { label: 'Magento (Adobe Commerce)', dot: 'magento', pkg: 'magento' }
-      ]
+        { label: 'Magento (Adobe Commerce)', dot: 'magento', pkg: 'magento' },
+      ],
     },
     {
       title: 'Standards & Tools',
@@ -152,22 +152,22 @@ export const PORTFOLIO_DATA: Portfolio = {
         { label: 'Nx', dot: 'nx' },
         { label: 'BEM', dot: 'bem' },
         { label: 'WCAG', dot: 'wcag' },
-        { label: 'Figma', dot: 'figma' }
-      ]
-    }
+        { label: 'Figma', dot: 'figma' },
+      ],
+    },
   ],
   certificates: [
     {
       title: 'AWS Certified Cloud Practitioner',
       issuer: 'Amazon Web Services',
       date: 'Issued Oct 2026',
-      image: '/assets/images/certificates/aws-cloud-practitioner.png'
+      image: '/assets/images/certificates/aws-cloud-practitioner.png',
     },
     {
       title: 'WCAG 2.1 (AA) Application on Websites',
       issuer: 'Widzialni.eu',
-      date: 'Issued Sep 2024'
-    }
+      date: 'Issued Sep 2024',
+    },
   ],
   education: [
     {
@@ -175,14 +175,14 @@ export const PORTFOLIO_DATA: Portfolio = {
       icon: 'degree',
       title: 'B.Sc. in Computer Science',
       subtitle: 'Akademia Ekonomiczno-Humanistyczna w Warszawie',
-      detail: '2016 – 2020 · Mobile Applications'
+      detail: '2016 – 2020 · Mobile Applications',
     },
     {
       heading: 'Languages',
       icon: 'language',
       title: 'English, professional working proficiency',
-      subtitle: 'Used daily at work'
-    }
+      subtitle: 'Used daily at work',
+    },
   ],
   experience: [
     {
@@ -207,12 +207,24 @@ export const PORTFOLIO_DATA: Portfolio = {
       badges: [
         { label: 'Booking engine', state: 'merged' },
         { label: 'Shop&More', state: 'merged' },
-        { label: 'Nx monorepo', state: 'merged' }
+        { label: 'Nx monorepo', state: 'merged' },
       ],
       highlights: [
-        { title: 'Booking engine for lot.com', text: 'Built, launched, maintained since.', state: 'merged' },
-        { title: 'A/B testing process', text: 'Technical owner: setup, instrumentation, rollout.', state: 'merged' },
-        { title: 'AEM + front-end releases', text: 'One of a few engineers trusted to package them.', state: 'merged' }
+        {
+          title: 'Booking engine for lot.com',
+          text: 'Built, launched, maintained since.',
+          state: 'merged',
+        },
+        {
+          title: 'A/B testing process',
+          text: 'Technical owner: setup, instrumentation, rollout.',
+          state: 'merged',
+        },
+        {
+          title: 'AEM + front-end releases',
+          text: 'One of a few engineers trusted to package them.',
+          state: 'merged',
+        },
       ],
       commits: [
         'Built the booking engine with Angular 20: multi-step flows, reactive state, i18n, fast with large result sets.',
@@ -221,12 +233,22 @@ export const PORTFOLIO_DATA: Portfolio = {
         'Introduced an Nx monorepo strategy to unify digital services and reuse code across teams.',
         'Integrated Adobe Experience Manager and Adobe Commerce (Magento) for personalized experiences.',
         'Optimized Core Web Vitals and ensured WCAG compliance on all device types.',
-        'Use Signals for fine-grained state, alongside RxJS and NgRx for complex data flows.'
+        'Use Signals for fine-grained state, alongside RxJS and NgRx for complex data flows.',
       ],
       tech: [
-        'Angular 20', 'Signals', 'RxJS', 'NgRx', 'TypeScript', 'AEM', 'Adobe Commerce',
-        'A/B Testing', 'i18n', 'REST APIs', 'Monorepo (Nx)', 'WCAG'
-      ]
+        'Angular 20',
+        'Signals',
+        'RxJS',
+        'NgRx',
+        'TypeScript',
+        'AEM',
+        'Adobe Commerce',
+        'A/B Testing',
+        'i18n',
+        'REST APIs',
+        'Monorepo (Nx)',
+        'WCAG',
+      ],
     },
     {
       id: 'lincoms-engineer',
@@ -249,9 +271,21 @@ export const PORTFOLIO_DATA: Portfolio = {
         'and DynamoDB, API and webhook contracts, RBAC with Cognito.',
       badges: [{ label: 'Serverless OMS, in progress', state: 'open' }],
       highlights: [
-        { title: 'Serverless OMS dashboard', text: 'Lead developer, Angular 20 and PrimeNG.', state: 'open' },
-        { title: 'API and webhook contracts', text: 'REST structures between UI and back end.', state: 'merged' },
-        { title: 'RBAC with Cognito', text: 'Secure identity management and roles.', state: 'merged' }
+        {
+          title: 'Serverless OMS dashboard',
+          text: 'Lead developer, Angular 20 and PrimeNG.',
+          state: 'open',
+        },
+        {
+          title: 'API and webhook contracts',
+          text: 'REST structures between UI and back end.',
+          state: 'merged',
+        },
+        {
+          title: 'RBAC with Cognito',
+          text: 'Secure identity management and roles.',
+          state: 'merged',
+        },
       ],
       commits: [
         'Side contract, done after hours alongside my full-time role at LOT.',
@@ -259,12 +293,20 @@ export const PORTFOLIO_DATA: Portfolio = {
         'Defined RESTful API contracts and webhook structures between the UI and back-end services.',
         'Implemented secure identity management and RBAC using AWS Cognito.',
         'Worked with CloudFormation and Amplify for infrastructure-as-code deployments.',
-        'Keep the project on the latest Angular versions with framework migrations and upgrades.'
+        'Keep the project on the latest Angular versions with framework migrations and upgrades.',
       ],
       tech: [
-        'Angular 20', 'PrimeNG', 'TypeScript', 'Python', 'AWS Lambda', 'DynamoDB', 'Cognito', 'Amplify', 'REST APIs'
-      ]
-    }
+        'Angular 20',
+        'PrimeNG',
+        'TypeScript',
+        'Python',
+        'AWS Lambda',
+        'DynamoDB',
+        'Cognito',
+        'Amplify',
+        'REST APIs',
+      ],
+    },
   ],
   projects: {
     work: [
@@ -277,7 +319,8 @@ export const PORTFOLIO_DATA: Portfolio = {
           'A next-generation booking engine powering lot.com flight reservations. Focused on performance, ' +
           'accessibility and a seamless multi-step booking flow on every device. Delivered and live on lot.com; ' +
           'I now maintain and improve it in production.',
-        cardDescription: 'Next-gen flight booking. Multi-step forms, reactive state, i18n, fast with large result sets.',
+        cardDescription:
+          'Next-gen flight booking. Multi-step forms, reactive state, i18n, fast with large result sets.',
         features: [
           'Angular 20 with complex multi-step form architecture',
           'Reactive state for flight search, seat selection and payment',
@@ -286,7 +329,7 @@ export const PORTFOLIO_DATA: Portfolio = {
           'Internationalization (i18n) for multi-language support',
           'WCAG 2.1 AA accessibility compliance',
           'Monorepo shared with Shop&More for code reuse',
-          'In production, with ongoing maintenance and improvements'
+          'In production, with ongoing maintenance and improvements',
         ],
         webLink: 'https://www.lot.com/pl/en',
         linkLabel: 'Visit lot.com',
@@ -295,8 +338,19 @@ export const PORTFOLIO_DATA: Portfolio = {
         accentColor: '#1f6feb',
         role: 'Front-end developer, LOT',
         stack: 'Angular 20 · Nx',
-        tech: ['Angular 20', 'TypeScript', 'RxJS', 'NgRx', 'Nx', 'AEM', 'REST APIs', 'i18n', 'Jest', 'WCAG'],
-        langs: [ANGULAR_20, TYPESCRIPT]
+        tech: [
+          'Angular 20',
+          'TypeScript',
+          'RxJS',
+          'NgRx',
+          'Nx',
+          'AEM',
+          'REST APIs',
+          'i18n',
+          'Jest',
+          'WCAG',
+        ],
+        langs: [ANGULAR_20, TYPESCRIPT],
       },
       {
         id: 'lot-shop-more',
@@ -306,7 +360,8 @@ export const PORTFOLIO_DATA: Portfolio = {
         description:
           'A high-performance e-commerce platform serving millions of LOT customers. Built as an Nx monorepo ' +
           "and integrated with Adobe's ecosystem for personalized content and commerce.",
-        cardDescription: 'E-commerce for LOT Polish Airlines. Nx monorepo, AEM, Adobe Commerce, full WCAG compliance.',
+        cardDescription:
+          'E-commerce for LOT Polish Airlines. Nx monorepo, AEM, Adobe Commerce, full WCAG compliance.',
         features: [
           'Angular 20 with lazy-loaded feature modules',
           'Nx monorepo for shared libraries and unified CI/CD',
@@ -315,7 +370,7 @@ export const PORTFOLIO_DATA: Portfolio = {
           'RxJS and NgRx for reactive state',
           'Core Web Vitals work, 90+ Lighthouse scores',
           'Full WCAG 2.1 AA compliance on all devices',
-          'BEM methodology for maintainable CSS'
+          'BEM methodology for maintainable CSS',
         ],
         webLink: 'https://www.lot.com/pl/en/shop-and-more',
         linkLabel: 'Visit Shop&More',
@@ -324,8 +379,20 @@ export const PORTFOLIO_DATA: Portfolio = {
         accentColor: '#a371f7',
         role: 'Front-end developer, LOT',
         stack: 'Angular 20 · AEM',
-        tech: ['Angular 20', 'TypeScript', 'RxJS', 'NgRx', 'Nx', 'AEM', 'Magento', 'REST APIs', 'i18n', 'Jest', 'WCAG'],
-        langs: [ANGULAR_20, TYPESCRIPT]
+        tech: [
+          'Angular 20',
+          'TypeScript',
+          'RxJS',
+          'NgRx',
+          'Nx',
+          'AEM',
+          'Magento',
+          'REST APIs',
+          'i18n',
+          'Jest',
+          'WCAG',
+        ],
+        langs: [ANGULAR_20, TYPESCRIPT],
       },
       {
         id: 'serverless-oms',
@@ -345,7 +412,7 @@ export const PORTFOLIO_DATA: Portfolio = {
           'Logistics state tracking with pipeline views',
           'Cognito for identity and RBAC',
           'REST contracts with OpenAPI specifications',
-          'Webhooks for third-party notifications'
+          'Webhooks for third-party notifications',
         ],
         webLink: 'https://synapse-oms.pl',
         linkLabel: 'Visit synapse-oms.pl',
@@ -354,9 +421,19 @@ export const PORTFOLIO_DATA: Portfolio = {
         accentColor: '#ff9900',
         role: 'Lead front-end developer, Lincoms',
         stack: 'Angular 20 · AWS',
-        tech: ['Angular 20', 'PrimeNG', 'TypeScript', 'Python', 'AWS Lambda', 'DynamoDB', 'Cognito', 'Amplify', 'CloudFormation'],
-        langs: [AWS, TYPESCRIPT]
-      }
+        tech: [
+          'Angular 20',
+          'PrimeNG',
+          'TypeScript',
+          'Python',
+          'AWS Lambda',
+          'DynamoDB',
+          'Cognito',
+          'Amplify',
+          'CloudFormation',
+        ],
+        langs: [AWS, TYPESCRIPT],
+      },
     ],
     personal: [
       {
@@ -378,7 +455,7 @@ export const PORTFOLIO_DATA: Portfolio = {
           'CloudFront Function for www redirect and real 404s',
           'Hashed assets cached for a year, HTML revalidated',
           'Pre-commit hook blocks secrets and account ids',
-          'Unit tests with Vitest'
+          'Unit tests with Vitest',
         ],
         webLink: 'https://www.krzszk.pl',
         linkLabel: 'View source',
@@ -388,18 +465,32 @@ export const PORTFOLIO_DATA: Portfolio = {
         accentColor: '#39d353',
         role: 'Solo: design, code, infrastructure',
         stack: 'Angular 21 · AWS SAM',
-        tech: ['Angular 21', 'TypeScript', 'Signals', 'RxJS', 'SCSS', 'Vitest', 'AWS SAM', 'CloudFront', 'S3', 'Route 53'],
+        tech: [
+          'Angular 21',
+          'TypeScript',
+          'Signals',
+          'RxJS',
+          'SCSS',
+          'Vitest',
+          'AWS SAM',
+          'CloudFront',
+          'S3',
+          'Route 53',
+        ],
         langs: [ANGULAR_21, AWS, TYPESCRIPT],
         terminal: {
           title: 'deploy',
           lines: [
             { kind: 'command', text: 'npm run deploy:frontend' },
             { kind: 'output', text: '› ng build' },
-            { kind: 'output', text: '› aws s3 sync dist/ s3://… (hashed assets: immutable, 1 year)' },
+            {
+              kind: 'output',
+              text: '› aws s3 sync dist/ s3://… (hashed assets: immutable, 1 year)',
+            },
             { kind: 'output', text: '› cloudfront create-invalidation /*' },
-            { kind: 'success', text: 'Deployed to https://www.krzszk.pl' }
-          ]
-        }
+            { kind: 'success', text: 'Deployed to https://www.krzszk.pl' },
+          ],
+        },
       },
       {
         id: 'vowprintables',
@@ -419,7 +510,7 @@ export const PORTFOLIO_DATA: Portfolio = {
           'Automated delivery email via Amazon SES',
           'Admin panel secured with Amazon Cognito',
           'API Gateway, two Lambdas and DynamoDB, via AWS SAM',
-          'CloudFront and S3 hosting, Route 53, alarms'
+          'CloudFront and S3 hosting, Route 53, alarms',
         ],
         webLink: 'https://vowprintables.pl',
         linkLabel: 'Visit vowprintables.pl',
@@ -428,7 +519,19 @@ export const PORTFOLIO_DATA: Portfolio = {
         accentColor: '#f778ba',
         role: 'Solo: design, code, infrastructure',
         stack: 'Angular 21 · Stripe',
-        tech: ['Angular 21', 'TypeScript', 'Stripe', 'AWS Lambda', 'API Gateway', 'DynamoDB', 'Cognito', 'SES', 'S3', 'CloudFront', 'AWS SAM'],
+        tech: [
+          'Angular 21',
+          'TypeScript',
+          'Stripe',
+          'AWS Lambda',
+          'API Gateway',
+          'DynamoDB',
+          'Cognito',
+          'SES',
+          'S3',
+          'CloudFront',
+          'AWS SAM',
+        ],
         langs: [ANGULAR_21, AWS, STRIPE],
         terminal: {
           title: 'checkout flow',
@@ -436,39 +539,41 @@ export const PORTFOLIO_DATA: Portfolio = {
             { kind: 'command', text: 'stripe trigger checkout.session.completed' },
             { kind: 'output', text: '› POST /webhook  signature verified' },
             { kind: 'output', text: '› order saved to DynamoDB' },
-            { kind: 'success', text: 'Delivery email sent via Amazon SES' }
-          ]
-        }
-      }
-    ]
+            { kind: 'success', text: 'Delivery email sent via Amazon SES' },
+          ],
+        },
+      },
+    ],
   },
   pages: {
     experience: {
       command: 'git log --all --author=krzysztof',
       title: 'Experience',
-      intro: 'Four years on lot.com at LOT Polish Airlines, and a serverless contract alongside it since 2023.',
+      intro:
+        'Four years on lot.com at LOT Polish Airlines, and a serverless contract alongside it since 2023.',
       stats: [
         { value: '4+ yrs', label: 'Angular on lot.com' },
         { value: 'Owner', label: 'A/B testing on lot.com' },
-        { value: 'AWS', label: 'serverless, after hours' }
-      ]
+        { value: 'AWS', label: 'serverless, after hours' },
+      ],
     },
     projects: {
       command: 'ls -la ~/projects',
       title: 'Projects',
-      intro: "Work I've shipped for LOT Polish Airlines and Lincoms, and products I build on my own, end to end.",
+      intro:
+        "Work I've shipped for LOT Polish Airlines and Lincoms, and products I build on my own, end to end.",
       stats: [
         { value: 'lot.com', label: 'booking engine, live' },
         { value: 'AWS', label: 'serverless back ends' },
-        { value: 'Solo', label: 'products, end to end' }
-      ]
-    }
+        { value: 'Solo', label: 'products, end to end' },
+      ],
+    },
   },
   statusBar: {
     branch: 'main',
     status: 'deployed',
     items: ['Angular 21', 'WCAG 2.1 AA'],
     region: 'eu-north-1 · CloudFront',
-    copyright: '© 2026 Krzysztof Szkudlarek'
-  }
+    copyright: '© 2026 Krzysztof Szkudlarek',
+  },
 };

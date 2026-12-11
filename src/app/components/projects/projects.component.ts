@@ -11,7 +11,7 @@ import { PortfolioService } from '../../shared/services/portfolio.service';
   imports: [BrowserWindow, ProjectCover, SectionHeading, Spinner],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Projects {
   private data = toSignal(inject(PortfolioService).load());
@@ -22,7 +22,7 @@ export class Projects {
     if (!projects) return [];
     return [
       { label: 'work/', projects: projects.work },
-      { label: 'personal/', projects: projects.personal }
+      { label: 'personal/', projects: projects.personal },
     ];
   });
 }

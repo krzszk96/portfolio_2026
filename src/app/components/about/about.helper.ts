@@ -29,7 +29,7 @@ const line = (tokens: CodeToken[], highlight = false): CodeLine => ({ tokens, hi
 
 export function buildProfileCode(profile: AboutProfile, name = 'krzysztof'): CodeLine[] {
   const focus = Object.entries(profile.focus).map(([key, values]) =>
-    line([...property(2, key, list(values)), t('plain', ',')])
+    line([...property(2, key, list(values)), t('plain', ',')]),
   );
 
   return [
@@ -41,13 +41,23 @@ export function buildProfileCode(profile: AboutProfile, name = 'krzysztof'): Cod
     ...focus,
     line([indent(1), t('plain', '},')]),
     line(
-      [...property(1, 'accessibility', [str(profile.accessibility)]), t('plain', ', '), t('comment', '// by default')],
-      true
+      [
+        ...property(1, 'accessibility', [str(profile.accessibility)]),
+        t('plain', ', '),
+        t('comment', '// by default'),
+      ],
+      true,
     ),
-    line([t('plain', '} '), t('keyword', 'satisfies'), t('plain', ' '), t('function', 'Developer'), t('plain', ';')])
+    line([
+      t('plain', '} '),
+      t('keyword', 'satisfies'),
+      t('plain', ' '),
+      t('function', 'Developer'),
+      t('plain', ';'),
+    ]),
   ];
 }
 
 export function lineText(line: CodeLine): string {
-  return line.tokens.map(token => token.text).join('');
+  return line.tokens.map((token) => token.text).join('');
 }

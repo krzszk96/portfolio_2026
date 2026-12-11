@@ -8,6 +8,6 @@ import { Contact } from '../../components/contact/contact.component';
   imports: [PageHeader, ProjectList, Contact],
   templateUrl: './projects-page.component.html',
   styleUrl: './projects-page.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectsPage {}

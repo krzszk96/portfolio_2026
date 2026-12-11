@@ -3,7 +3,8 @@
     index="06"
     command="gpg --verify credentials/*"
     heading="Certified and educated"
-    headingId="qualifications-title" />
+    headingId="qualifications-title"
+  />
 
   @if (loading()) {
     <app-spinner label="Loading credentials…" />
@@ -17,7 +18,14 @@
             <li class="qualifications__item">
               <span class="qualifications__badge">
                 @if (cert.image) {
-                  <img class="qualifications__image" [src]="cert.image" alt="" width="52" height="52" loading="lazy" />
+                  <img
+                    class="qualifications__image"
+                    [src]="cert.image"
+                    alt=""
+                    width="52"
+                    height="52"
+                    loading="lazy"
+                  />
                 } @else {
                   <app-icon class="qualifications__icon" name="shield-check" />
                 }
@@ -37,7 +45,9 @@
         <h3 class="qualifications__heading">Education</h3>
         <div class="qualifications__list">
           @for (item of education(); track item.title) {
-            <h4 class="qualifications__md-heading"><span aria-hidden="true">## </span>{{ item.heading }}</h4>
+            <h4 class="qualifications__md-heading">
+              <span aria-hidden="true">## </span>{{ item.heading }}
+            </h4>
             <div class="qualifications__item qualifications__item--plain">
               <span class="qualifications__badge qualifications__badge--round">
                 <app-icon class="qualifications__icon" [name]="item.iconName" />

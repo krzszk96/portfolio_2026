@@ -9,8 +9,8 @@ describe('ProjectList', () => {
   const element = (): HTMLElement => fixture.nativeElement;
   const caseCount = () => element().querySelectorAll('app-project-case').length;
   const filterButton = (label: string) =>
-    [...element().querySelectorAll<HTMLButtonElement>('.project-list__filter')].find(b =>
-      b.textContent?.includes(label)
+    [...element().querySelectorAll<HTMLButtonElement>('.project-list__filter')].find((b) =>
+      b.textContent?.includes(label),
     )!;
 
   beforeEach(async () => {

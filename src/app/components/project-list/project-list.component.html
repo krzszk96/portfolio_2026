@@ -6,12 +6,15 @@
         class="project-list__filter"
         [class.project-list__filter--active]="filter() === item.key"
         [attr.aria-pressed]="filter() === item.key"
-        (click)="filter.set(item.key)">
+        (click)="filter.set(item.key)"
+      >
         {{ item.label }} <span class="project-list__count">{{ item.count }}</span>
       </button>
     }
   </div>
-  <span class="project-list__sort" aria-hidden="true">sort: <span class="project-list__sort-value">recent activity</span></span>
+  <span class="project-list__sort" aria-hidden="true"
+    >sort: <span class="project-list__sort-value">recent activity</span></span
+  >
 </div>
 
 @if (loading()) {

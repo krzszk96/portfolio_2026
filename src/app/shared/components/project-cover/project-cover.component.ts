@@ -9,8 +9,8 @@ export type ProjectCoverVariant = 'card' | 'case';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.project-cover--case]': "variant() === 'case'",
-    '[style.--accent]': 'accent()'
-  }
+    '[style.--accent]': 'accent()',
+  },
 })
 export class ProjectCover {
   image = input.required<string>();

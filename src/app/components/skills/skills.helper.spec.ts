@@ -15,12 +15,12 @@ describe('skills.helper', () => {
       pkg: 'backend-apis',
       skills: [
         { label: 'Python', dot: 'python' },
-        { label: 'Node.js (Express)', dot: 'node', pkg: 'node-express' }
-      ]
+        { label: 'Node.js (Express)', dot: 'node', pkg: 'node-express' },
+      ],
     });
 
     expect(tree.name).toBe('backend-apis');
     expect(tree.version).toBe('2.0.0');
-    expect(tree.packages.map(p => p.name)).toEqual(['python', 'node-express']);
+    expect(tree.packages.map((p) => p.name)).toEqual(['python', 'node-express']);
   });
 });

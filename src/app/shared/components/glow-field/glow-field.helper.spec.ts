@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { cellSize, generateGlowLevels, levelFor, rowCount, seededRandom } from './glow-field.helper';
+import {
+  cellSize,
+  generateGlowLevels,
+  levelFor,
+  rowCount,
+  seededRandom,
+} from './glow-field.helper';
 
 describe('glow-field.helper', () => {
   it('should repeat the same sequence for the same seed', () => {
@@ -29,7 +35,7 @@ describe('glow-field.helper', () => {
     const levels = generateGlowLevels(10, 4, 11);
     expect(levels).toHaveLength(40);
     expect(generateGlowLevels(10, 4, 11)).toEqual(levels);
-    expect(levels.some(l => l > 0)).toBe(true);
+    expect(levels.some((l) => l > 0)).toBe(true);
   });
 
   it('should fit the columns and gaps into the width', () => {

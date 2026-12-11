@@ -8,6 +8,6 @@ import { Contact } from '../../components/contact/contact.component';
   imports: [PageHeader, ExperienceRoles, Contact],
   templateUrl: './experience-page.component.html',
   styleUrl: './experience-page.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ExperiencePage {}

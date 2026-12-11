@@ -12,7 +12,7 @@ import { PortfolioService } from '../../shared/services/portfolio.service';
   imports: [BranchPill, Dependencies, Icon, Spinner, Window],
   templateUrl: './experience-roles.component.html',
   styleUrl: './experience-roles.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ExperienceRoles {
   private data = toSignal(inject(PortfolioService).load());

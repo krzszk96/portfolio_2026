@@ -86,7 +86,10 @@
   font-weight: $font-weight-semibold;
   color: $color-text-primary;
   text-decoration: none;
-  transition: transform $transition-fast, border-color $transition-fast, background-color $transition-fast;
+  transition:
+    transform $transition-fast,
+    border-color $transition-fast,
+    background-color $transition-fast;
 
   &:hover {
     transform: translateY(-1px);

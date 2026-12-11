@@ -9,7 +9,8 @@
         [href]="href()"
         target="_blank"
         rel="noopener noreferrer"
-        [attr.aria-label]="p.linkLabel + ', opens in new tab'">
+        [attr.aria-label]="p.linkLabel + ', opens in new tab'"
+      >
         {{ p.linkLabel }}<app-icon name="arrow-up-right" />
       </a>
       <dl class="project-case__facts">
@@ -37,10 +38,17 @@
       </div>
 
       @if (p.terminal; as terminal) {
-        <app-window class="project-case__terminal" [label]="terminal.title + ' — zsh'" aria-hidden="true">
+        <app-window
+          class="project-case__terminal"
+          [label]="terminal.title + ' — zsh'"
+          aria-hidden="true"
+        >
           <div class="project-case__lines">
             @for (line of terminal.lines; track $index) {
-              <div [class]="'project-case__line project-case__line--' + line.kind">{{ line.text }}</div>
+              <div
+                [class]="'project-case__line project-case__line--' + line.kind"
+                [textContent]="line.text"
+              ></div>
             }
           </div>
         </app-window>

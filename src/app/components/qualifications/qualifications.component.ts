@@ -9,7 +9,7 @@ import { PortfolioService } from '../../shared/services/portfolio.service';
 
 const EDUCATION_ICONS: Record<EducationIcon, string> = {
   degree: 'graduation',
-  language: 'translate'
+  language: 'translate',
 };
 
 @Component({
@@ -17,7 +17,7 @@ const EDUCATION_ICONS: Record<EducationIcon, string> = {
   imports: [Icon, SectionHeading, Spinner, Window],
   templateUrl: './qualifications.component.html',
   styleUrl: './qualifications.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Qualifications {
   private data = toSignal(inject(PortfolioService).load());
@@ -25,6 +25,9 @@ export class Qualifications {
   readonly loading = computed(() => this.data() === undefined);
   readonly certificates = computed(() => this.data()?.certificates ?? []);
   readonly education = computed(() =>
-    (this.data()?.education ?? []).map(item => ({ ...item, iconName: EDUCATION_ICONS[item.icon] }))
+    (this.data()?.education ?? []).map((item) => ({
+      ...item,
+      iconName: EDUCATION_ICONS[item.icon],
+    })),
   );
 }

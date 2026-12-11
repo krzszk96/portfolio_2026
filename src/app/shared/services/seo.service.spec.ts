@@ -18,10 +18,15 @@ describe('SeoService', () => {
       providers: [
         provideRouter([
           { path: '', component: Blank },
-          { path: 'projects', title: 'Projects — Test', data: { description: 'All projects.' }, component: Blank }
+          {
+            path: 'projects',
+            title: 'Projects — Test',
+            data: { description: 'All projects.' },
+            component: Blank,
+          },
         ]),
-        { provide: TitleStrategy, useClass: SeoService }
-      ]
+        { provide: TitleStrategy, useClass: SeoService },
+      ],
     });
     canonical = TestBed.inject(DOCUMENT).createElement('link');
     canonical.rel = 'canonical';

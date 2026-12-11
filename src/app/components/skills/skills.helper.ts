@@ -17,10 +17,10 @@ export function toPackageTree(category: SkillCategory): PackageTree {
   return {
     name: category.pkg,
     version: `${category.skills.length}.0.0`,
-    packages: category.skills.map(skill => ({
+    packages: category.skills.map((skill) => ({
       name: skill.pkg ?? toPackageName(skill.label),
       label: skill.label,
-      dot: skill.dot
-    }))
+      dot: skill.dot,
+    })),
   };
 }

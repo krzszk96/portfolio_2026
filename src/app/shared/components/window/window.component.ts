@@ -8,8 +8,8 @@ export type WindowVariant = 'terminal' | 'panel';
   styleUrl: './window.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    '[class.window--panel]': "variant() === 'panel'"
-  }
+    '[class.window--panel]': "variant() === 'panel'",
+  },
 })
 export class Window {
   label = input('');

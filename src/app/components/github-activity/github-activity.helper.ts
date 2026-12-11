@@ -31,7 +31,20 @@ export interface ContributionGraph {
   totalContributions: number;
 }
 
-const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTH_NAMES = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
 
 // Dates are calendar days ('2025-01-05'); parse them as UTC so the weekday doesn't depend on the visitor's timezone.
 function parseDay(date: string): Date {
@@ -44,7 +57,7 @@ export function describeContributionDay(day: ContributionDay): string {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
-    timeZone: 'UTC'
+    timeZone: 'UTC',
   });
   return `${day.count} contribution${day.count !== 1 ? 's' : ''} on ${formatted}`;
 }
@@ -55,7 +68,7 @@ export function mapContributionResponse(data: GitHubContributionResponse): Contr
   const contributions: ContributionDay[] = data.contributions.map((day) => ({
     date: day.date,
     count: day.count,
-    level: day.level
+    level: day.level,
   }));
 
   const weeks = groupIntoWeeks(contributions);
@@ -136,7 +149,10 @@ function calculateMonthTotals(contributions: ContributionDay[]): MonthTotal[] {
     const date = parseDay(day.date);
     const key = `${date.getUTCFullYear()}-${date.getUTCMonth()}`;
     if (key !== lastKey) {
-      totals.push({ label: `${MONTH_NAMES[date.getUTCMonth()]} ${date.getUTCFullYear()}`, count: 0 });
+      totals.push({
+        label: `${MONTH_NAMES[date.getUTCMonth()]} ${date.getUTCFullYear()}`,
+        count: 0,
+      });
       lastKey = key;
     }
     totals[totals.length - 1].count += day.count;

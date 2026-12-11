@@ -7,7 +7,7 @@ import { GlowField } from '../../shared/components/glow-field/glow-field.compone
   imports: [RouterLink, GlowField],
   templateUrl: './not-found.component.html',
   styleUrl: './not-found.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotFound {
   private router = inject(Router);

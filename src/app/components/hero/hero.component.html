@@ -5,12 +5,21 @@
 
       <div class="hero__inner">
         <div class="hero__who">
-          <img class="hero__avatar" [src]="hero.avatar" alt="" width="64" height="64" fetchpriority="high" />
+          <img
+            class="hero__avatar"
+            [src]="hero.avatar"
+            alt=""
+            width="64"
+            height="64"
+            fetchpriority="high"
+          />
           <div>
             <p class="hero__name">{{ hero.name }}</p>
             <p class="hero__tagline">{{ hero.tagline }}</p>
           </div>
-          <span class="hero__status"><span class="hero__status-dot" aria-hidden="true"></span>{{ hero.availability }}</span>
+          <span class="hero__status"
+            ><span class="hero__status-dot" aria-hidden="true"></span>{{ hero.availability }}</span
+          >
         </div>
 
         <h1 class="hero__title" id="hero-title">
@@ -20,9 +29,17 @@
 
         @if (contact(); as contact) {
           <div class="hero__actions">
-            <a class="hero__button hero__button--primary" [href]="'mailto:' + contact.email">Email me</a>
+            <a class="hero__button hero__button--primary" [href]="'mailto:' + contact.email"
+              >Email me</a
+            >
             @for (social of socials(); track social.platform) {
-              <a class="hero__button hero__button--social" [href]="social.href" target="_blank" rel="noopener noreferrer" [attr.aria-label]="social.ariaLabel">
+              <a
+                class="hero__button hero__button--social"
+                [href]="social.href"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="social.ariaLabel"
+              >
                 <app-icon [name]="social.platform" />
                 <span class="hero__button-label">{{ social.label }}</span>
               </a>

@@ -39,7 +39,11 @@ $timeline-width: 2px;
     position: relative;
     padding: $spacing-2xl $spacing-xl;
     border-right: 1px solid $color-border-default;
-    background: radial-gradient(120% 60% at 0% 0%, color-mix(in srgb, var(--rail) 16%, transparent), transparent 70%);
+    background: radial-gradient(
+      120% 60% at 0% 0%,
+      color-mix(in srgb, var(--rail) 16%, transparent),
+      transparent 70%
+    );
 
     &::before {
       content: '';

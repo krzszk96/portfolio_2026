@@ -11,13 +11,16 @@ import { toPackageTree } from './skills.helper';
   imports: [SectionHeading, Spinner, Window],
   templateUrl: './skills.component.html',
   styleUrl: './skills.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Skills {
   private data = toSignal(inject(PortfolioService).load());
 
   readonly loading = computed(() => this.data() === undefined);
   readonly categories = computed(() =>
-    (this.data()?.skills ?? []).map(category => ({ title: category.title, tree: toPackageTree(category) }))
+    (this.data()?.skills ?? []).map((category) => ({
+      title: category.title,
+      tree: toPackageTree(category),
+    })),
   );
 }

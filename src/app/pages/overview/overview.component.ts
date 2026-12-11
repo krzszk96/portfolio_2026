@@ -13,6 +13,6 @@ import { Contact } from '../../components/contact/contact.component';
   imports: [Hero, About, Experience, Projects, Skills, GithubActivity, Qualifications, Contact],
   templateUrl: './overview.component.html',
   styleUrl: './overview.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Overview {}

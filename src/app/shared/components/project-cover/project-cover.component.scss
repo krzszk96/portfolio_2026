@@ -18,7 +18,11 @@ $card-height: 150px;
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba($color-bg-window, 0.15) 0%, rgba($color-bg-window, 0.85) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba($color-bg-window, 0.15) 0%,
+      rgba($color-bg-window, 0.85) 100%
+    );
     pointer-events: none;
   }
 }
@@ -33,7 +37,13 @@ $card-height: 150px;
 
   &::after {
     background:
-      linear-gradient(180deg, rgba($color-bg-window, 0.88) 0%, rgba($color-bg-window, 0.35) 38%, rgba($color-bg-window, 0.3) 62%, rgba($color-bg-window, 0.92) 100%),
+      linear-gradient(
+        180deg,
+        rgba($color-bg-window, 0.88) 0%,
+        rgba($color-bg-window, 0.35) 38%,
+        rgba($color-bg-window, 0.3) 62%,
+        rgba($color-bg-window, 0.92) 100%
+      ),
       linear-gradient(90deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
   }
 

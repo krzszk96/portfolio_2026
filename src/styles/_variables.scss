@@ -60,7 +60,13 @@ $backdrop-blur: 8px;
 $backdrop-blur-strong: 12px;
 
 // ===== TYPOGRAPHY =====
-$font-family: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-family:
+  'Mona Sans',
+  system-ui,
+  -apple-system,
+  'Segoe UI',
+  Roboto,
+  sans-serif;
 $font-family-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
 $font-size-2xs: 11px;
@@ -162,5 +168,5 @@ $brand-colors: (
   wcag: #2da44e,
   figma: #f24e1e,
   claude: #d97757,
-  ai: #a371f7
+  ai: #a371f7,
 );

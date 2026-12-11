@@ -9,7 +9,7 @@ import { PortfolioService } from '../../shared/services/portfolio.service';
   imports: [GlowField, Icon],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Hero {
   private data = toSignal(inject(PortfolioService).load());

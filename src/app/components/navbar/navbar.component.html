@@ -11,7 +11,8 @@
         [routerLink]="tab.path"
         routerLinkActive="navbar__tab--active"
         ariaCurrentWhenActive="page"
-        [routerLinkActiveOptions]="{ exact: tab.path === '/' }">
+        [routerLinkActiveOptions]="{ exact: tab.path === '/' }"
+      >
         <app-icon [name]="tab.icon" />
         {{ tab.label }}
       </a>
@@ -20,7 +21,13 @@
 
   <div class="navbar__actions">
     @if (cv(); as cv) {
-      <a class="navbar__cv" [href]="cv.href" download type="application/pdf" [attr.aria-label]="cv.ariaLabel">
+      <a
+        class="navbar__cv"
+        [href]="cv.href"
+        download
+        type="application/pdf"
+        [attr.aria-label]="cv.ariaLabel"
+      >
         <app-icon name="download" />
         {{ cv.label }}
       </a>
@@ -37,7 +44,8 @@
     (click)="toggleMenu()"
     [attr.aria-expanded]="menuOpen()"
     aria-controls="mobile-menu"
-    aria-label="Toggle navigation menu">
+    aria-label="Toggle navigation menu"
+  >
     <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
   </button>
 </div>
@@ -52,7 +60,8 @@
         routerLinkActive="navbar__menu-link--active"
         ariaCurrentWhenActive="page"
         [routerLinkActiveOptions]="{ exact: tab.path === '/' }"
-        (click)="closeMenu()">
+        (click)="closeMenu()"
+      >
         <app-icon [name]="tab.icon" />
         {{ tab.label }}
       </a>
@@ -63,7 +72,8 @@
         [href]="cv.href"
         download
         type="application/pdf"
-        (click)="closeMenu()">
+        (click)="closeMenu()"
+      >
         <app-icon name="download" />
         Download CV <span class="navbar__menu-hint">PDF</span>
       </a>

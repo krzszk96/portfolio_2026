@@ -11,7 +11,7 @@ export type HeaderPage = 'experience' | 'projects';
   imports: [GlowField, Prompt],
   templateUrl: './page-header.component.html',
   styleUrl: './page-header.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PageHeader {
   page = input.required<HeaderPage>();

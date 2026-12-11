@@ -65,7 +65,9 @@ $indicator-width: 3px;
     padding: $spacing-sm $spacing-md;
     border-radius: $border-radius-sm;
     color: $color-text-secondary;
-    transition: background-color $transition-fast, color $transition-fast;
+    transition:
+      background-color $transition-fast,
+      color $transition-fast;
 
     &:hover {
       color: $color-text-primary;
@@ -110,7 +112,9 @@ $indicator-width: 3px;
     color: $color-text-primary;
     font-size: $font-size-base;
     font-weight: $font-weight-semibold;
-    transition: border-color $transition-fast, background-color $transition-fast;
+    transition:
+      border-color $transition-fast,
+      background-color $transition-fast;
 
     &:hover {
       border-color: $color-border-hover;

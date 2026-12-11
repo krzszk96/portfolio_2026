@@ -8,7 +8,7 @@ import { PortfolioService } from '../../shared/services/portfolio.service';
   imports: [Icon],
   templateUrl: './status-bar.component.html',
   styleUrl: './status-bar.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StatusBar {
   private data = toSignal(inject(PortfolioService).load());

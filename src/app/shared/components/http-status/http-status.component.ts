@@ -7,8 +7,8 @@ import { ProjectState } from '../../data/portfolio.model';
   styleUrl: './http-status.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    '[class.http-status--building]': "state() === 'building'"
-  }
+    '[class.http-status--building]': "state() === 'building'",
+  },
 })
 export class HttpStatus {
   state = input<ProjectState>('live');

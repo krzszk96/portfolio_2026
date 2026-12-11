@@ -9,8 +9,8 @@ import { BranchVariant } from '../../data/portfolio.model';
   styleUrl: './branch-pill.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    '[class.branch-pill--amber]': "variant() === 'amber'"
-  }
+    '[class.branch-pill--amber]': "variant() === 'amber'",
+  },
 })
 export class BranchPill {
   label = input.required<string>();

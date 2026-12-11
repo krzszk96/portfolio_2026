@@ -4,7 +4,7 @@ import { Component, ChangeDetectionStrategy, input } from '@angular/core';
   selector: 'app-prompt',
   templateUrl: './prompt.component.html',
   styleUrl: './prompt.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Prompt {
   path = input('~/krzszk96');

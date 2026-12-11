@@ -6,7 +6,7 @@ import { Icon } from '../icon/icon.component';
   imports: [Icon],
   templateUrl: './dependencies.component.html',
   styleUrl: './dependencies.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Dependencies {
   items = input.required<string[]>();

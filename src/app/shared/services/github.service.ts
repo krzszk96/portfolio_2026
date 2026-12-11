@@ -18,12 +18,9 @@ export class GithubService {
   private http = inject(HttpClient);
 
   getContributions(username: string): Observable<GitHubContributionResponse> {
-    return this.http.get<GitHubContributionResponse>(
-      `${environment.githubApiUrl}/${username}?y=last`
-    ).pipe(
-      retry({ count: 2, delay: 1000 }),
-      catchError(this.handleError)
-    );
+    return this.http
+      .get<GitHubContributionResponse>(`${environment.githubApiUrl}/${username}?y=last`)
+      .pipe(retry({ count: 2, delay: 1000 }), catchError(this.handleError));
   }
 
   private handleError(error: HttpErrorResponse): Observable<never> {

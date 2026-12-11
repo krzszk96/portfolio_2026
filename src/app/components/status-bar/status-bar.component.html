@@ -3,7 +3,9 @@
     <span class="status-bar__item status-bar__item--branch">
       <app-icon name="git-branch" /><span class="status-bar__sr">Branch </span>{{ bar.branch }}
     </span>
-    <span class="status-bar__item status-bar__item--ok"><app-icon name="check" />{{ bar.status }}</span>
+    <span class="status-bar__item status-bar__item--ok"
+      ><app-icon name="check" />{{ bar.status }}</span
+    >
     @for (item of bar.items; track item) {
       <span class="status-bar__item status-bar__item--desktop">{{ item }}</span>
     }

@@ -10,7 +10,7 @@ import { PortfolioService } from '../../shared/services/portfolio.service';
   imports: [Icon, Prompt, Window],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Contact {
   private data = toSignal(inject(PortfolioService).load());

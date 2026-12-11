@@ -8,7 +8,7 @@ import {
   inject,
   signal,
   viewChild,
-  viewChildren
+  viewChildren,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink, RouterLinkActive } from '@angular/router';
@@ -28,8 +28,8 @@ interface NavTab {
   styleUrl: './navbar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    '(document:keydown.escape)': 'closeMenuAndFocusBurger()'
-  }
+    '(document:keydown.escape)': 'closeMenuAndFocusBurger()',
+  },
 })
 export class Navbar {
   private injector = inject(Injector);
@@ -40,7 +40,7 @@ export class Navbar {
   readonly tabs: NavTab[] = [
     { path: '/', label: 'Overview', icon: 'book' },
     { path: '/experience', label: 'Experience', icon: 'table' },
-    { path: '/projects', label: 'Projects', icon: 'repo' }
+    { path: '/projects', label: 'Projects', icon: 'repo' },
   ];
 
   readonly email = computed(() => this.data()?.contact.email);
@@ -53,7 +53,9 @@ export class Navbar {
       return;
     }
     this.menuOpen.set(true);
-    afterNextRender(() => this.mobileLinks()[0]?.nativeElement.focus(), { injector: this.injector });
+    afterNextRender(() => this.mobileLinks()[0]?.nativeElement.focus(), {
+      injector: this.injector,
+    });
   }
 
   closeMenu() {

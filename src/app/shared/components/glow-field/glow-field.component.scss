@@ -45,11 +45,21 @@ $page-height-mobile: 260px;
 :host(.glow-field--lost) {
   inset: -10%;
   opacity: 0.9;
-  mask-image: radial-gradient(ellipse 55% 60% at 50% 50%, transparent 18%, #000 40%, transparent 75%);
+  mask-image: radial-gradient(
+    ellipse 55% 60% at 50% 50%,
+    transparent 18%,
+    #000 40%,
+    transparent 75%
+  );
 
   @include mobile {
     inset: 0 -25%;
-    mask-image: radial-gradient(ellipse 75% 55% at 50% 45%, transparent 12%, #000 38%, transparent 80%);
+    mask-image: radial-gradient(
+      ellipse 75% 55% at 50% 45%,
+      transparent 12%,
+      #000 38%,
+      transparent 80%
+    );
   }
 }
 

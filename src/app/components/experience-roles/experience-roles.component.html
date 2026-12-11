@@ -7,7 +7,11 @@
       <span class="roles__repo" windowBar>{{ job.repo }}</span>
       <span windowMeta>{{ job.startDate }} → HEAD</span>
 
-      <article class="roles" [style.--rail]="job.accentColor" [attr.aria-labelledby]="job.id + '-title'">
+      <article
+        class="roles"
+        [style.--rail]="job.accentColor"
+        [attr.aria-labelledby]="job.id + '-title'"
+      >
         <div class="roles__side">
           <span class="roles__logo" aria-hidden="true">{{ job.logo }}</span>
           <h2 class="roles__title" [id]="job.id + '-title'">{{ job.role }}</h2>

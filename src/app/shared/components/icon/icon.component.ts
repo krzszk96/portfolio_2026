@@ -8,8 +8,8 @@ import { Component, ChangeDetectionStrategy, computed, input } from '@angular/co
   host: {
     class: 'icon',
     'aria-hidden': 'true',
-    '[style.--icon-url]': 'url()'
-  }
+    '[style.--icon-url]': 'url()',
+  },
 })
 export class Icon {
   name = input.required<string>();

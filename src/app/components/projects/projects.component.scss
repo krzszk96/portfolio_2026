@@ -47,11 +47,16 @@ $dot-size: 10px;
   &__card {
     flex: 1;
     border-radius: $border-radius-xl;
-    transition: transform $transition-fast, box-shadow $transition-fast;
+    transition:
+      transform $transition-fast,
+      box-shadow $transition-fast;
 
     &:hover {
       transform: translateY(-$spacing-xs);
-      box-shadow: 0 0 0 1px rgba($color-green-4, 0.3), $shadow-float, 0 0 $glow-blur-lg rgba($color-green-4, 0.1);
+      box-shadow:
+        0 0 0 1px rgba($color-green-4, 0.3),
+        $shadow-float,
+        0 0 $glow-blur-lg rgba($color-green-4, 0.1);
     }
   }
 

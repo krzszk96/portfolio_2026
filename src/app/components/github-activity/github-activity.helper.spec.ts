@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { mapContributionResponse, describeContributionDay, ContributionDay } from './github-activity.helper';
+import {
+  mapContributionResponse,
+  describeContributionDay,
+  ContributionDay,
+} from './github-activity.helper';
 import { GitHubContributionResponse } from '../../shared/services/github.service';
 
 describe('github-activity.helper', () => {
@@ -7,7 +11,7 @@ describe('github-activity.helper', () => {
     it('should return empty weeks for empty contributions', () => {
       const data: GitHubContributionResponse = {
         total: { '2025': 0 },
-        contributions: []
+        contributions: [],
       };
 
       const result = mapContributionResponse(data);
@@ -20,7 +24,7 @@ describe('github-activity.helper', () => {
     it('should extract totalContributions from lastYear key', () => {
       const data: GitHubContributionResponse = {
         total: { lastYear: 142, '2025': 100 },
-        contributions: [{ date: '2025-01-05', count: 3, level: 2 }]
+        contributions: [{ date: '2025-01-05', count: 3, level: 2 }],
       };
 
       const result = mapContributionResponse(data);
@@ -31,7 +35,7 @@ describe('github-activity.helper', () => {
     it('should fallback to last year key when lastYear is not present', () => {
       const data: GitHubContributionResponse = {
         total: { '2024': 50, '2025': 89 },
-        contributions: [{ date: '2025-01-05', count: 1, level: 1 }]
+        contributions: [{ date: '2025-01-05', count: 1, level: 1 }],
       };
 
       const result = mapContributionResponse(data);
@@ -42,7 +46,7 @@ describe('github-activity.helper', () => {
     it('should return 0 for empty total object', () => {
       const data: GitHubContributionResponse = {
         total: {},
-        contributions: [{ date: '2025-01-05', count: 0, level: 0 }]
+        contributions: [{ date: '2025-01-05', count: 0, level: 0 }],
       };
 
       const result = mapContributionResponse(data);
@@ -57,13 +61,13 @@ describe('github-activity.helper', () => {
         return {
           date: d.toISOString().split('T')[0],
           count: i,
-          level: Math.min(4, i) as 0 | 1 | 2 | 3 | 4
+          level: Math.min(4, i) as 0 | 1 | 2 | 3 | 4,
         };
       });
 
       const data: GitHubContributionResponse = {
         total: { '2025': 14 },
-        contributions
+        contributions,
       };
 
       const result = mapContributionResponse(data);
@@ -74,7 +78,7 @@ describe('github-activity.helper', () => {
       }
 
       // Total non-null cells should equal contribution count
-      const nonNull = result.weeks.flatMap(w => w.days).filter(d => d !== null);
+      const nonNull = result.weeks.flatMap((w) => w.days).filter((d) => d !== null);
       expect(nonNull).toHaveLength(14);
     });
 
@@ -86,8 +90,8 @@ describe('github-activity.helper', () => {
         total: { '2025': 2 },
         contributions: [
           { date: '2025-01-01', count: 1, level: 1 },
-          { date: '2025-01-02', count: 2, level: 2 }
-        ]
+          { date: '2025-01-02', count: 2, level: 2 },
+        ],
       };
 
       const result = mapContributionResponse(data);
@@ -110,8 +114,8 @@ describe('github-activity.helper', () => {
           { date: '2025-03-04', count: 1, level: 1 },
           { date: '2025-03-05', count: 1, level: 1 },
           { date: '2025-03-06', count: 1, level: 1 },
-          { date: '2025-03-07', count: 1, level: 1 }
-        ]
+          { date: '2025-03-07', count: 1, level: 1 },
+        ],
       };
 
       const result = mapContributionResponse(data);
@@ -122,11 +126,11 @@ describe('github-activity.helper', () => {
       }
 
       // Total cells (null + non-null) should be a multiple of 7
-      const totalCells = result.weeks.flatMap(w => w.days);
+      const totalCells = result.weeks.flatMap((w) => w.days);
       expect(totalCells.length % 7).toBe(0);
 
       // Should have some null padding (either at start or end)
-      const nullCount = totalCells.filter(d => d === null).length;
+      const nullCount = totalCells.filter((d) => d === null).length;
       expect(nullCount).toBeGreaterThan(0);
     });
 
@@ -137,13 +141,13 @@ describe('github-activity.helper', () => {
         return {
           date: date.toISOString().split('T')[0],
           count: i % 3,
-          level: (i % 5) as 0 | 1 | 2 | 3 | 4
+          level: (i % 5) as 0 | 1 | 2 | 3 | 4,
         };
       });
 
       const data: GitHubContributionResponse = {
         total: { '2025': 35 },
-        contributions
+        contributions,
       };
 
       const result = mapContributionResponse(data);
@@ -157,7 +161,7 @@ describe('github-activity.helper', () => {
     it('should not pad the first week when it starts on a Sunday, in any timezone', () => {
       const data: GitHubContributionResponse = {
         total: { '2025': 1 },
-        contributions: [{ date: '2025-01-05', count: 1, level: 1 }]
+        contributions: [{ date: '2025-01-05', count: 1, level: 1 }],
       };
 
       const result = mapContributionResponse(data);
@@ -172,15 +176,15 @@ describe('github-activity.helper', () => {
           { date: '2024-12-30', count: 2, level: 1 },
           { date: '2024-12-31', count: 3, level: 2 },
           { date: '2025-01-01', count: 0, level: 0 },
-          { date: '2025-01-02', count: 5, level: 3 }
-        ]
+          { date: '2025-01-02', count: 5, level: 3 },
+        ],
       };
 
       const result = mapContributionResponse(data);
 
       expect(result.monthTotals).toEqual([
         { label: 'Dec 2024', count: 5 },
-        { label: 'Jan 2025', count: 5 }
+        { label: 'Jan 2025', count: 5 },
       ]);
     });
   });
@@ -188,10 +192,10 @@ describe('github-activity.helper', () => {
   describe('describeContributionDay', () => {
     it('should describe a day with plural and singular counts', () => {
       expect(describeContributionDay({ date: '2025-01-05', count: 3, level: 2 })).toBe(
-        '3 contributions on Sun, Jan 5, 2025'
+        '3 contributions on Sun, Jan 5, 2025',
       );
       expect(describeContributionDay({ date: '2025-01-05', count: 1, level: 1 })).toBe(
-        '1 contribution on Sun, Jan 5, 2025'
+        '1 contribution on Sun, Jan 5, 2025',
       );
     });
   });

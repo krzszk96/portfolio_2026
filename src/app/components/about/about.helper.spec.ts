@@ -7,7 +7,7 @@ const profile: AboutProfile = {
   based: 'Warsaw, Poland',
   experience: '4+ years',
   focus: { frontend: ['Angular', 'NgRx'], ai: ['Claude Code'] },
-  accessibility: 'WCAG 2.1 AA'
+  accessibility: 'WCAG 2.1 AA',
 };
 
 describe('about.helper', () => {
@@ -24,13 +24,13 @@ describe('about.helper', () => {
       "    ai: ['Claude Code'],",
       '  },',
       "  accessibility: 'WCAG 2.1 AA', // by default",
-      '} satisfies Developer;'
+      '} satisfies Developer;',
     ]);
   });
 
   it('should highlight only the accessibility line', () => {
     const lines = buildProfileCode(profile);
-    const highlighted = lines.filter(l => l.highlight).map(lineText);
+    const highlighted = lines.filter((l) => l.highlight).map(lineText);
 
     expect(highlighted).toEqual(["  accessibility: 'WCAG 2.1 AA', // by default"]);
   });
@@ -38,8 +38,8 @@ describe('about.helper', () => {
   it('should tag strings and keys for syntax colours', () => {
     const role = buildProfileCode(profile)[1].tokens;
 
-    expect(role.find(token => token.kind === 'property')?.text).toBe('role');
-    expect(role.find(token => token.kind === 'string')?.text).toBe("'Front-end developer'");
+    expect(role.find((token) => token.kind === 'property')?.text).toBe('role');
+    expect(role.find((token) => token.kind === 'string')?.text).toBe("'Front-end developer'");
   });
 
   it('should escape quotes and backslashes in strings', () => {

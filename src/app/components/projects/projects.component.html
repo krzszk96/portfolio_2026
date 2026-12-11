@@ -5,7 +5,8 @@
     heading="Things I've shipped"
     headingId="projects-title"
     link="/projects"
-    linkLabel="All projects" />
+    linkLabel="All projects"
+  />
 
   @if (loading()) {
     <app-spinner label="Loading projects…" />
@@ -15,7 +16,11 @@
       <ul class="projects__grid" [class.projects__grid--two]="group.projects.length === 2">
         @for (project of group.projects; track project.id) {
           <li>
-            <app-browser-window class="projects__card" [url]="project.shortUrl" [state]="project.state">
+            <app-browser-window
+              class="projects__card"
+              [url]="project.shortUrl"
+              [state]="project.state"
+            >
               <app-project-cover [image]="project.cover" [accent]="project.accentColor">
                 <h4 class="projects__title">{{ project.title }}</h4>
               </app-project-cover>
@@ -25,7 +30,11 @@
                   <ul class="projects__langs" aria-label="Stack">
                     @for (lang of project.langs; track lang.label) {
                       <li class="projects__lang">
-                        <span class="projects__dot" [class]="'projects__dot projects__dot--' + lang.dot"></span>{{ lang.label }}
+                        <span
+                          class="projects__dot"
+                          [class]="'projects__dot projects__dot--' + lang.dot"
+                        ></span
+                        >{{ lang.label }}
                       </li>
                     }
                   </ul>
@@ -34,8 +43,14 @@
                     [href]="project.sourceLink ?? project.webLink"
                     target="_blank"
                     rel="noopener noreferrer"
-                    [attr.aria-label]="(project.sourceLink ? 'Source on GitHub: ' : 'Visit: ') + project.title + ', opens in new tab'">
-                    {{ project.sourceLink ? 'Source on GitHub' : 'Visit' }} <span aria-hidden="true">→</span>
+                    [attr.aria-label]="
+                      (project.sourceLink ? 'Source on GitHub: ' : 'Visit: ') +
+                      project.title +
+                      ', opens in new tab'
+                    "
+                  >
+                    {{ project.sourceLink ? 'Source on GitHub' : 'Visit' }}
+                    <span aria-hidden="true">→</span>
                   </a>
                 </div>
               </div>

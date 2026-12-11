@@ -155,7 +155,6 @@ export interface SkillCategory {
   skills: SkillTag[];
 }
 
-
 export interface Certificate {
   title: string;
   issuer: string;

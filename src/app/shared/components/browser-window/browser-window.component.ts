@@ -9,7 +9,7 @@ import { ProjectState } from '../../data/portfolio.model';
   imports: [Window, Icon, HttpStatus],
   templateUrl: './browser-window.component.html',
   styleUrl: './browser-window.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BrowserWindow {
   url = input.required<string>();
