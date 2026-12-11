@@ -83,7 +83,7 @@ The infrastructure lives in `infrastructure/cloudformation.yaml`. Stack name, re
 ```bash
 npm run backend:validate   # sam validate --lint
 npm run backend:build      # sam build
-npm run backend:deploy     # sam deploy (shows the change set and asks before applying)
+npm run backend:deploy     # sam build + sam deploy (shows the change set and asks before applying)
 npm run deploy:frontend    # ng build, sync to S3 with cache headers, invalidate CloudFront
 ```
 

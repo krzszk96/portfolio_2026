@@ -22,7 +22,7 @@ Personal developer portfolio of Krzysztof Szkudlarek, live at https://www.krzszk
 - `npx ng test --watch=false`: Vitest unit tests. On Windows, run it from `C:\PROJECTS\portfolio_2026` with an uppercase drive letter.
 - `npm run lint` (angular-eslint) and `npm run format:check` (Prettier) must pass; `npm run format` fixes formatting.
 - `npm run backend:validate` (`sam validate --lint`) and `npm run backend:build` (`sam build`) are local and safe to run.
-- `npm run backend:deploy` (`sam deploy`, settings in `infrastructure/samconfig.toml`) and `npm run deploy:frontend` (build, sync to S3, invalidate CloudFront) change the live site: the user runs them.
+- `npm run backend:deploy` (`sam build && sam deploy`, settings in `infrastructure/samconfig.toml`) and `npm run deploy:frontend` (build, sync to S3, invalidate CloudFront) change the live site: the user runs them.
 
 ## Git workflow
 

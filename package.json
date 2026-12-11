@@ -9,7 +9,7 @@
     "test": "ng test",
     "backend:validate": "cd infrastructure && sam validate",
     "backend:build": "cd infrastructure && sam build",
-    "backend:deploy": "cd infrastructure && sam deploy",
+    "backend:deploy": "cd infrastructure && sam build && sam deploy",
     "deploy:frontend": "node scripts/deploy-frontend.mjs",
     "lint": "ng lint",
     "format": "prettier --write \"src/**/*.{ts,html,scss}\"",
