@@ -10,6 +10,8 @@ $avatar-ring-gap: 3px;
 $avatar-ring: 2px;
 $pulse-size: 8px;
 $pulse-ring: 4px;
+// In em, not ch: ch follows the loaded font, so the fallback font would wrap the title onto more lines.
+$title-max-width: 9.1em;
 
 :host {
   display: block;
@@ -93,7 +95,7 @@ $pulse-ring: 4px;
   }
 
   &__title {
-    max-width: 11.5ch;
+    max-width: $title-max-width;
     margin-top: $spacing-3xl;
     @include display($font-size-hero);
     line-height: 0.94;
