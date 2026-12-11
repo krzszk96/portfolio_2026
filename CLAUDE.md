@@ -39,7 +39,8 @@ Personal developer portfolio of Krzysztof Szkudlarek, live at https://www.krzszk
 - If an Angular skill is installed (`angular-developer`), consult it before writing or reviewing Angular code.
 - Keep the project's existing file naming: `*.component.ts|html|scss`, `*.service.ts`, `*.helper.ts`, `*.model.ts`, `*.data.ts`. Component classes have no `Component` suffix (`About`, `ProjectCard`).
 - Every component uses `changeDetection: ChangeDetectionStrategy.OnPush`, `input()` / `output()` for bindings, and separate `templateUrl` / `styleUrl` files.
-- Use signals and `computed()` for derived state. Convert service observables with `toSignal`; treat `undefined` as "loading" and show the shared `app-spinner`. Use `effect()` only to sync to outside APIs, never to copy state between signals.
+- Use `[class]` / `[class.x]` bindings instead of `NgClass`. Add styles only through classes, never `NgStyle` (see Styles).
+- Use signals and `computed()` for derived state. Give every `computed()` an explicit type: `computed<Project[]>(() => ...)`. Convert service observables with `toSignal`; treat `undefined` as "loading" and show the shared `app-spinner`. Use `effect()` only to sync to outside APIs, never to copy state between signals.
 - Routes are lazy-loaded with `loadComponent()` in `app.routes.ts`. Unknown paths redirect to `''`.
 - Prefer `inject(DOCUMENT)` / `DOCUMENT.defaultView` over the `document` / `window` globals in new code.
 - Put pure mapping or calculation logic in a `*.helper.ts` file beside the component, with a `*.helper.spec.ts` unit test (see `github-activity`).
