@@ -83,25 +83,28 @@ export const PORTFOLIO_DATA: Portfolio = {
       pkg: 'frontend',
       skills: [
         { label: 'Angular', dot: 'angular' },
+        { label: 'Signals', dot: 'angular' },
         { label: 'Angular Material', dot: 'angular' },
         { label: 'PrimeNG', dot: 'angular' },
         { label: 'RxJS', dot: 'rxjs' },
         { label: 'NgRx', dot: 'ngrx' },
         { label: 'TypeScript', dot: 'typescript' },
         { label: 'JavaScript', dot: 'javascript' },
-        { label: 'Jest', dot: 'jest' }
+        { label: 'HTML / CSS / SCSS', dot: 'scss' },
+        { label: 'Jest', dot: 'jest' },
+        { label: 'Vitest', dot: 'vitest' }
       ]
     },
     {
       title: 'Backend & APIs',
       pkg: 'backend-apis',
       skills: [
-        { label: 'PostgREST', dot: 'postgres' },
         { label: 'Python', dot: 'python' },
         { label: 'Node.js (Express)', dot: 'node', pkg: 'node-express' },
         { label: 'JWT', dot: 'jwt' },
         { label: 'RESTful APIs', dot: 'api', pkg: 'rest-apis' },
         { label: 'Webhooks', dot: 'api' },
+        { label: 'Stripe', dot: 'stripe' },
         { label: 'Serverless', dot: 'api' }
       ]
     },
@@ -114,9 +117,12 @@ export const PORTFOLIO_DATA: Portfolio = {
         { label: 'Cognito', dot: 'aws' },
         { label: 'CloudFront', dot: 'aws' },
         { label: 'CloudFormation', dot: 'aws' },
+        { label: 'AWS SAM', dot: 'aws' },
         { label: 'Amplify', dot: 'aws' },
         { label: 'S3', dot: 'aws' },
         { label: 'API Gateway', dot: 'aws' },
+        { label: 'SES', dot: 'aws' },
+        { label: 'Route 53', dot: 'aws' },
         { label: 'Git', dot: 'git' }
       ]
     },
@@ -125,11 +131,9 @@ export const PORTFOLIO_DATA: Portfolio = {
       pkg: 'ai-assisted',
       skills: [
         { label: 'Claude Code', dot: 'claude' },
-        { label: 'Claude', dot: 'claude' },
         { label: 'Kiro', dot: 'kiro' },
         { label: 'MCP Servers', dot: 'ai' },
         { label: 'Spec-Driven Development', dot: 'ai', pkg: 'spec-driven-dev' },
-        { label: 'Prompt Engineering', dot: 'ai' },
         { label: 'AI Code Review', dot: 'ai' }
       ]
     },
@@ -145,8 +149,9 @@ export const PORTFOLIO_DATA: Portfolio = {
       title: 'Standards & Tools',
       pkg: 'standards-tools',
       skills: [
-        { label: 'BEM', dot: 'api' },
-        { label: 'WCAG', dot: 'api' },
+        { label: 'Nx', dot: 'nx' },
+        { label: 'BEM', dot: 'bem' },
+        { label: 'WCAG', dot: 'wcag' },
         { label: 'Figma', dot: 'figma' }
       ]
     }
