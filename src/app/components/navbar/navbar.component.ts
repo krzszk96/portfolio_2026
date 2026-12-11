@@ -14,6 +14,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Icon } from '../../shared/components/icon/icon.component';
 import { DownloadLink } from '../../shared/data/portfolio.model';
+import { CopyEmail } from '../../shared/directives/copy-email.directive';
 import { PortfolioService } from '../../shared/services/portfolio.service';
 
 interface NavTab {
@@ -24,7 +25,7 @@ interface NavTab {
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink, RouterLinkActive, Icon],
+  imports: [RouterLink, RouterLinkActive, CopyEmail, Icon],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

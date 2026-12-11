@@ -1,6 +1,9 @@
-<a class="contact-actions__button contact-actions__button--primary" [href]="'mailto:' + email()">{{
-  emailLabel()
-}}</a>
+<a
+  class="contact-actions__button contact-actions__button--primary"
+  [appCopyEmail]="email()"
+  #mail="copyEmail"
+  ><span aria-live="polite">{{ mail.copied() ? 'Email copied' : emailLabel() }}</span></a
+>
 @for (social of socials(); track social.platform) {
   <a
     class="contact-actions__button contact-actions__button--social"

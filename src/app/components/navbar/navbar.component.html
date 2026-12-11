@@ -33,7 +33,9 @@
       </a>
     }
     @if (email(); as email) {
-      <a class="navbar__cta" [href]="'mailto:' + email">Email me</a>
+      <a class="navbar__cta" [appCopyEmail]="email" #mail="copyEmail"
+        ><span aria-live="polite">{{ mail.copied() ? 'Email copied' : 'Email me' }}</span></a
+      >
     }
   </div>
 
