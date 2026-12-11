@@ -1,6 +1,8 @@
 @use '../../../../styles/variables' as *;
 @use '../../../../styles/mixins' as *;
 
+$round-size: 28px;
+
 :host {
   display: inline-flex;
   align-items: center;
@@ -16,6 +18,15 @@
 
 :host(.pr-badge--open) {
   background: $color-open;
+}
+
+:host(.pr-badge--round) {
+  justify-content: center;
+  width: $round-size;
+  height: $round-size;
+  padding: 0;
+  border-radius: 50%;
+  font-size: $font-size-base;
 }
 
 .pr-badge__state {

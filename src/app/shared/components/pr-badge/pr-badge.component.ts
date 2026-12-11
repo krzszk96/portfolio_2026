@@ -10,9 +10,11 @@ import { PullRequestState } from '../../data/portfolio.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.pr-badge--open]': "state() === 'open'",
+    '[class.pr-badge--round]': '!label()',
   },
 })
 export class PrBadge {
-  label = input.required<string>();
+  // Without a label the badge is a round icon.
+  label = input<string>('');
   state = input<PullRequestState>('merged');
 }

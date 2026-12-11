@@ -4,13 +4,8 @@ import { BrowserWindow } from '../../shared/components/browser-window/browser-wi
 import { ProjectCover } from '../../shared/components/project-cover/project-cover.component';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading.component';
 import { Spinner } from '../../shared/components/spinner/spinner.component';
-import { Project } from '../../shared/data/portfolio.model';
+import { ProjectGroup, projectGroups, projectHref } from '../../shared/data/project-groups.helper';
 import { PortfolioService } from '../../shared/services/portfolio.service';
-
-interface ProjectGroup {
-  label: string;
-  projects: Project[];
-}
 
 @Component({
   selector: 'app-projects',
@@ -25,10 +20,7 @@ export class Projects {
   readonly loading = computed<boolean>(() => this.data() === undefined);
   readonly groups = computed<ProjectGroup[]>(() => {
     const projects = this.data()?.projects;
-    if (!projects) return [];
-    return [
-      { label: 'work/', projects: projects.work },
-      { label: 'personal/', projects: projects.personal },
-    ];
+    return projects ? projectGroups(projects) : [];
   });
+  readonly href = projectHref;
 }

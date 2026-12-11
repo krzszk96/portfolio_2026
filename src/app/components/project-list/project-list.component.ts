@@ -1,17 +1,15 @@
 import { Component, ChangeDetectionStrategy, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Spinner } from '../../shared/components/spinner/spinner.component';
-import { Project } from '../../shared/data/portfolio.model';
+import {
+  ProjectGroup,
+  ProjectGroupKey,
+  projectGroups,
+} from '../../shared/data/project-groups.helper';
 import { PortfolioService } from '../../shared/services/portfolio.service';
 import { ProjectCase } from '../project-case/project-case.component';
 
-export type ProjectFilter = 'all' | 'work' | 'personal';
-
-interface ProjectGroup {
-  key: Exclude<ProjectFilter, 'all'>;
-  label: string;
-  projects: Project[];
-}
+export type ProjectFilter = 'all' | ProjectGroupKey;
 
 interface FilterOption {
   key: ProjectFilter;
@@ -34,11 +32,7 @@ export class ProjectList {
 
   private readonly allGroups = computed<ProjectGroup[]>(() => {
     const projects = this.data()?.projects;
-    if (!projects) return [];
-    return [
-      { key: 'work', label: 'work/', projects: projects.work },
-      { key: 'personal', label: 'personal/', projects: projects.personal },
-    ];
+    return projects ? projectGroups(projects) : [];
   });
 
   readonly filters = computed<FilterOption[]>(() => {

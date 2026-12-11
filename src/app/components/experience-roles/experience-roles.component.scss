@@ -3,7 +3,6 @@
 
 $side-width: 300px;
 $logo-size: 56px;
-$pr-icon-size: 28px;
 $commit-dot: 10px;
 $timeline-width: 2px;
 
@@ -171,24 +170,6 @@ $timeline-width: 2px;
     border: 1px solid $color-border-default;
     border-radius: $border-radius-md;
     background: $color-bg-overlay;
-  }
-
-  &__pr-icon {
-    @include flex-center;
-    width: $pr-icon-size;
-    height: $pr-icon-size;
-    border-radius: 50%;
-    background: $color-merged;
-    color: $color-text-on-badge;
-    font-size: $font-size-base;
-
-    &--open {
-      background: $color-open;
-    }
-  }
-
-  &__sr {
-    @include visually-hidden;
   }
 
   &__pr-title {

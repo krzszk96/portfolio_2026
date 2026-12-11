@@ -1,13 +1,13 @@
 import { Component, ChangeDetectionStrategy, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { ContactActions } from '../../shared/components/contact-actions/contact-actions.component';
 import { GlowField } from '../../shared/components/glow-field/glow-field.component';
-import { Icon } from '../../shared/components/icon/icon.component';
 import { Portfolio, SocialLink } from '../../shared/data/portfolio.model';
 import { PortfolioService } from '../../shared/services/portfolio.service';
 
 @Component({
   selector: 'app-hero',
-  imports: [GlowField, Icon],
+  imports: [ContactActions, GlowField],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

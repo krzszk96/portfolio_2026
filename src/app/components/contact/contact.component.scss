@@ -71,40 +71,7 @@ $cursor-offset: -3px;
   }
 
   &__actions {
-    display: flex;
-    gap: $spacing-md;
     margin-top: $spacing-xl;
-
-    @include mobile {
-      gap: $spacing-sm;
-    }
-  }
-
-  &__button {
-    @include button-ghost;
-    white-space: nowrap;
-
-    &--primary {
-      @include button-primary;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    &--social {
-      position: relative;
-      flex-shrink: 0;
-
-      @include small {
-        padding: $spacing-md;
-      }
-    }
-  }
-
-  &__button-label {
-    @include small {
-      @include visually-hidden;
-    }
   }
 
   &__terminal {

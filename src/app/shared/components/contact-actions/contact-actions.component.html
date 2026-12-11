@@ -1,0 +1,15 @@
+<a class="contact-actions__button contact-actions__button--primary" [href]="'mailto:' + email()">{{
+  emailLabel()
+}}</a>
+@for (social of socials(); track social.platform) {
+  <a
+    class="contact-actions__button contact-actions__button--social"
+    [href]="social.href"
+    target="_blank"
+    rel="noopener noreferrer"
+    [attr.aria-label]="social.ariaLabel"
+  >
+    <app-icon [name]="social.platform" />
+    <span class="contact-actions__label">{{ social.label }}</span>
+  </a>
+}

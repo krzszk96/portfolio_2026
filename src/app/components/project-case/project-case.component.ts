@@ -5,6 +5,7 @@ import { Icon } from '../../shared/components/icon/icon.component';
 import { ProjectCover } from '../../shared/components/project-cover/project-cover.component';
 import { Window } from '../../shared/components/window/window.component';
 import { Project } from '../../shared/data/portfolio.model';
+import { projectHref } from '../../shared/data/project-groups.helper';
 
 @Component({
   selector: 'app-project-case',
@@ -17,5 +18,5 @@ export class ProjectCase {
   project = input.required<Project>();
 
   readonly url = computed<string>(() => this.project().webLink.replace(/\/$/, ''));
-  readonly href = computed<string>(() => this.project().sourceLink ?? this.project().webLink);
+  readonly href = computed<string>(() => projectHref(this.project()));
 }

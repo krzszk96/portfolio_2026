@@ -1,0 +1,40 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+:host {
+  display: flex;
+  gap: $spacing-md;
+
+  @include mobile {
+    gap: $spacing-sm;
+  }
+}
+
+.contact-actions {
+  &__button {
+    @include button-ghost;
+    white-space: nowrap;
+
+    &--primary {
+      @include button-primary;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    &--social {
+      position: relative;
+      flex-shrink: 0;
+
+      @include small {
+        padding: $spacing-md;
+      }
+    }
+  }
+
+  &__label {
+    @include small {
+      @include visually-hidden;
+    }
+  }
+}

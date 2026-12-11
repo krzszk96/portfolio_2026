@@ -7,23 +7,12 @@
           {{ contact.heading }} <span class="contact__dim">{{ contact.headingDim }}</span>
         </h2>
         <p class="contact__note">{{ contact.note }}</p>
-        <div class="contact__actions">
-          <a class="contact__button contact__button--primary" [href]="'mailto:' + contact.email">{{
-            contact.email
-          }}</a>
-          @for (social of contact.socials; track social.platform) {
-            <a
-              class="contact__button contact__button--social"
-              [href]="social.href"
-              target="_blank"
-              rel="noopener noreferrer"
-              [attr.aria-label]="social.ariaLabel"
-            >
-              <app-icon [name]="social.platform" />
-              <span class="contact__button-label">{{ social.label }}</span>
-            </a>
-          }
-        </div>
+        <app-contact-actions
+          class="contact__actions"
+          [email]="contact.email"
+          [emailLabel]="contact.email"
+          [socials]="contact.socials"
+        />
       </div>
 
       <app-window class="contact__terminal" label="contact — zsh" aria-hidden="true">

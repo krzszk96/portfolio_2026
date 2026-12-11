@@ -30,17 +30,14 @@
                   <ul class="projects__langs" aria-label="Stack">
                     @for (lang of project.langs; track lang.label) {
                       <li class="projects__lang">
-                        <span
-                          class="projects__dot"
-                          [class]="'projects__dot projects__dot--' + lang.dot"
-                        ></span
+                        <span [class]="'projects__dot projects__dot--' + lang.dot"></span
                         >{{ lang.label }}
                       </li>
                     }
                   </ul>
                   <a
                     class="projects__link"
-                    [href]="project.sourceLink ?? project.webLink"
+                    [href]="href(project)"
                     target="_blank"
                     rel="noopener noreferrer"
                     [attr.aria-label]="

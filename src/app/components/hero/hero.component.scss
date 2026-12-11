@@ -126,37 +126,7 @@ $title-max-width: 9.1em;
   }
 
   &__actions {
-    display: flex;
-    gap: $spacing-md;
     margin-top: $spacing-3xl;
-
-    @include mobile {
-      gap: $spacing-sm;
-    }
-  }
-
-  &__button {
-    @include button-ghost;
-    white-space: nowrap;
-
-    &--primary {
-      @include button-primary;
-    }
-
-    &--social {
-      position: relative;
-      flex-shrink: 0;
-
-      @include small {
-        padding: $spacing-md;
-      }
-    }
-  }
-
-  &__button-label {
-    @include small {
-      @include visually-hidden;
-    }
   }
 
   &__card {
