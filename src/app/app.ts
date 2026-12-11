@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, ElementRef, inject, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map, take } from 'rxjs';
@@ -22,4 +22,12 @@ export class App {
     ),
     { initialValue: false },
   );
+
+  private main = viewChild.required<ElementRef<HTMLElement>>('main');
+
+  // With <base href="/">, following "#main-content" would load the overview page instead.
+  skipToMain(event: Event) {
+    event.preventDefault();
+    this.main().nativeElement.focus();
+  }
 }

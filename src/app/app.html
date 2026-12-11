@@ -1,8 +1,10 @@
-<a class="layout__skip-link" href="#main-content">Skip to main content</a>
+<a class="layout__skip-link" href="#main-content" (click)="skipToMain($event)"
+  >Skip to main content</a
+>
 
 <app-navbar />
 
-<main class="layout__main" id="main-content" tabindex="-1">
+<main #main class="layout__main" id="main-content" tabindex="-1">
   <router-outlet />
 </main>
 
