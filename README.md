@@ -48,7 +48,7 @@ src/
 │   ├── shared/
 │   │   ├── components/   # Reusable presentational UI (window, browser window, glow field, ...)
 │   │   ├── data/         # Typed portfolio content and its model
-│   │   └── services/     # PortfolioService, GithubService, ScrollService
+│   │   └── services/     # PortfolioService, GithubService
 │   ├── app.config.ts     # Providers (router, http)
 │   ├── app.routes.ts     # Lazy-loaded route definitions
 │   └── app.ts            # Root component

@@ -51,7 +51,7 @@ Personal developer portfolio of Krzysztof Szkudlarek, live at https://www.krzszk
 - `src/app/pages/`: route-level components (`overview`, `experience-page`, `projects-page`). A page template only lists its sections in visual order; it has no other markup.
 - `src/app/components/`: one folder per page section or layout part (`about`, `experience`, `projects`, `skills`, `github-activity`, `certificates`, `education`, `navbar`, `sidebar`, `background-mesh`). Section components inject `PortfolioService` and pick their slice of the data with `computed()`.
 - `src/app/shared/components/`: presentational UI used in two or more places (`project-card`, `experience-card`, `status-badge`, `web-link`, `spinner`). They take data only through `input()` and inject no services. When markup would repeat, extract a shared component instead of copying it.
-- `src/app/shared/services/`: `PortfolioService` (content), `GithubService` (contributions API), `ScrollService` (fragment scrolling with navbar offset).
+- `src/app/shared/services/`: `PortfolioService` (content), `GithubService` (contributions API). Fragment scrolling is the router's `anchorScrolling`, offset by the CSS `scroll-padding-top`.
 - To add or change content, edit `portfolio.data.ts` and, if the shape changes, `portfolio.model.ts`. Don't hard-code content in templates.
 - Icons are SVG files in `src/assets/icons/`; images in `src/assets/images/`. Add new icons as SVG files there; there is no icon font.
 

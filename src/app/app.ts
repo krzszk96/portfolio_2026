@@ -4,7 +4,6 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map, take } from 'rxjs';
 import { Navbar } from './components/navbar/navbar.component';
 import { StatusBar } from './components/status-bar/status-bar.component';
-import { ScrollService } from './shared/services/scroll.service';
 
 @Component({
   selector: 'app-root',
@@ -23,8 +22,4 @@ export class App {
     ),
     { initialValue: false }
   );
-
-  constructor() {
-    inject(ScrollService).init();
-  }
 }
