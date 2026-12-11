@@ -14,8 +14,7 @@ $dot-size: 10px;
 }
 
 :host(.window--panel) {
-  background: linear-gradient(180deg, $color-bg-tertiary, $color-bg-secondary);
-  border-radius: $border-radius-xl;
+  @include panel;
   box-shadow: none;
 }
 

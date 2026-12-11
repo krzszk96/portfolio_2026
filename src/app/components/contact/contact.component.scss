@@ -145,7 +145,7 @@ $cursor-offset: -3px;
     height: $cursor-height;
     vertical-align: $cursor-offset;
     background: $color-green-4;
-    box-shadow: 0 0 $glow-blur-sm rgba($color-green-4, 0.8);
+    box-shadow: $shadow-glow-dot;
     animation: blink 1.1s steps(1) infinite;
   }
 }

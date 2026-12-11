@@ -9,20 +9,7 @@ $dot-size: 10px;
 
 .projects {
   &__group {
-    display: flex;
-    align-items: center;
-    gap: $spacing-md;
-    margin-bottom: $spacing-md;
-    @include mono;
-    font-weight: $font-weight-regular;
-    color: $color-text-muted;
-
-    &::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: $color-border-soft;
-    }
+    @include rule-label;
   }
 
   &__grid {

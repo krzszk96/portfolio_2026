@@ -1,4 +1,5 @@
 @use './styles/variables' as *;
+@use './styles/mixins' as *;
 
 @font-face {
   font-family: 'Mona Sans';
@@ -58,7 +59,7 @@ svg {
   outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   *,
   *::before,
   *::after {

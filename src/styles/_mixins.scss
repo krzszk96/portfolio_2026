@@ -54,13 +54,6 @@
   border-radius: $border-radius-xl;
 }
 
-@mixin card($bg: $color-bg-secondary) {
-  padding: $spacing-base;
-  border: 1px solid $color-border-default;
-  border-radius: $border-radius-sm;
-  background-color: $bg;
-}
-
 // ===== TYPOGRAPHY =====
 @mixin display($size, $stretch: $font-stretch-widest, $weight: $font-weight-black) {
   font-size: $size;
@@ -73,6 +66,24 @@
 @mixin mono($size: $font-size-sm) {
   font-family: $font-family-mono;
   font-size: $size;
+}
+
+// Muted mono label followed by a thin rule to the end of the line.
+@mixin rule-label {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+  @include mono;
+  font-weight: $font-weight-regular;
+  color: $color-text-muted;
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: $color-border-soft;
+  }
 }
 
 // ===== BUTTONS =====

@@ -1,9 +1,6 @@
 @use '../../../styles/variables' as *;
 @use '../../../styles/mixins' as *;
 
-$rail-width: 3px;
-$status-dot: 7px;
-
 :host {
   @include section;
 }
@@ -25,8 +22,8 @@ $status-dot: 7px;
 
     &::before {
       content: '';
-      width: $status-dot;
-      height: $status-dot;
+      width: $status-dot-size;
+      height: $status-dot-size;
       border-radius: 50%;
       background: currentColor;
       box-shadow: 0 0 $glow-blur-sm currentColor;

@@ -12,15 +12,14 @@
   flex-wrap: wrap;
   align-items: center;
   gap: $spacing-base;
-  max-width: $max-content-width;
-  margin: 0 auto;
-  padding: $spacing-sm $page-padding;
+  @include page-wrap;
+  padding-block: $spacing-sm;
   @include mono($font-size-xs);
   color: $color-text-muted;
 
   @include mobile {
     gap: $spacing-md;
-    padding: $spacing-sm $page-padding-mobile;
+    padding-block: $spacing-sm;
   }
 
   &__item {

@@ -5,8 +5,6 @@ $side-width: 300px;
 $logo-size: 56px;
 $pr-icon-size: 28px;
 $commit-dot: 10px;
-$rail-width: 3px;
-$status-dot: 7px;
 $timeline-width: 2px;
 
 :host {
@@ -114,8 +112,8 @@ $timeline-width: 2px;
 
     &::before {
       content: '';
-      width: $status-dot;
-      height: $status-dot;
+      width: $status-dot-size;
+      height: $status-dot-size;
       border-radius: 50%;
       background: currentColor;
       box-shadow: 0 0 $glow-blur-sm currentColor;
@@ -240,7 +238,7 @@ $timeline-width: 2px;
     &:first-child::before {
       border-color: $color-green-4;
       background: $color-green-4;
-      box-shadow: 0 0 $glow-blur-sm rgba($color-green-4, 0.8);
+      box-shadow: $shadow-glow-dot;
     }
   }
 }

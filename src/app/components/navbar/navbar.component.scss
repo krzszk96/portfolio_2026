@@ -22,14 +22,11 @@ $indicator-width: 3px;
   display: flex;
   align-items: center;
   gap: $spacing-2xl;
-  max-width: $max-content-width;
   height: $nav-height;
-  margin: 0 auto;
-  padding: 0 $page-padding;
+  @include page-wrap;
 
   @include mobile {
     gap: $spacing-md;
-    padding: 0 $page-padding-mobile;
   }
 
   &__brand {
@@ -87,7 +84,7 @@ $indicator-width: 3px;
         height: $underline-height;
         border-radius: $border-radius-2xs;
         background: $color-green-4;
-        box-shadow: 0 0 $glow-blur-sm rgba($color-green-4, 0.8);
+        box-shadow: $shadow-glow-dot;
       }
     }
   }
