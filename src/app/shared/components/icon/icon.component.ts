@@ -14,5 +14,5 @@ import { Component, ChangeDetectionStrategy, computed, input } from '@angular/co
 export class Icon {
   name = input.required<string>();
 
-  protected readonly url = computed(() => `url('/assets/icons/${this.name()}.svg')`);
+  protected readonly url = computed<string>(() => `url('/assets/icons/${this.name()}.svg')`);
 }

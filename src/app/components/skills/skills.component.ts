@@ -4,7 +4,12 @@ import { SectionHeading } from '../../shared/components/section-heading/section-
 import { Spinner } from '../../shared/components/spinner/spinner.component';
 import { Window } from '../../shared/components/window/window.component';
 import { PortfolioService } from '../../shared/services/portfolio.service';
-import { toPackageTree } from './skills.helper';
+import { PackageTree, toPackageTree } from './skills.helper';
+
+interface SkillWindow {
+  title: string;
+  tree: PackageTree;
+}
 
 @Component({
   selector: 'app-skills',
@@ -16,8 +21,8 @@ import { toPackageTree } from './skills.helper';
 export class Skills {
   private data = toSignal(inject(PortfolioService).load());
 
-  readonly loading = computed(() => this.data() === undefined);
-  readonly categories = computed(() =>
+  readonly loading = computed<boolean>(() => this.data() === undefined);
+  readonly categories = computed<SkillWindow[]>(() =>
     (this.data()?.skills ?? []).map((category) => ({
       title: category.title,
       tree: toPackageTree(category),

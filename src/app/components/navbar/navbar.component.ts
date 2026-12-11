@@ -13,6 +13,7 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Icon } from '../../shared/components/icon/icon.component';
+import { DownloadLink } from '../../shared/data/portfolio.model';
 import { PortfolioService } from '../../shared/services/portfolio.service';
 
 interface NavTab {
@@ -43,8 +44,8 @@ export class Navbar {
     { path: '/projects', label: 'Projects', icon: 'repo' },
   ];
 
-  readonly email = computed(() => this.data()?.contact.email);
-  readonly cv = computed(() => this.data()?.contact.cv);
+  readonly email = computed<string | undefined>(() => this.data()?.contact.email);
+  readonly cv = computed<DownloadLink | undefined>(() => this.data()?.contact.cv);
   readonly menuOpen = signal(false);
 
   toggleMenu() {

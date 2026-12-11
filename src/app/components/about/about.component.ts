@@ -3,8 +3,9 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { Icon } from '../../shared/components/icon/icon.component';
 import { Prompt } from '../../shared/components/prompt/prompt.component';
 import { Window } from '../../shared/components/window/window.component';
+import { Portfolio } from '../../shared/data/portfolio.model';
 import { PortfolioService } from '../../shared/services/portfolio.service';
-import { buildProfileCode } from './about.helper';
+import { CodeLine, buildProfileCode } from './about.helper';
 
 @Component({
   selector: 'app-about',
@@ -16,8 +17,8 @@ import { buildProfileCode } from './about.helper';
 export class About {
   private data = toSignal(inject(PortfolioService).load());
 
-  readonly about = computed(() => this.data()?.about);
-  readonly code = computed(() => {
+  readonly about = computed<Portfolio['about'] | undefined>(() => this.data()?.about);
+  readonly code = computed<CodeLine[]>(() => {
     const about = this.about();
     return about ? buildProfileCode(about.profile) : [];
   });

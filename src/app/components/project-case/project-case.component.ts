@@ -16,6 +16,6 @@ import { Project } from '../../shared/data/portfolio.model';
 export class ProjectCase {
   project = input.required<Project>();
 
-  readonly url = computed(() => this.project().webLink.replace(/\/$/, ''));
-  readonly href = computed(() => this.project().sourceLink ?? this.project().webLink);
+  readonly url = computed<string>(() => this.project().webLink.replace(/\/$/, ''));
+  readonly href = computed<string>(() => this.project().sourceLink ?? this.project().webLink);
 }

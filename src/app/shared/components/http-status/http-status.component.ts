@@ -14,7 +14,7 @@ export class HttpStatus {
   state = input<ProjectState>('live');
   long = input(false);
 
-  protected readonly label = computed(() => {
+  protected readonly label = computed<string>(() => {
     if (this.state() === 'building') return 'building';
     return this.long() ? '200 OK' : '200';
   });

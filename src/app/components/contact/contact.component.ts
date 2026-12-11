@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { Icon } from '../../shared/components/icon/icon.component';
 import { Prompt } from '../../shared/components/prompt/prompt.component';
 import { Window } from '../../shared/components/window/window.component';
+import { Portfolio } from '../../shared/data/portfolio.model';
 import { PortfolioService } from '../../shared/services/portfolio.service';
 
 @Component({
@@ -15,5 +16,5 @@ import { PortfolioService } from '../../shared/services/portfolio.service';
 export class Contact {
   private data = toSignal(inject(PortfolioService).load());
 
-  readonly contact = computed(() => this.data()?.contact);
+  readonly contact = computed<Portfolio['contact'] | undefined>(() => this.data()?.contact);
 }
