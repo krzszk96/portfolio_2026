@@ -202,8 +202,9 @@ export const PORTFOLIO_DATA: Portfolio = {
       accentColor: '#dd0031',
       project: 'Next-gen Internet Booking Engine (IBE) and LOT Shop&More',
       summary:
-        'Built the next-generation booking engine for lot.com and now maintain it in production. ' +
-        'Technical owner of A/B testing, and one of a few engineers trusted to prepare AEM and front-end releases.',
+        'Build features across the lot.com booking engine and the Shop&More online shop, and maintain both ' +
+        'in production. Technical owner of A/B testing, and one of a few engineers trusted to prepare AEM and ' +
+        'front-end releases.',
       badges: [
         { label: 'Booking engine', state: 'merged' },
         { label: 'Shop&More', state: 'merged' },
@@ -227,13 +228,13 @@ export const PORTFOLIO_DATA: Portfolio = {
         },
       ],
       commits: [
-        'Built the booking engine in Angular, now on Angular 20: multi-step flows, reactive state, i18n, fast with large result sets.',
-        'Technical owner of A/B testing: script and set up the tests other teams design, and consult on them.',
-        'Prepare release packages across the content and application layers for the deployment team.',
-        'Work in an Nx monorepo that unifies digital services and shares code across teams.',
-        'Integrated Adobe Experience Manager and Adobe Commerce (Magento) for personalized experiences.',
-        'Ensured WCAG 2.1 AA compliance on all device types, confirmed by several audits.',
-        'Use Signals for fine-grained state, alongside RxJS and NgRx for complex data flows.',
+        'Build booking-flow features on lot.com: journey summary, flight display, seats, extras, passengers.',
+        'Worked on Shop&More from its first release: login, product pages, filters, wishlist, onboard delivery.',
+        'Integrated the Shop&More Angular front end with Adobe Commerce (Magento).',
+        'Technical owner of A/B testing (Adobe Target): build, clean up and document the tests other teams design.',
+        'Prepare AEM and front-end release packages for the deployment team.',
+        'Moved state from Observables to Signals and aligned modules with the new architecture guidelines.',
+        'Fix keyboard and screen-reader issues to WCAG 2.1 AA, tested with NVDA and TalkBack.',
       ],
       tech: [
         'Angular 20',
@@ -267,8 +268,8 @@ export const PORTFOLIO_DATA: Portfolio = {
       accentColor: '#ff9900',
       project: 'Serverless e-commerce Order Management System (OMS)',
       summary:
-        'Lead the front end of a serverless order management system and take on back-end tasks: Angular and ' +
-        'PrimeNG on Lambda and DynamoDB, API and webhook contracts, RBAC with Cognito.',
+        'Lead the front end of a multi-tenant order and warehouse SaaS on AWS and take on back-end tasks in ' +
+        'Python. Angular and PrimeNG on Lambda, DynamoDB and Cognito.',
       badges: [{ label: 'Serverless OMS, in progress', state: 'open' }],
       highlights: [
         {
@@ -277,23 +278,23 @@ export const PORTFOLIO_DATA: Portfolio = {
           state: 'open',
         },
         {
-          title: 'API and webhook contracts',
-          text: 'REST structures between UI and back end.',
+          title: 'Barcode picking and packing',
+          text: 'Scan-checked order completion.',
           state: 'merged',
         },
         {
-          title: 'RBAC with Cognito',
-          text: 'Secure identity management and roles.',
+          title: 'Usage billing, end to end',
+          text: 'Python Lambdas to Chart.js charts.',
           state: 'merged',
         },
       ],
       commits: [
         'Side contract, done after hours alongside my full-time role at LOT.',
-        'Built the UI on real-time data from AWS Lambda and DynamoDB, with complex logistics state.',
-        'Defined RESTful API contracts and webhook structures between the UI and back-end services.',
-        'Implemented secure identity management and RBAC using AWS Cognito.',
-        'Worked with CloudFormation and Amplify for infrastructure-as-code deployments.',
-        'Keep the project on the latest Angular versions with framework migrations and upgrades.',
+        'Lead the Angular front end: dashboards, barcode picking and packing, mobile layout.',
+        'Replaced AWS Amplify with an OIDC client for Cognito login with three roles.',
+        'Built usage billing end to end: Python Lambdas record writes in DynamoDB, charts show usage to customers.',
+        'Built feature flags and subscriptions, front end and back end.',
+        'Upgraded the app to Angular 20, moving it to standalone components and built-in control flow.',
       ],
       tech: [
         'Angular 20',
@@ -303,7 +304,7 @@ export const PORTFOLIO_DATA: Portfolio = {
         'AWS Lambda',
         'DynamoDB',
         'Cognito',
-        'Amplify',
+        'SQS',
         'REST APIs',
       ],
     },
@@ -313,23 +314,21 @@ export const PORTFOLIO_DATA: Portfolio = {
       {
         id: 'lot-booking-engine',
         title: 'LOT.com Booking Engine',
-        subtitle: 'Next-generation flight booking system for LOT Polish Airlines',
+        subtitle: 'Flight booking flow on lot.com for LOT Polish Airlines',
         state: 'live',
         description:
-          'A next-generation booking engine powering lot.com flight reservations. Focused on performance, ' +
-          'accessibility and a seamless multi-step booking flow on every device. Delivered and live on lot.com; ' +
-          'I now maintain and improve it in production.',
+          'The booking engine behind lot.com: search, fares, passengers, seats, extras and payment. It is built ' +
+          'from Angular libraries in an Nx monorepo and rendered server-side inside Adobe Experience Manager. ' +
+          'I build features across the whole flow, run its A/B tests and keep it accessible to WCAG 2.1 AA.',
         cardDescription:
-          'Next-gen flight booking. Multi-step forms, reactive state, i18n, fast with large result sets.',
+          'Booking flow on lot.com. Angular 20 SSR in AEM, Nx monorepo, Signals and NgRx, A/B tests, WCAG 2.1 AA.',
         features: [
-          'Angular 20 with complex multi-step form architecture',
-          'Reactive state for flight search, seat selection and payment',
-          'Performance-optimized rendering for large flight result sets',
-          'Integrated with booking APIs and payment gateways',
-          'Internationalization (i18n) for multi-language support',
-          'WCAG 2.1 AA accessibility compliance',
-          'Monorepo shared with Shop&More for code reuse',
-          'In production, with ongoing maintenance and improvements',
+          'Angular 20 SSR inside AEM, Nx monorepo of domain libraries',
+          'Features across the whole flow: flights, passengers, seats, extras',
+          'Rail connections (AccesRail) integrated end to end',
+          'Technical owner of A/B tests (Adobe Target), with developer docs',
+          'Move from Observables to Signals and OnPush',
+          'WCAG 2.1 AA, tested with NVDA and TalkBack',
         ],
         webLink: 'https://www.lot.com/pl/en',
         linkLabel: 'Visit lot.com',
@@ -340,12 +339,14 @@ export const PORTFOLIO_DATA: Portfolio = {
         stack: 'Angular 20 · Nx',
         tech: [
           'Angular 20',
+          'Angular SSR',
+          'Signals',
           'TypeScript',
           'RxJS',
           'NgRx',
           'Nx',
           'AEM',
-          'REST APIs',
+          'Adobe Target',
           'i18n',
           'Jest',
           'WCAG',
@@ -355,21 +356,22 @@ export const PORTFOLIO_DATA: Portfolio = {
       {
         id: 'lot-shop-more',
         title: 'LOT Shop&More',
-        subtitle: 'E-commerce platform for LOT Polish Airlines',
+        subtitle: 'Miles & More online shop on lot.com',
         state: 'live',
         description:
-          'An e-commerce platform for LOT customers. Built as an Nx monorepo ' +
-          "and integrated with Adobe's ecosystem for personalized content and commerce.",
+          "LOT's online shop. Customers pay with cash, Miles & More miles or both, and get orders delivered to " +
+          'their home or on board their own flight. I worked on it from the first build: app shell, login and ' +
+          'sessions, product pages, filters, wishlist, onboard delivery and analytics.',
         cardDescription:
-          'E-commerce for LOT Polish Airlines. Nx monorepo, AEM, Adobe Commerce, full WCAG compliance.',
+          'Online shop on lot.com. Angular front end on Adobe Commerce (Magento), pay in cash or Miles & More ' +
+          'miles, AEM, WCAG 2.1 AA.',
         features: [
-          'Angular 20 with lazy-loaded feature modules',
-          'Nx monorepo for shared libraries and unified CI/CD',
-          'Adobe Experience Manager for dynamic content',
-          'Adobe Commerce (Magento) catalog and checkout',
-          'RxJS and NgRx for reactive state',
-          'Full WCAG 2.1 AA compliance on all devices',
-          'BEM methodology for maintainable CSS',
+          'Angular front end on Adobe Commerce (Magento): catalog, cart, checkout',
+          'Miles & More login and sessions: cart merge, logout across tabs',
+          'NgRx state with facades, skeleton loaders for perceived speed',
+          "Onboard delivery, with each order checked against the passenger's flight",
+          'AEM components editors use to run campaigns without code changes',
+          'Analytics dataLayer and WCAG 2.1 AA on all devices',
         ],
         webLink: 'https://www.lot.com/pl/en/shop-and-more',
         linkLabel: 'Visit Shop&More',
@@ -396,22 +398,22 @@ export const PORTFOLIO_DATA: Portfolio = {
       {
         id: 'serverless-oms',
         title: 'Serverless OMS',
-        subtitle: 'Cloud-native order management system',
+        subtitle: 'Multi-tenant SaaS for e-commerce order and warehouse management',
         state: 'building',
         description:
-          'A serverless e-commerce order management system built entirely on AWS. Real-time order tracking, ' +
-          'logistics state management and secure multi-tenant access control.',
+          'A multi-tenant SaaS that runs orders, stock and shipping for online sellers. It connects to Allegro, ' +
+          'BaseLinker, WooCommerce and DHL, and runs on AWS: Python Lambdas, DynamoDB, Cognito and SQS. I lead ' +
+          'the Angular front end and take on back-end tasks.',
         cardDescription:
-          'Order management on AWS. PrimeNG dashboard, Lambda, DynamoDB, Cognito, real-time logistics tracking.',
+          'Multi-tenant order and warehouse SaaS on AWS. Angular and PrimeNG, Python Lambdas, DynamoDB, Cognito, ' +
+          'marketplace integrations.',
         features: [
-          'Angular 20 dashboard with PrimeNG',
-          'AWS Lambda with Python handlers',
-          'DynamoDB for high-throughput storage',
-          'Real-time data with WebSocket and polling',
-          'Logistics state tracking with pipeline views',
-          'Cognito for identity and RBAC',
-          'REST contracts with OpenAPI specifications',
-          'Webhooks for third-party notifications',
+          'Multi-tenant SaaS on AWS: Python Lambdas, DynamoDB, SQS',
+          'Angular 20 and PrimeNG, standalone components, Signals',
+          'Barcode picking and packing for warehouse staff',
+          'Usage billing end to end, from Lambda to Chart.js charts',
+          'Cognito login via OIDC (replaced Amplify), three roles',
+          'Allegro, BaseLinker and WooCommerce integration settings',
         ],
         webLink: 'https://synapse-oms.pl',
         linkLabel: 'Visit synapse-oms.pl',
@@ -428,8 +430,9 @@ export const PORTFOLIO_DATA: Portfolio = {
           'AWS Lambda',
           'DynamoDB',
           'Cognito',
-          'Amplify',
+          'SQS',
           'CloudFormation',
+          'Chart.js',
         ],
         langs: [AWS, TYPESCRIPT],
       },
@@ -448,13 +451,13 @@ export const PORTFOLIO_DATA: Portfolio = {
           'as code with SAM, CloudFront and Route 53.',
         features: [
           'Standalone components, Signals, OnPush, lazy routes',
-          'Typed content behind a service, ready for a real API',
+          'Prerendered at build time and hydrated in the browser',
           'WCAG 2.1 AA: skip link, landmarks, keyboard, screen readers',
           'S3 behind CloudFront with OAC, Route 53 DNS, via AWS SAM',
           'CloudFront Function for www redirect and real 404s',
           'Hashed assets cached for a year, HTML revalidated',
           'Pre-commit hook blocks secrets and account ids',
-          'Unit tests with Vitest',
+          'SEO tags per route, strict CSP with no inline scripts',
         ],
         webLink: 'https://www.krzszk.pl',
         linkLabel: 'View source',
@@ -497,19 +500,19 @@ export const PORTFOLIO_DATA: Portfolio = {
         subtitle: 'Online shop for editable Canva wedding invitations',
         state: 'live',
         description:
-          'A live shop selling editable, printable wedding invitation templates made in Canva. Angular 21 on a ' +
-          'serverless AWS back end, with Stripe Checkout and automated digital delivery.',
+          'A live shop I run that sells editable Canva wedding invitations. I designed, built and operate all of ' +
+          'it: the Angular 21 storefront and admin panel, two Node.js Lambdas, Stripe Checkout and automatic ' +
+          'delivery by email.',
         cardDescription:
           'Live shop for Canva wedding invitation templates. Angular 21 on a serverless AWS back end, ' +
           'Stripe Checkout and automated digital delivery.',
         features: [
-          'Storefront with catalog, collections and cart',
-          'Stripe Checkout: BLIK, Przelewy24, Google Pay, Apple Pay',
-          'Orders confirmed by a verified Stripe webhook',
-          'Automated delivery email via Amazon SES',
-          'Admin panel secured with Amazon Cognito',
-          'API Gateway, two Lambdas and DynamoDB, via AWS SAM',
-          'CloudFront and S3 hosting, Route 53, alarms',
+          'Stripe Checkout with BLIK, Przelewy24, Google Pay and Apple Pay',
+          'Prices computed on the server, orders paid only via a signed webhook',
+          'Automatic delivery email through SES, each order sent once',
+          'Admin panel behind Cognito, S3 presigned image uploads',
+          'Least-privilege IAM, rate-limited API, CloudWatch alarms',
+          'Infrastructure as code with AWS SAM, unit tests front and back',
         ],
         webLink: 'https://vowprintables.pl',
         linkLabel: 'Visit vowprintables.pl',
