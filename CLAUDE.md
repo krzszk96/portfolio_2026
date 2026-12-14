@@ -67,6 +67,15 @@ Personal developer portfolio of Krzysztof Szkudlarek, live at https://www.krzszk
   - Only 1px borders, 2px focus outlines and named component sizes (a variable at the top of the component file) stay literal.
 - If a value is missing from the partials, add a variable or mixin there rather than writing a literal in a component.
 
+## CV
+
+- The source is `design-proposals/5-cv/cv.html` (git-ignored, local only). Edit the text there; it should match the experience and projects in `portfolio.data.ts`.
+- There are two versions of the PDF, both printed from that file with headless Chrome or Edge by `node design-proposals/5-cv/build-cv.mjs` (also git-ignored; local and safe to run):
+  - Public, without the phone number: `cv.html?web` → `public/Krzysztof_Szkudlarek_CV.pdf`, the file the site offers for download. This one is committed.
+  - Private, with the phone number, for applications sent directly: `cv.html` → `design-proposals/5-cv/Krzysztof_Szkudlarek_CV.pdf`. Never copy it into `public/` or commit it.
+- The script fails if a PDF has more than one page. The `.page` box hides overflow, so text that doesn't fit is clipped silently: open both PDFs and check that the last lines of each column are visible.
+- Set `CHROME_PATH` if Chrome or Edge is not in its default location.
+
 ## Infrastructure
 
 - The template is plain CloudFormation, deployed with the SAM CLI so the commands match the user's other projects. There are no Lambdas.
